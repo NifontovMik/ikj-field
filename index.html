@@ -365,7 +365,7 @@ body.wide .rr.kb{outline:3px solid var(--primary);outline-offset:-1px} body.wide
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.1.2';
+const APP_VERSION = '3.1.3';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -2726,7 +2726,7 @@ const IKJX = (() => {
   /* 3.0: sheet «Отступления» — АЭП asks for the reason of every cable (02-01/70634, 02-01/31587); opt.why(w) -> [ru, en] */
   function devSheet(J, res, keep, why) {
     const K = new Set(keep.map(normMark)), by = new Map((res.cables || []).map(c => [normMark(c.mark), c])), F9 = {n: 'Arial', s: 9}, F9B = {n: 'Arial', s: 9, b: 1};
-    const cols = [['№', 5, C_AL], ['Номер кабеля / Cable No.', 13, C_AL], ['Монтажная марка (KKS) / Cable mark', 24, L_AL], ['По РД, не использовано / Design trays not used', 44, L_AL], ['По факту / Actual trays', 44, L_AL], ['Причина отступления / Reason for deviation', 46, L_AL]];
+    const cols = [['№', 5, C_AL], ['Кабельный журнал / Cable magazine', 28, C_AL], ['Номер кабеля / Cable No.', 13, C_AL], ['Монтажная марка (KKS) / Cable mark', 24, L_AL], ['По РД, не использовано / Design trays not used', 44, L_AL], ['По факту / Actual trays', 44, L_AL], ['Причина отступления / Reason for deviation', 46, L_AL]];
     const sh = {name: 'Отступления', rows: new Map(), cols: cols.map((c, i) => [i + 1, i + 1, c[1], 1, 0]), fmt: {dh: 15, bw: 8}, page: {o: 'landscape', p: 8, fw: 1, fh: 0, fit: 1}, mar: [0.5, 0.5, 0.6, 0.6, 0.3, 0.3], view: {}, merges: [], hf: PAGE_2L + J.id};
     const cell = (r, c, v, st) => { if (!sh.rows.has(r)) sh.rows.set(r, {h: null, cells: new Map()}); sh.rows.get(r).cells.set(c, {v: v === '' ? null : v, s: null, st}); };
     cell(1, 1, 'Отступления от трасс РД и их причины / Deviations from the design routes and the reasons', {font: {n: 'Arial', s: 12, b: 1}});
@@ -2737,7 +2737,7 @@ const IKJX = (() => {
       const rc = by.get(normMark(c.mark)); if (!rc || !K.has(normMark(c.mark))) continue; const no = [], fact = [];
       for (const e of rc.entries || []) { if (isNone(e.seg)) { if (e.fact) fact.push(e.fact); } else if (e.status === ST_CHG && e.fact) { no.push(e.seg); fact.push(e.fact); } else if (e.status === ST_NO) no.push(e.seg); }
       if (!no.length && !fact.length) continue; r++; n++; const [ru, en] = why(rc.why);
-      const v = [n, pyStr(c.no), c.mark, no.join(', '), fact.join(', '), ru && en && ru !== en ? `${ru} / ${en}` : ru || ''], f = [F9, F9, F9B, {n: 'Arial', s: 9, c: RED}, {n: 'Arial', s: 9, c: BLUE}, F9]; let h = 1;
+      const v = [n, J.id + listOf(J, c), pyStr(c.no), c.mark, no.join(', '), fact.join(', '), ru && en && ru !== en ? `${ru} / ${en}` : ru || ''], f = [F9, F9, F9, F9B, {n: 'Arial', s: 9, c: RED}, {n: 'Arial', s: 9, c: BLUE}, F9]; let h = 1;
       v.forEach((x, i) => { cell(r, i + 1, x, {font: f[i], al: cols[i][2], border: BORDER}); if (typeof x === 'string' && x) h = Math.max(h, nLines(x, cols[i][1])); });
       sh.rows.get(r).h = Math.max(16, h * 12 + 4);
     }
@@ -2785,8 +2785,9 @@ const IKJX = (() => {
     const code = String(ru).split(' ')[0]; if (col !== 4 && !RUS.test(code) && e.startsWith(code + ' ')) e = e.slice(code.length + 1);
     return `${pyStrip(t)} / ${e.replace(/^Pribor$/, 'Unit')}`;
   }
-  /* the first column of a set with several lists (EMB0001, EMB0002…): the numbers of the lines repeat, the code of the list tells them apart */
-  const listOf = (J, c) => { const n = new Set(J.cables.map(x => x.section).filter(s => /^EMB\d{4}$/.test(s || ''))); return n.size > 1 && /^EMB\d{4}$/.test((c && c.section) || '') ? '-' + c.section : ''; };
+  /* the first column: the code of the list as АЭП prints it in the stamp of the sheet, «…-EMB0001». 3.1.1 — only for the sets with several lists,
+     3.1.3 — for every line (remark of the head of the electrical department, 24.12.2026) */
+  const listOf = (J, c) => (/^EMB\d{4}$/.test((c && c.section) || '') ? '-' + c.section : '');
   /* our people turned every ИКЖ to landscape and wrote the page header by hand before printing (исх. 1537–1800): now it comes so */
   function printForm(J, sh, keep) {
     sh.page = Object.assign({}, sh.page, {o: 'landscape', p: 8, fw: 1, fh: 0, fit: 1, sc: null, hd: null, vd: null}); sh.hf = PAGE_2L + J.id;
