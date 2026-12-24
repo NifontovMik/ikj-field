@@ -30,7 +30,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--hdr);color:#fff;dis
 header.top .title{flex:1;min-width:0;padding:2px 4px;border-radius:10px}
 header.top .title.tap{cursor:pointer}
 header.top .title.tap:active{background:rgba(255,255,255,.14)}
-header.top .title.tap .t1::after{content:" \25BE";font-size:14px;opacity:.85}
+header.top .title.tap .t1::after{content:"\00A0\25BE";font-size:14px;opacity:.85}
 .t1{font-weight:700;font-size:18px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .t1.long{font-size:16px}.t1.xlong{font-size:14px}
 .t2{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -131,12 +131,13 @@ ol.route{list-style:none;margin:0 0 10px;padding:0}
 
 /* photos */
 /* 2.0: tasks and operations of the cables */
-.ops{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0 2px}
-.opchip{border:1px solid var(--line);border-radius:9px;background:#fff;min-height:54px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:9.5px;line-height:1.1;text-align:center;overflow:hidden}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0 2px}      /* 3.1.1: two rows of four, the words were cut */
+.opchip{border:1px solid var(--line);border-radius:9px;background:#fff;min-height:46px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11px;line-height:1.1;text-align:center;overflow:hidden}
 .opchip .n{font-weight:800;font-size:14px;color:var(--ink)}
 .opchip.done{background:var(--ok);border-color:var(--ok);color:#fff}.opchip.done .n{color:#fff}
 .opchip.wip{background:var(--warn-bg);border-color:#f0c36d;color:var(--warn)}
 .opchip.later{opacity:.45;border-style:dashed}
+@media (max-width:370px){.opchip{font-size:10.3px}}
 .btn.wip{background:var(--warn-bg);border-color:#f0c36d}
 .btn.tasks{background:#eef4fb;border-color:#b8d3f3;color:#0b3a66;margin:10px 0 0}
 .btn.tasks .chip{margin-left:6px}
@@ -364,7 +365,7 @@ body.wide .rr.kb{outline:3px solid var(--primary);outline-offset:-1px} body.wide
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.1.0';
+const APP_VERSION = '3.1.1';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -783,6 +784,7 @@ Object.assign(RU, {
   "New IKJ": "Новый ИКЖ", "handed over, not yet in a signed IKJ": "сданы, в подписанных ИКЖ их ещё нет", "Handed over, not yet in a signed IKJ": "Сданы, в подписанных ИКЖ ещё нет",
   "Handed over earlier, not checked again: {n}": "Сданы раньше, заново не проверяются: {n}"
 });
+Object.assign(RU, {"{ks} is handed over, but the design of this line has changed since": "{ks} сдана, но рабочка по этой линии потом изменилась", "By signed IKJ and handed-over КС: {n}": "По подписанным ИКЖ и сданным КС: {n}", "Handed-over lines have come": "Пришли сданные линии", "Handed-over lines: {j}. Your marks stay.": "Сданные линии: {j}. Отметки сохранятся."});
 function T(s, p) {
   let r = LANG === 'ru' && RU[s] !== undefined ? RU[s] : s; if (PC_T && /phone/i.test(s)) r = pcWords(s, r);
   if (p) r = r.replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
@@ -1220,7 +1222,8 @@ const dRu = d => (d ? String(d).slice(0, 10).split('-').reverse().join('.') : ''
 const izName = (D, o) => (D.nf ? T('{ks}, no IKJ in the base', {ks: D.ks || ''}) : T(o ? 'IKJ {k}' : 'signed IKJ {k}', {k: D.k || ''}).trim() + (D.d ? T(' of {d}', {d: dRu(D.d)}) : ''));
 /* «by signed ИКЖ» or, when the base has none of them, «by handed-over КС» */
 const izNf = j => !!(j && j.iz && j.iz.length && j.iz.every(D => D.nf)), izPaper = D => (D.nf ? T('The base has no signed IKJ for this КС: the route is shown as designed.') : T('The route is in the paper IKJ.'));
-const izCnt = (j, n) => T(izNf(j) ? 'Handed over by КС: {n}' : 'Handed over by signed IKJ: {n}', {n});
+const izNfOf = (j, cs) => { const D = cs.map(c => izDocJ(j, c)).filter(Boolean); return D.length > 0 && D.every(d => d.nf); };          /* 3.1.1: these very lines */
+const izCnt = (j, n, nf) => T(nf ? 'Handed over by КС: {n}' : 'Handed over by signed IKJ: {n}', {n});
 const izKs = D => (D.reg ? T('{ks} handed over, reg. No. {r}', {ks: esc(D.ks || ''), r: esc(D.reg)}) : D.ok ? T('{ks} handed over', {ks: esc(D.ks || '')}) : D.ks ? T('{ks} is not handed over yet', {ks: esc(D.ks)}) : '') + (D.out ? `${D.ks ? ', ' : ''}${T('letter {o}', {o: esc(D.out)})}` : '');
 const izWords = z => (LANG === 'ru' ? z.nRu || z.n : z.n || z.nRu) || '';
 const izBar = (jid, c, rc) => { const D = izDocJ(S.journals[jid], c); return D && rc.iz ? `✓ ${T('Handed over by the {n}', {n: esc(izName(D))})} · ${T('changes are closed')}` : ''; };
@@ -1229,16 +1232,17 @@ function izBox(jid, c, rc) {
   const j = S.journals[jid], D = izDocJ(j, c); if (!D) return ''; const z = c.iz, w = izWords(z), sum = (z.L || []).every(x => x !== null) && (z.L || []).length ? (z.L || []).reduce((a, b) => a + Number(b), 0) : null;
   if (izHas(j, c) && (isIz(rc) || (rc.closed && rc.iz))) return `<div class="izb small">${izKs(D)}${z.u ? `<br>${izPaper(D)}` : ''}${w ? `<br>${esc(w)}` : ''}</div>`;
   const es = z.u || !z.e ? null : izEntries(c), act = es ? es.filter(e => e.st !== ST.NO).map(e => e.fact || e.seg) : null;
-  return `<div class="warnbox izw"><b>${z.o ? T('The line is in the document, but it is not handed over: {n}', {n: esc(izName(D, 1))}) : T('By the {n} this line is handed over', {n: esc(izName(D))})}</b><div class="small">${izKs(D)}${sum !== null ? `<br>${T('Length')}: ${esc(fmtLen(sum))} ${T('m')}` : ''}${z.u ? `<br>${izPaper(D)}` : `<br>${T('Route')}: ${act ? `<span class="mono">${act.map(x => esc(x)).join(', ')}</span>` : T('as designed')}`}${w ? `<br>${esc(w)}` : ''}${z.o ? '' : `<br>${T('Your marks stay as they are.')}`}</div></div>`;
+  return `<div class="warnbox izw"><b>${z.o ? (D.nf ? T('{ks} is handed over, but the design of this line has changed since', {ks: esc(D.ks || '')}) : T('The line is in the document, but it is not handed over: {n}', {n: esc(izName(D, 1))})) : T('By the {n} this line is handed over', {n: esc(izName(D))})}</b><div class="small">${izKs(D)}${sum !== null ? `<br>${T('Length')}: ${esc(fmtLen(sum))} ${T('m')}` : ''}${z.u ? `<br>${izPaper(D)}` : `<br>${T('Route')}: ${act ? `<span class="mono">${act.map(x => esc(x)).join(', ')}</span>` : T('as designed')}`}${w ? `<br>${esc(w)}` : ''}${z.o ? '' : `<br>${T('Your marks stay as they are.')}`}</div></div>`;
 }
 function izSum(jid) {
   const j = S.journals[jid]; if (!j.iz || !j.iz.length) return ''; const n = j.iz.map(() => 0); j.cables.forEach(c => { if (izDocJ(j, c) && !c.iz.o) n[c.iz.d]++; });
   const all = n.reduce((a, b) => a + b, 0); if (!all) return '';
-  return `<details class="izs small"><summary>${T(izNf(j) ? 'By handed-over КС: {n}' : 'By signed IKJ: {n}', {n: lines(all)})}</summary>${j.iz.map((D, i) => (n[i] ? `<div class="izd"><b>${esc(izName(D))}</b> — ${lines(n[i])}<br><span class="muted">${izKs(D)}</span></div>` : '')).join('')}</details>`;
+  return `<details class="izs small"><summary>${T(izNf(j) ? 'By handed-over КС: {n}' : j.iz.some((D, i) => D.nf && n[i]) ? 'By signed IKJ and handed-over КС: {n}' : 'By signed IKJ: {n}', {n: lines(all)})}</summary>${j.iz.map((D, i) => (n[i] ? `<div class="izd"><b>${esc(izName(D))}</b> — ${lines(n[i])}<br><span class="muted">${izKs(D)}</span></div>` : '')).join('')}</details>`;
 }
 /* the whole update is only signed ИКЖ */
 const upIz = l => l.length > 0 && l.every(id => { const d = diffOf(id); return d && d.n > 0 && d.L.every(izOnly); });
-const upHead = l => (upIz(l) ? 'Signed IKJ have come' : 'New design has come');
+const upNf = l => upIz(l) && l.some(id => diffOf(id).nf), upHead = l => (upNf(l) ? 'Handed-over lines have come' : upIz(l) ? 'Signed IKJ have come' : 'New design has come');
+const upToast = (l, one) => T(upNf(l) ? 'Handed-over lines: {j}. Your marks stay.' : one ? (upIz(l) ? 'Signed IKJ: {j}. Your marks stay.' : 'New design: {j}. Your marks stay.') : upIz(l) ? 'Signed IKJ: {n}. Your marks stay.' : 'New design: {n}. Your marks stay.', one ? {j: placeOf(l[0])} : {n: plural(l.length, 'journal'), j: plural(l.length, 'journal')});
 /* the revision and where it is: РД at incoming inspection is not accepted yet */
 const vkOf = jid => { const j = S.journals[jid]; return (j && j.vk) || metaOf(jid).vk || null; };
 const vkChip = jid => (vkOf(jid) ? ` <span class="chip vk">${T('WD at inspection')}</span>` : '');
@@ -1316,7 +1320,7 @@ function diffJournal(a, b) {
   }
   for (const c of a.cables) if (!seen.has(c.mark) && !B.has(c.mark)) L.push({mark: c.mark, o: c, n: null, w: ['del']});
   const cnt = {}; L.forEach(x => x.w.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; }));
-  return {L, n: L.length, cnt, nf: izNf(b)};
+  return {L, n: L.length, cnt, nf: izNfOf(b, L.filter(l => l.n && l.w.includes('iz')).map(l => l.n))};
 }
 const CH_KEYS = ['mark', 'route', 'cable', 'len', 'ends', 'prot', 'note', 'add', 'del', 'iz', 'izx'];
 const CH_ONE = {mark: 'Mark changed on {n}', route: 'Route changed on {n}', cable: 'Cable replaced on {n}', len: 'Length changed on {n}', ends: 'Ends changed on {n}', prot: 'Protection changed on {n}', note: 'Note of the design changed on {n}', add: 'New: {n}', del: 'Removed from the design: {n}', iz: 'Handed over by signed IKJ: {n}', izx: 'Signed IKJ taken back: {n}'};
@@ -2708,7 +2712,7 @@ const IKJX = (() => {
   function devSheet(J, res, keep, why) {
     const K = new Set(keep.map(normMark)), by = new Map((res.cables || []).map(c => [normMark(c.mark), c])), F9 = {n: 'Arial', s: 9}, F9B = {n: 'Arial', s: 9, b: 1};
     const cols = [['№', 5, C_AL], ['Номер кабеля / Cable No.', 13, C_AL], ['Монтажная марка (KKS) / Cable mark', 24, L_AL], ['По РД, не использовано / Design trays not used', 44, L_AL], ['По факту / Actual trays', 44, L_AL], ['Причина отступления / Reason for deviation', 46, L_AL]];
-    const sh = {name: 'Отступления', rows: new Map(), cols: cols.map((c, i) => [i + 1, i + 1, c[1], 1, 0]), fmt: {dh: 15, bw: 8}, page: {o: 'landscape', p: 8, fw: 1, fh: 0, fit: 1}, mar: [0.5, 0.5, 0.6, 0.6, 0.3, 0.3], view: {}, merges: [], hf: '&CСтраница &P из &N&R' + J.id};
+    const sh = {name: 'Отступления', rows: new Map(), cols: cols.map((c, i) => [i + 1, i + 1, c[1], 1, 0]), fmt: {dh: 15, bw: 8}, page: {o: 'landscape', p: 8, fw: 1, fh: 0, fit: 1}, mar: [0.5, 0.5, 0.6, 0.6, 0.3, 0.3], view: {}, merges: [], hf: PAGE_2L + J.id};
     const cell = (r, c, v, st) => { if (!sh.rows.has(r)) sh.rows.set(r, {h: null, cells: new Map()}); sh.rows.get(r).cells.set(c, {v: v === '' ? null : v, s: null, st}); };
     cell(1, 1, 'Отступления от трасс РД и их причины / Deviations from the design routes and the reasons', {font: {n: 'Arial', s: 12, b: 1}});
     cell(2, 1, `ИКЖ № ${J.id} / Executive cable magazine No. ${J.id}`, {font: F9});
@@ -2724,16 +2728,82 @@ const IKJX = (() => {
     }
     sh.titles = '4:4'; return n ? sh : null;
   }
+  /* 3.1.1: АСЭ, АЭП and БКАЭ sign the ИКЖ, so everything on the sheet is in two languages (remark of 24.12.2026).
+     The words are those of АЭП's own cable lists: Cable number, Installation code, Cable type, Design length, Route. */
+  const HEAD_EN = {'Номер кабеля': 'Cable number', 'Монтажная марка (KKS)': 'Installation code (KKS)', 'Тип кабеля': 'Cable type', 'Сечение кабеля': 'Cable cross-section', 'Откуда KKS': 'From: KKS',
+    'Откуда помещение': 'From: room', 'Куда KKS': 'To: KKS', 'Куда помещение': 'To: room', 'Длина по РД': 'Design length', 'Длина по факту': 'Actual length', 'Трасса по РД': 'Design route', 'Трасса по факту': 'Actual route'};
+  const PAGE_2L = '&CСтраница &P из &N / Page &P of &N&R', TOT_2L = {'ИТОГО': 'ИТОГО / TOTAL', 'ОБЩИЙ': 'ОБЩИЙ / TOTAL'};
+  const RUS = /[А-Яа-яЁё]/, WORDS = [[/кабель проложить вдоль трасс на огнестойких кабельных металлоконструкциях/gi, 'the cable is laid along the routes on fire-resistant cable steel structures'],
+    [/до трассы (\S+) \(уч\. ([\d.]+)\) — по РД АО «Атомэнергопроект» (\S+)/g, 'up to route $1 (section $2), as per WD of JSC Atomenergoproekt $3'], [/в металлорукаве вдоль полки/g, 'in a metal hose along the tray'], [/в коробе вдоль полки/g, 'in a box along the tray'], [/в трубе вдоль полки/g, 'in a pipe along the tray'], [/в металлорукаве/g, 'in a metal hose'],
+    [/в коробе/g, 'in a box'], [/в трубе/g, 'in a pipe'], [/по месту/g, 'on site'], [/металлорукав Ø\s?([\d.,]+) мм ([\d.,]+) м(?![а-я])/g, 'metal hose Ø$1 mm $2 m'], [/металлорукав Ø\s?([\d.,]+) мм/g, 'metal hose Ø$1 mm'], [/металлорукав ([\d.,]+) м(?![а-я])/g, 'metal hose $1 m']];
+  const flat = s => String(s).replace(/\s+/g, ' ').replace(/^[\s,;:.(]+|[\s,;:.)]+$/g, '').toLowerCase();
+  /* English of the words between the trays: from the design (the texts of the segments, «RD: …») or by the short list above */
+  function wordsEn(t, c) {
+    const k = flat(t);
+    for (const s of (c && c.segs) || []) if (s.text && s.textRu && flat(s.textRu) === k && !RUS.test(s.text)) return s.text;
+    let e = t; for (const [a, b] of WORDS) e = e.replace(a, b);
+    if (!RUS.test(e)) return e;
+    const m = c && (!c.segs || !c.segs.length) && /RD:\s*(.+?)\.?\s*$/s.exec(c.routeNote || ''), r = m && m[1].replace(/мм/g, 'mm').replace(/(\d)\s*м(?![а-я])/g, '$1 m');
+    return r && !RUS.test(r) ? r : '';
+  }
+  function text2L(t, c) {
+    t = String(t); if (!RUS.test(t)) return t;
+    const cut = new RegExp('(' + ITEM_P + String.raw`|(?:^|;\s*)\s*\d{1,2}\)\s*(?:\?|\d+(?:[.,]\d+)?)\s*м(?![\p{L}\p{N}_])\.?(?:\s*—)?)`, 'gu');
+    return t.split(cut).map((p, i) => {
+      if (i % 2 || !/[А-Яа-яЁё]{2}/.test(p) || /\/\s*[A-Za-z]{2}/.test(p)) return p;
+      let [, a, x, z] = /^([\s,;:(—–]*)(.*?)([\s,;:.)]*)$/s.exec(p); if (z[0] === ')' && !a.includes('(') && halfOpen(x)) { x += ')'; z = z.slice(1); }
+      const e = wordsEn(x, c); return e ? `${a}${x} / ${flatEn(e)}${z}` : p;
+    }).join('');
+  }
+  const halfOpen = s => s.split('(').length > s.split(')').length, flatEn = s => { const t = String(s).trim().replace(/^[\s,;:(]+|[\s,;:.)]+$/g, ''); return halfOpen(t) ? t + ')' : t; };
+  /* cable type and the two ends: the design has the English in most of the lists, in some only the Russian went to the sheet */
+  const LAT = {А:'A',Б:'B',В:'V',Г:'G',Д:'D',Е:'E',Ж:'Zh',З:'Z',И:'I',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Р:'R',С:'S',Т:'T',У:'U',Ф:'F',Х:'Kh',Ц:'Ts',Ч:'Ch',Ш:'Sh',Щ:'Shch',Э:'E',Ю:'Yu',Я:'Ya',Ы:'Y',Ь:'',Ъ:''};
+  const latin = t => t.replace(/[А-ЯЁ]/gi, x => { const u = LAT[x.toUpperCase()]; return isNone(u) ? x : x === x.toUpperCase() ? u : u.toLowerCase(); });
+  /* 14 lines of 12URF, 11URF, 02UGA have no English of the ends in the design itself */
+  const ENDS = [[/ШСАУ приточной установки/, 'Automatic control cabinet of the air supply unit'], [/ШСАУ Компрессорно-конденсаторного блока/i, 'Automatic control cabinet of the compressor-condenser unit'], [/Вентагрегат/, 'Fan unit'],
+    [/Шкаф переключений фильтра тонкой очистки/, 'Switching cabinet of the fine filter'], [/Шкаф управления дверьми/, 'Door control cabinet'], [/Прибор$/, 'Unit']];
+  function cell2L(col, t, c) {
+    const [ru, en] = {4: [c.typeRu, c.type], 6: [c.fromRu, c.from], 8: [c.toRu, c.to]}[col];
+    if (!ru || !RUS.test(t) || flat(ru) !== flat(t)) return t;                       /* two languages already */
+    let e = en && !RUS.test(en) ? String(en) : col === 4 && !/^[A-Za-z]{4}/.test(t) ? latin(t) : ''; if (!e && col !== 4) { e = t; for (const [x, y] of ENDS) e = e.replace(x, y); if (RUS.test(e)) e = ''; }
+    if (!e || flat(e) === flat(t)) return t;
+    const code = String(ru).split(' ')[0]; if (col !== 4 && !RUS.test(code) && e.startsWith(code + ' ')) e = e.slice(code.length + 1);
+    return `${pyStrip(t)} / ${e.replace(/^Pribor$/, 'Unit')}`;
+  }
+  /* the first column of a set with several lists (EMB0001, EMB0002…): the numbers of the lines repeat, the code of the list tells them apart */
+  const listOf = (J, c) => { const n = new Set(J.cables.map(x => x.section).filter(s => /^EMB\d{4}$/.test(s || ''))); return n.size > 1 && /^EMB\d{4}$/.test((c && c.section) || '') ? '-' + c.section : ''; };
   /* our people turned every ИКЖ to landscape and wrote the page header by hand before printing (исх. 1537–1800): now it comes so */
-  function printForm(J, sh) {
-    sh.page = Object.assign({}, sh.page, {o: 'landscape', p: 8, fw: 1, fh: 0, fit: 1, sc: null, hd: null, vd: null}); sh.hf = '&CСтраница &P из &N&R' + J.id;
+  function printForm(J, sh, keep) {
+    sh.page = Object.assign({}, sh.page, {o: 'landscape', p: 8, fw: 1, fh: 0, fit: 1, sc: null, hd: null, vd: null}); sh.hf = PAGE_2L + J.id;
     const m = (sh.mar || [.7, .7, .75, .75, .3, .3]).slice(); if (m[2] < m[4] + .22) { m[4] = .3; m[2] = Math.max(m[2], .6); } sh.mar = m;      /* else the page number lies under the table */
     let a = 0, b = 0; for (const [r, row] of sh.rows) { const c = row.cells.get(1); if (c && !a && /Cable magazine|Кабельный журнал/i.test(cellText(c.v)) && !/EXECUTIVE/i.test(cellText(c.v))) a = r; }
-    if (a) { b = a; const F = J.formSeg && J.formSeg.lay === 'seg' ? J.formSeg : J.form; if (F && F.first > a && F.first - a <= 4) b = F.first - 1; sh.titles = `${a}:${b}`; }
+    const seg = !!(J.formSeg && J.formSeg.lay === 'seg'), F = seg ? J.formSeg : J.form;
+    if (!a && seg && F) for (const [r, row] of sh.rows) { const c = row.cells.get(1); if (c && !a && /^Номер кабеля/i.test(cellText(c.v))) a = r; }
+    if (a) { b = a; if (F && F.first > a && F.first - a <= 4) b = F.first - 1; sh.titles = `${a}:${b}`; }
+    const colW = c => { const d = (sh.cols || []).find(x => x[0] <= c && c <= x[1]); return d && d[2] ? d[2] : 13; };
+    const set = (row, c, v) => { const x = row.cells.get(c); row.cells.set(c, Object.assign({}, x, {v})); };
+    for (let r = a; a && r <= b; r++) {
+      const row = sh.rows.get(r); let n = 0, done = 0; if (!row) continue;
+      for (const [c, x] of [...row.cells]) { const t = typeof x.v === 'string' ? pyStrip(x.v) : ''; if (HEAD_EN[t]) { set(row, c, `${t}\u00a0/\n${HEAD_EN[t]}`); done++; } if (typeof row.cells.get(c).v === 'string') n = Math.max(n, nLinesB(row.cells.get(c).v, colW(c) * .9, 8)); }      /* bold letters are wider */
+      if (n && done) row.h = Math.max(row.h || 15, n * 11 + 6);
+    }
+    for (const [, row] of sh.rows) { const x = row.cells.get(1), t = x && typeof x.v === 'string' ? pyStrip(x.v) : ''; if (TOT_2L[t]) set(row, 1, TOT_2L[t]); }
+    if (seg || !F || !keep) return;
+    const by = new Map(J.cables.map(c => [normMark(c.mark), c])), RC = (F.cm && F.cm.route) || 12;
+    keep.forEach((k, i) => {
+      const row = sh.rows.get(F.first + i), c = by.get(normMark(k)); if (!row || !c) return;
+      const x1 = row.cells.get(1), l = listOf(J, c); if (x1 && l && x1.v === J.id) { set(row, 1, J.id + l); row.h = Math.max(row.h || 15, nLinesB(J.id + l, colW(1), 9) * 12 + 6); }
+      for (const q of [4, 6, 8]) { const x = row.cells.get(q); if (x && typeof x.v === 'string') { const v = cell2L(q, x.v, c); if (v !== x.v) { set(row, q, v); row.h = Math.max(row.h || 15, nLinesB(v, colW(q), 9) * 12 + 6); } } }
+      for (const q of [RC - 1, RC]) {
+        const x = row.cells.get(q); if (!x || q < 12 || isNone(x.v)) continue; let t = cellText(x.v); if (!RUS.test(t)) continue;
+        const v = typeof x.v === 'object' && x.v.rt ? {rt: x.v.rt.map(([s, f]) => [text2L(s, c), f])} : typeof x.v === 'string' ? text2L(x.v, c) : x.v;
+        if (cellText(v) === t) continue; set(row, q, v); t = cellText(v); row.h = Math.max(row.h || 15, Math.round((nLinesNL(t, colW(q)) * 12 + 6) * 100) / 100);
+      }
+    });
   }
   async function xlsx(J, res, group, fileName, opt) {
     const wbm = build(J, res, group, fileName);
-    if (opt) { printForm(J, wbm.sheets[0]); const d = devSheet(J, res, wbm.keep, opt.why); wbm.sheets = [wbm.sheets[0], ...(d ? [d] : []), ...(opt.walk ? [wbm.sheets[1]] : [])]; }
+    if (opt) { printForm(J, wbm.sheets[0], wbm.keep); const d = devSheet(J, res, wbm.keep, opt.why); wbm.sheets = [wbm.sheets[0], ...(d ? [d] : []), ...(opt.walk ? [wbm.sheets[1]] : [])]; }
     return {blob: await zip(workbookFiles(wbm, `ИКЖ ${J.id}`)), cables: wbm.cables};
   }
 
@@ -3890,7 +3960,7 @@ function pickJournal(title, pref) {
 /* ---------------------------------------------------------------- header */
 function setHeader({title, sub, back, send, onTitle}) {
   $('#hT1').innerHTML = esc(title || 'IKJ Field').replace(/\./g, '.<wbr>'); $('#hT2').textContent = sub || '';
-  const tl = String(title || '').length; $('#hT1').classList.toggle('long', tl > 18 && tl <= 24); $('#hT1').classList.toggle('xlong', tl > 24);
+  const tl = String(title || '').length + (onTitle ? 2 : 0); $('#hT1').classList.toggle('long', tl > 18 && tl <= 24); $('#hT1').classList.toggle('xlong', tl > 24);
   const b = $('#hBack'); b.classList.toggle('hidden', !back); b.onclick = back ? () => nav(back) : null;
   let a = '';
   if (send) {
@@ -4082,7 +4152,7 @@ function viewFolder(b) {
 }
 
 /* one section: counters by the stages of the КС, parts, lines */
-const nextBox = jid => { const d = S.next[jid] ? diffOf(jid) : null; return d ? `<section class="updbox"><div class="ut"><b>${d.L.every(izOnly) ? (d.L.some(l => l.w.includes('iz')) ? izCnt(S.next[jid].j, lines(d.n)) : T('Signed IKJ taken back: {n}', {n: lines(d.n)})) : `${T('New revision')}: ${chgL(d.L.filter(l => !izOnly(l)).length)}`}</b>${!d.L.every(izOnly) && metaTextOf(S.next[jid].j, 'why') ? `<span class="small">${esc(metaTextOf(S.next[jid].j, 'why'))}</span>` : ''}</div><button class="btn primary sm" data-act="openU" data-j="${esc(jid)}">${T('Update')}</button></section>` : ''; };
+const nextBox = jid => { const d = S.next[jid] ? diffOf(jid) : null; return d ? `<section class="updbox"><div class="ut"><b>${d.L.every(izOnly) ? (d.L.some(l => l.w.includes('iz')) ? izCnt(S.next[jid].j, lines(d.n), d.nf) : T('Signed IKJ taken back: {n}', {n: lines(d.n)})) : `${T('New revision')}: ${chgL(d.L.filter(l => !izOnly(l)).length)}`}</b>${!d.L.every(izOnly) && metaTextOf(S.next[jid].j, 'why') ? `<span class="small">${esc(metaTextOf(S.next[jid].j, 'why'))}</span>` : ''}</div><button class="btn primary sm" data-act="openU" data-j="${esc(jid)}">${T('Update')}</button></section>` : ''; };
 function stageBar(name, a, n, ks) { return `<div class="stg"><div class="sr"><b>${name} ${T('{a} of {b}', {a, b: n})}</b><span class="small muted">${esc(ks)}</span></div>${bar(a, n)}</div>`; }
 function viewJournal(jid) {
   if (isWide()) { viewSectionWide(jid, '*'); return; }
@@ -4264,7 +4334,7 @@ function viewChanges(jid) {
     h += `<div class="card chg"><div class="chl">${l.map(y => `<span>${lineHead(y)}</span>`).join('')}</div>${changeText(l[0])}${work ? `<div class="mk">${I.ok}<span>${T('Your marks on these lines stay: {n}.', {n: lines(work)})}</span></div>` : ''}</div>`; }
   const izx = d.L.filter(l => l.w.includes('izx') && l.n); if (izx.length) h += `<div class="card chg"><b>${T('Signed IKJ taken back: {n}', {n: lines(izx.length)})}</b><div class="small muted">${T('The lines without your own marks are in work again.')}</div><span class="mono tiny">${izx.slice(0, 40).map(l => esc(hasNo(l.n) ? l.n.no : l.mark)).join(', ')}${izx.length > 40 ? ' …' : ''}</span></div>`;
   if (izl.length) { const x2 = x.j, own = izl.filter(l => l.o && !izFree(S.results[jid].cables[l.o.mark])).length, by = new Map(); for (const l of izl) { const D = izDocJ(x2, l.n), k = D ? izName(D) : ''; if (!by.has(k)) by.set(k, {D, l: []}); by.get(k).l.push(l); }
-    h += `<div class="card chg izc"><b class="okc">${T(izNf(x2) ? 'Lines handed over by КС' : 'Lines handed over by signed IKJ')}</b>${[...by].map(([k, v]) => `<div class="izd small">${k ? `<b>${esc(k)}</b> — ` : ''}${lines(v.l.length)}${v.D ? `<br><span class="muted">${izKs(v.D)}</span>` : ''}<br><span class="mono tiny">${v.l.slice(0, 40).map(l => esc(hasNo(l.n) ? l.n.no : l.mark)).join(', ')}${v.l.length > 40 ? ' …' : ''}</span></div>`).join('')}${own ? `<div class="mk">${I.ok}<span>${T('The lines you have marked yourself stay with your marks: {n}.', {n: own})}</span></div>` : ''}</div>`; }
+    h += `<div class="card chg izc"><b class="okc">${T(d.nf ? 'Lines handed over by КС' : 'Lines handed over by signed IKJ')}</b>${[...by].map(([k, v]) => `<div class="izd small">${k ? `<b>${esc(k)}</b> — ` : ''}${lines(v.l.length)}${v.D ? `<br><span class="muted">${izKs(v.D)}</span>` : ''}<br><span class="mono tiny">${v.l.slice(0, 40).map(l => esc(hasNo(l.n) ? l.n.no : l.mark)).join(', ')}${v.l.length > 40 ? ' …' : ''}</span></div>`).join('')}${own ? `<div class="mk">${I.ok}<span>${T('The lines you have marked yourself stay with your marks: {n}.', {n: own})}</span></div>` : ''}</div>`; }
   const order = {route: 0, mark: 1, cable: 2, len: 3, ends: 4, prot: 5, note: 6, add: 7, del: 8}; rest.sort((a, b) => order[a.w[0]] - order[b.w[0]]);
   rest.forEach((l, i) => { h += `<details class="card chg" ${i < 3 ? 'open' : ''}><summary>${lineHead(l)}<span class="small muted${l.o && l.n ? ' kinds' : ''}">${l.w.map(k => T({mark: 'mark', route: 'route', cable: 'cable', len: 'length', ends: 'ends', prot: 'protection', note: 'note', add: 'new line', del: 'removed from the design'}[k])).join(', ')}</span></summary>${changeBody(jid, l)}</details>`; });
   view.innerHTML = h + `<div class="xpbar"><button class="btn primary big" data-act="doU" data-j="${esc(jid)}">${T('Update, keep the marks')}</button><button class="btn ghost" data-act="later">${T('Later')}</button></div>`;
@@ -4291,7 +4361,7 @@ function viewDone() {
     const todo = l => (l.gone ? (l.work ? T('removed from the design, your marks are kept') : T('removed from the design')) : [l.w.includes('add') ? T('new line') : '', l.i && l.i.fresh && !l.w.includes('add') ? T('new to check: {n}', {n: plural(l.i.fresh, 'tray')}) : '', l.i && l.i.moved ? T('became design: {n}', {n: plural(l.i.moved, 'tray')}) : '',
       l.w.includes('cable') ? (l.laid || l.closed ? red(T('another cable in the design — check which one is laid')) : T('another cable in the design')) : '', l.w.includes('len') ? T('another length') : '', l.w.includes('ends') ? T('other ends') : '', l.w.includes('mark') ? T('another mark') : '', l.w.includes('prot') ? T('another protection') : '', l.w.includes('note') ? T('new note') : '',
       l.closed ? red(T('handed over before this revision — check')) : ''].filter(Boolean).join(' · ') || T('nothing to check on the route'));
-    const izn = d.lines.filter(l => l.iz), izo = izn.filter(l => l.own).length; if (izn.length) h += `<div class="card"><b class="okc">${izCnt(S.journals[d.jid], lines(izn.length))}</b>${izo ? `<div class="small muted">${T('The lines you have marked yourself stay with your marks: {n}.', {n: izo})}</div>` : ''}</div>`;
+    const izn = d.lines.filter(l => l.iz), izo = izn.filter(l => l.own).length; if (izn.length) h += `<div class="card"><b class="okc">${izCnt(S.journals[d.jid], lines(izn.length), izNfOf(S.journals[d.jid], izn.map(l => S.idx[d.jid].byMark.get(l.mark)).filter(Boolean)))}</b>${izo ? `<div class="small muted">${T('The lines you have marked yourself stay with your marks: {n}.', {n: izo})}</div>` : ''}</div>`;
     const izq = d.lines.filter(l => l.izx).length; if (izq) h += `<div class="card"><b>${T('Signed IKJ taken back: {n}', {n: lines(izq)})}</b><div class="small muted">${T('The lines without your own marks are in work again.')}</div></div>`;
     const L = d.lines.filter(l => !l.iz && !l.izx).sort((a, b) => (b.closed - a.closed) || (((b.i || {}).fresh || 0) - ((a.i || {}).fresh || 0)));
     h += L.slice(0, 60).map(l => `<button class="card" ${l.gone ? 'disabled' : `data-act="openC" data-j="${esc(d.jid)}" data-m="${esc(l.mark)}"`}><div class="item-top"><span>${noTag(l)}<span class="mark">${esc(l.mark)}</span></span></div><div class="small muted">${todo(l)}</div></button>`).join('');
@@ -5397,7 +5467,7 @@ async function baseCheck(force) {
         if (await takeNew(j, 'base') === 'next') fresh.push(id);
       } catch (e) { if (!e.base && e.message !== 'marks') throw e; console.error('base', id, e); }     /* one bad journal does not stop the others */
     }
-    if (fresh.length) toast(fresh.length === 1 ? T(upIz(fresh) ? 'Signed IKJ: {j}. Your marks stay.' : 'New design: {j}. Your marks stay.', {j: placeOf(fresh[0])}) : T(upIz(fresh) ? 'Signed IKJ: {n}. Your marks stay.' : 'New design: {n}. Your marks stay.', {n: plural(fresh.length, 'journal')}));
+    if (fresh.length) toast(upToast(fresh, fresh.length === 1));
     await baseHave();
     return true;
   } catch (e) {
