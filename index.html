@@ -262,7 +262,7 @@ h5{font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
 .dl{flex:none;width:52px;height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800} .dl:active{background:#eaf2fb}
 .jsum .jt{display:block;font-size:17px;margin:2px 0 6px} .stg{margin:6px 0} .stg .sr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:15px} .stg .bar{margin:5px 0 2px}
 .jsum .btn{margin-top:10px}
-.btn.gone{border-color:#f0c36d;background:var(--warn-bg);color:#5c3900}
+.btn.gone{border-color:#f0c36d;background:var(--warn-bg);color:#5c3900} .btn.gone.df{line-height:1.35} .btn.gone.df .small{font-weight:400} .tl.on .warnc{color:#ffd58a}
 .part .ph{display:flex;align-items:center;gap:8px} .part .pn{flex:1;min-width:0;line-height:1.3} .part .pn b{display:block;font-size:16px} .part .pn .tiny{display:block;font-size:13px}
 .flt{display:flex;gap:6px;overflow-x:auto;margin:0 -12px 10px;padding:0 12px 2px;scrollbar-width:none} .flt::-webkit-scrollbar{display:none}
 .flt button{flex:none;min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:700;font-size:14px;padding:0 11px;white-space:nowrap} .flt button.on{background:var(--hdr);border-color:var(--hdr);color:#fff} .flt button[disabled]{opacity:.4}
@@ -365,7 +365,7 @@ body.wide .rr.kb{outline:3px solid var(--primary);outline-offset:-1px} body.wide
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.1.1';
+const APP_VERSION = '3.1.2';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -784,6 +784,10 @@ Object.assign(RU, {
   "New IKJ": "Новый ИКЖ", "handed over, not yet in a signed IKJ": "сданы, в подписанных ИКЖ их ещё нет", "Handed over, not yet in a signed IKJ": "Сданы, в подписанных ИКЖ ещё нет",
   "Handed over earlier, not checked again: {n}": "Сданы раньше, заново не проверяются: {n}"
 });
+Object.assign(RU, {"Discrepancy": "Расхождение", "discrepancy": "расхождение", "Discrepancies_": "Расхождения", "Discrepancies: {n}": "Расхождения: {n}", "discrepancies: {n}": "расхождения: {n}",
+  "{ks} is handed over, the design has changed since": "{ks} сдана, рабочка потом изменилась", "{ks} are handed over, the design has changed since": "{ks} сданы, рабочка потом изменилась",
+  "Discrepancies not sorted out: {n}. In the IKJ they stand by the new design.": "Расхождения не разобраны: {n}. В ИКЖ они пойдут по новой рабочке.",
+  "program {v}": "программа {v}", "The program has been updated: version {v}": "Программа обновлена: версия {v}"});
 Object.assign(RU, {"{ks} is handed over, but the design of this line has changed since": "{ks} сдана, но рабочка по этой линии потом изменилась", "By signed IKJ and handed-over КС: {n}": "По подписанным ИКЖ и сданным КС: {n}", "Handed-over lines have come": "Пришли сданные линии", "Handed-over lines: {j}. Your marks stay.": "Сданные линии: {j}. Отметки сохранятся."});
 function T(s, p) {
   let r = LANG === 'ru' && RU[s] !== undefined ? RU[s] : s; if (PC_T && /phone/i.test(s)) r = pcWords(s, r);
@@ -1225,6 +1229,17 @@ const izNf = j => !!(j && j.iz && j.iz.length && j.iz.every(D => D.nf)), izPaper
 const izNfOf = (j, cs) => { const D = cs.map(c => izDocJ(j, c)).filter(Boolean); return D.length > 0 && D.every(d => d.nf); };          /* 3.1.1: these very lines */
 const izCnt = (j, n, nf) => T(nf ? 'Handed over by КС: {n}' : 'Handed over by signed IKJ: {n}', {n});
 const izKs = D => (D.reg ? T('{ks} handed over, reg. No. {r}', {ks: esc(D.ks || ''), r: esc(D.reg)}) : D.ok ? T('{ks} handed over', {ks: esc(D.ks || '')}) : D.ks ? T('{ks} is not handed over yet', {ks: esc(D.ks)}) : '') + (D.out ? `${D.ks ? ', ' : ''}${T('letter {o}', {o: esc(D.out)})}` : '');
+/* 3.1.2: «Расхождение» — the КС is handed over, but this line of it is only shown: the design has changed after the laying. It stands in the lists
+   until the line is handed over in this journal or the office takes the mark off. */
+const dfIs = (j, c) => !!(c && c.iz && c.iz.o && (izDocJ(j, c) || {}).ok), dfOn = (jid, c) => dfIs(S.journals[jid], c) && !isClosed(jid, c.mark);
+const dfList = jid => S.journals[jid].cables.filter(c => dfOn(jid, c));
+const dfKs = (j, cs) => [...new Set(cs.map(c => (izDocJ(j, c) || {}).ks).filter(Boolean))].sort(natCmp).join(', ');
+const dfText = (j, cs) => { const k = dfKs(j, cs); return T(k.includes(',') ? '{ks} are handed over, the design has changed since' : '{ks} is handed over, the design has changed since', {ks: k}); };
+/* what exactly differs, in a few words of the office (x / xRu); without them — only that the design has changed */
+const dfWhy = (jid, c) => (LANG === 'ru' ? c.iz.xRu || c.iz.x : c.iz.x || c.iz.xRu) || dfText(S.journals[jid], [c]);
+const dfTip = (jid, c) => esc(`${T('Discrepancy')}: ${dfWhy(jid, c)}`);
+const dfN = jid => { const n = dfList(jid).length; return n ? `<b class="warnc nw">${T('discrepancies: {n}', {n})}</b>` : ''; };
+function dfBtn(jid) { const cs = dfList(jid); return cs.length ? `<button class="btn gone df" data-act="dfShow" data-j="${esc(jid)}"><b>${T('Discrepancies: {n}', {n: lines(cs.length)})}</b><br><span class="small">${esc(dfText(S.journals[jid], cs))}</span></button>` : ''; }
 const izWords = z => (LANG === 'ru' ? z.nRu || z.n : z.n || z.nRu) || '';
 const izBar = (jid, c, rc) => { const D = izDocJ(S.journals[jid], c); return D && rc.iz ? `✓ ${T('Handed over by the {n}', {n: esc(izName(D))})} · ${T('changes are closed')}` : ''; };
 /* under the state of the line: the КС, words of the document; for a line with own marks — what the document says */
@@ -1232,7 +1247,7 @@ function izBox(jid, c, rc) {
   const j = S.journals[jid], D = izDocJ(j, c); if (!D) return ''; const z = c.iz, w = izWords(z), sum = (z.L || []).every(x => x !== null) && (z.L || []).length ? (z.L || []).reduce((a, b) => a + Number(b), 0) : null;
   if (izHas(j, c) && (isIz(rc) || (rc.closed && rc.iz))) return `<div class="izb small">${izKs(D)}${z.u ? `<br>${izPaper(D)}` : ''}${w ? `<br>${esc(w)}` : ''}</div>`;
   const es = z.u || !z.e ? null : izEntries(c), act = es ? es.filter(e => e.st !== ST.NO).map(e => e.fact || e.seg) : null;
-  return `<div class="warnbox izw"><b>${z.o ? (D.nf ? T('{ks} is handed over, but the design of this line has changed since', {ks: esc(D.ks || '')}) : T('The line is in the document, but it is not handed over: {n}', {n: esc(izName(D, 1))})) : T('By the {n} this line is handed over', {n: esc(izName(D))})}</b><div class="small">${izKs(D)}${sum !== null ? `<br>${T('Length')}: ${esc(fmtLen(sum))} ${T('m')}` : ''}${z.u ? `<br>${izPaper(D)}` : `<br>${T('Route')}: ${act ? `<span class="mono">${act.map(x => esc(x)).join(', ')}</span>` : T('as designed')}`}${w ? `<br>${esc(w)}` : ''}${z.o ? '' : `<br>${T('Your marks stay as they are.')}`}</div></div>`;
+  return `<div class="warnbox izw"><b>${dfOn(jid, c) ? T('Discrepancy') + '. ' : ''}${z.o ? (D.nf ? T('{ks} is handed over, but the design of this line has changed since', {ks: esc(D.ks || '')}) : T('The line is in the document, but it is not handed over: {n}', {n: esc(izName(D, 1))})) : T('By the {n} this line is handed over', {n: esc(izName(D))})}</b><div class="small">${izKs(D)}${sum !== null ? `<br>${T('Length')}: ${esc(fmtLen(sum))} ${T('m')}` : ''}${z.u ? `<br>${izPaper(D)}` : `<br>${T('Route')}: ${act ? `<span class="mono">${act.map(x => esc(x)).join(', ')}</span>` : T('as designed')}`}${w ? `<br>${esc(w)}` : ''}${z.o ? '' : `<br>${T('Your marks stay as they are.')}`}</div></div>`;
 }
 function izSum(jid) {
   const j = S.journals[jid]; if (!j.iz || !j.iz.length) return ''; const n = j.iz.map(() => 0); j.cables.forEach(c => { if (izDocJ(j, c) && !c.iz.o) n[c.iz.d]++; });
@@ -4138,7 +4153,7 @@ function secRow(id) {
   const s = jstat(id), r = S.results[id], done = s.closed === n && n > 0, work = s.checked || s.ops.laid || s.laid || s.conn || s.touched;
   const chip = S.next[id] ? `<span class="chip prog">${T('updated')}</span>` : (done ? `<span class="chip closed">${T('handed over')}</span>` : '');
   return `<li class="srow"><button class="sm" data-act="openJ" data-j="${esc(id)}"><span class="sh"><span class="sc">${esc(codeOf(id))}</span>${chip}${vkChip(id)}</span><span class="small muted">${name}</span>
-    <span class="tiny muted">${work ? T('laid {a}, connected {b} of {n}', {a: s.laid, b: s.conn, n}) : `${lines(n)}, ${T('not started')}`}${r.unsent ? ` · <span class="red">${T('not sent {n}', {n: r.unsent})}</span>` : ''}</span></button><span class="cv">${I.chev}</span></li>`;
+    <span class="tiny muted">${work ? T('laid {a}, connected {b} of {n}', {a: s.laid, b: s.conn, n}) : `${lines(n)}, ${T('not started')}`}${dfN(id) ? ` · ${dfN(id)}` : ''}${r.unsent ? ` · <span class="red">${T('not sent {n}', {n: r.unsent})}</span>` : ''}</span></button><span class="cv">${I.chev}</span></li>`;
 }
 function viewFolder(b) {
   const ids = buildingsAll().get(b) || [];
@@ -4166,7 +4181,7 @@ function viewJournal(jid) {
       <div class="small muted">${T('Length by design <b>{d} m</b> · confirmed <b>{c}/{n}</b> cables', {d: fmtLen(s.lenDesign), c: s.lenConf, n: s.cables})}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>
       ${revLine(jid)}${izSum(jid)}
       <button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${tasksButton(jid)}</div>
-    ${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
+    ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts ? `<h4>${T('Parts of the journal')}</h4>${partsOf(jid).map(p => partCard(jid, p)).join('')}
       <div class="grid2"><button class="btn" data-act="allLines" data-tab="cable">${T('All lines in a row')}</button><button class="btn" data-act="allLines" data-tab="tray">${T('By tray')}</button></div>` : listHtml(jid, tab, null)}
     <button class="btn danger-outline" data-act="delJ" style="margin-top:24px">${T('Remove this journal from the phone')}</button>`;
@@ -4179,7 +4194,7 @@ function partCard(jid, p) {
 }
 /* the list of lines: a filter, a search, «by cable / by tray» */
 const lineState = rc => (rc.closed ? 'done' : (hasWork(rc) ? 'wip' : 'new'));
-const FLT = [['all', 'All'], ['new', 'Not started_'], ['wip', 'In work'], ['done', 'Handed over_'], ['rv', 'Changed_']];
+const FLT = [['all', 'All'], ['df', 'Discrepancies_'], ['new', 'Not started_'], ['wip', 'In work'], ['done', 'Handed over_'], ['rv', 'Changed_']];
 function listHtml(jid, tab, part) {
   const q = S.ui.q[jid + ':' + tab] || '';
   return `${part && part !== '*' ? '' : `<div class="tabs" style="margin-top:10px"><button data-act="tab" data-tab="cable" class="${tab === 'cable' ? 'on' : ''}">${T('By cable')}</button><button data-act="tab" data-tab="tray" class="${tab === 'tray' ? 'on' : ''}">${T('By tray')}</button></div>`}
@@ -4193,11 +4208,12 @@ function listInit(jid, tab, part) {
 }
 const partLines = (jid, part) => { const cs = S.journals[jid].cables; return part && part !== '*' ? cs.filter(c => c.section === part) : cs; };
 const renderFilter = (jid, part) => filterRow($('#jflt'), jid, part);
+const fltOk = (jid, c, f) => { const rc = S.results[jid].cables[c.mark]; return f === 'all' || (f === 'rv' ? isRv(rc) : f === 'df' ? dfOn(jid, c) : lineState(rc) === f); };
 function filterRow(box, jid, part) {
-  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, rv: 0};
-  for (const c of cs) { const rc = R[c.mark]; n[lineState(rc)]++; if (isRv(rc)) n.rv++; }
+  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, rv: 0, df: 0};
+  for (const c of cs) { const rc = R[c.mark]; n[lineState(rc)]++; if (isRv(rc)) n.rv++; if (dfOn(jid, c)) n.df++; }
   const cur = S.ui.flt[jid] || 'all'; if (cur !== 'all' && !n[cur]) S.ui.flt[jid] = 'all';
-  box.innerHTML = FLT.filter(([k]) => k === 'all' || n[k] || (k !== 'rv')).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
+  box.innerHTML = FLT.filter(([k]) => n[k] || (k !== 'rv' && k !== 'df')).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
 }
 function viewLines(jid, part) {
   if (isWide()) { viewSectionWide(jid, part); return; }
@@ -4220,14 +4236,14 @@ function cableCard(jid, c) {
     <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${lenTag(c, rc)}${c.sheet ? T(' · sheet ') + esc(c.sheet) : ''}</div>
     <div class="small ft">${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div>
     ${s.total && s.checked ? bar(s.checked, s.total) : ''}${info.length ? `<div class="small muted">${info.join(' · ')}</div>` : ''}
-    ${isRv(rc) ? `<div class="small warnc"><b>${T('The design changed')}</b></div>` : ''}${w ? `<div class="small warnc">${w.here ? T('Also printed in {j}', {j: esc(placeOf(w.j))}) : T('Hand over in {j}, not here', {j: esc(placeOf(w.j))})}</div>` : ''}
+    ${dfOn(jid, c) ? `<div class="small warnc"><b>${T('Discrepancy')}:</b> ${esc(dfWhy(jid, c))}</div>` : ''}${isRv(rc) ? `<div class="small warnc"><b>${T('The design changed')}</b></div>` : ''}${w ? `<div class="small warnc">${w.here ? T('Also printed in {j}', {j: esc(placeOf(w.j))}) : T('Hand over in {j}, not here', {j: esc(placeOf(w.j))})}</div>` : ''}
   </button>`;
 }
 function renderJList(jid, tab, q, part) {
   const j = S.journals[jid], qs = squash(q); let h = '';
   if (tab === 'cable') {
     renderFilter(jid, part);
-    const f = S.ui.flt[jid] || 'all', R = S.results[jid].cables, list = partLines(jid, part).filter(c => (!qs || squash(c.no).includes(qs) || squash(c.mark).includes(qs) || squash(c.from + ' ' + c.to).includes(qs)) && (f === 'all' || (f === 'rv' ? isRv(R[c.mark]) : lineState(R[c.mark]) === f)));
+    const f = S.ui.flt[jid] || 'all', list = partLines(jid, part).filter(c => (!qs || squash(c.no).includes(qs) || squash(c.mark).includes(qs) || squash(c.from + ' ' + c.to).includes(qs)) && fltOk(jid, c, f));
     const secs = (j.sections || []).length > 1 && !(part && part !== '*') ? j.sections : null; let last = null;
     for (const c of list) {
       if (!isWide() && secs && c.section !== last) { last = c.section; const s = secs.find(x => x.id === c.section);
@@ -4272,7 +4288,7 @@ function renderGlobal(q) {
     const [id, sec] = k.split('\u0001'), R = S.results[id].cables;
     if (multi) h += `<div class="sec-h">${esc(placeOf(id))}${sec ? ', ' + esc(partShort(id, sec)) : (secNameOf(id) ? ', ' + esc(secNameOf(id)) : '')}</div>`;
     h += cs.map(c => { const rc = R[c.mark]; return `<button class="card g ${rc && rc.closed ? 'closed' : ''}" data-act="openGC" data-j="${esc(id)}" data-m="${esc(c.mark)}">
-      <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${rc && rc.closed ? `<span class="chip closed">${T('✓ Handed over')}</span>` : ''}</div>
+      <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${rc && rc.closed ? `<span class="chip closed">${T('✓ Handed over')}</span>` : dfOn(id, c) ? `<b class="small warnc" title="${dfTip(id, c)}">${T('Discrepancy')}</b>` : ''}</div>
       <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len ?? '?')} ${T('m')}</div><div class="tiny muted ft">${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div></button>`; }).join('');
   }
   if (js.length) h = js.map(id => (S.journals[id] ? `<button class="card" data-act="openJ" data-j="${esc(id)}"><b class="mono">${esc(placeOf(id))}</b><div class="small muted">${esc([secNameOf(id), ksBase(id)].filter(Boolean).join(', '))}</div></button>`
@@ -4475,13 +4491,13 @@ function treeSec(id, on) {
 }
 /* ---- the lines of the section, next to the card */
 function lineList(jid, part, keep) {
-  const qs = squash(S.ui.q[jid + ':cable'] || ''), f = S.ui.flt[jid] || 'all', R = S.results[jid].cables;
-  return partLines(jid, part).filter(c => c.mark === keep || ((!qs || squash(c.no).includes(qs) || squash(c.mark).includes(qs) || squash(c.from + ' ' + c.to).includes(qs)) && (f === 'all' || (f === 'rv' ? isRv(R[c.mark]) : lineState(R[c.mark]) === f))));
+  const qs = squash(S.ui.q[jid + ':cable'] || ''), f = S.ui.flt[jid] || 'all';
+  return partLines(jid, part).filter(c => c.mark === keep || ((!qs || squash(c.no).includes(qs) || squash(c.mark).includes(qs) || squash(c.from + ' ' + c.to).includes(qs)) && fltOk(jid, c, f)));
 }
 function paintSideLines(r, follow) {
   const box = $('#slines'); if (!box) return; const jid = r.jid, part = sidePartOf(jid, r.mark), R = S.results[jid].cables, L = lineList(jid, part, r.mark), y = box.scrollTop;
   filterRow($('#sflt'), jid, part);
-  box.innerHTML = L.map(c => { const rc = R[c.mark], st = lineState(rc); return `<button class="tl ${c.mark === r.mark ? 'on' : ''}" data-act="navC" data-m="${esc(c.mark)}" ${c.mark === r.mark ? 'aria-current="true"' : ''}><span class="dot ${st} ${isConn(rc) ? 'conn' : ''}" title="${st === 'done' ? T('✓ Handed over') : (st === 'wip' ? T('In progress') : T('Not started'))}"></span>${hasNo(c) ? `<span class="no">${esc(c.no)}</span>` : ''}<span class="mk2">${esc(c.mark)}</span>${isRv(rc) ? '<b class="warnc">!</b>' : ''}<span class="cnt">${esc(c.len ?? '?')} ${T('m')}</span></button>`; }).join('') || `<p class="small muted" style="margin:10px">${T('No lines here.')}</p>`;
+  box.innerHTML = L.map(c => { const rc = R[c.mark], st = lineState(rc); return `<button class="tl ${c.mark === r.mark ? 'on' : ''}" data-act="navC" data-m="${esc(c.mark)}" ${c.mark === r.mark ? 'aria-current="true"' : ''}><span class="dot ${st} ${isConn(rc) ? 'conn' : ''}" title="${st === 'done' ? T('✓ Handed over') : (st === 'wip' ? T('In progress') : T('Not started'))}"></span>${hasNo(c) ? `<span class="no">${esc(c.no)}</span>` : ''}<span class="mk2">${esc(c.mark)}</span>${dfOn(jid, c) ? `<b class="warnc" title="${dfTip(jid, c)}">!</b>` : isRv(rc) ? '<b class="warnc">!</b>' : ''}<span class="cnt">${esc(c.len ?? '?')} ${T('m')}</span></button>`; }).join('') || `<p class="small muted" style="margin:10px">${T('No lines here.')}</p>`;
   box.scrollTop = y; const on = box.querySelector('.tl.on');
   if (follow && on) { const a = on.offsetTop, b = a + on.offsetHeight; if (a < box.scrollTop + 40 || b > box.scrollTop + box.clientHeight - 40) box.scrollTop = Math.max(0, a - box.clientHeight / 2); }
 }
@@ -4493,7 +4509,7 @@ function linesTable(jid, list, secs) {
   const nos = list.some(hasNo), row = c => {
     const rc = R[c.mark], s = cableStats(rc), st = lineState(rc), f = rc.factLength, w = twinOf(c), chips = [];
     chips.push(st === 'done' ? `<span class="chip closed">${T('handed over')}</span>` : (st === 'wip' ? `<span class="chip prog">${T('in work')}</span>` : `<span class="muted">${T('not started')}</span>`));
-    if (isConn(rc)) chips.push(`<span class="chip ok">${T('connected')}</span>`); if (isRv(rc)) chips.push(`<b class="warnc">${T('the design changed')}</b>`); if (w && !w.here) chips.push(`<b class="warnc">${T('hand over in {j}', {j: esc(placeOf(w.j))})}</b>`);
+    if (isConn(rc)) chips.push(`<span class="chip ok">${T('connected')}</span>`); if (dfOn(jid, c)) chips.push(`<b class="warnc" title="${dfTip(jid, c)}">${T('discrepancy')}</b>`); if (isRv(rc)) chips.push(`<b class="warnc">${T('the design changed')}</b>`); if (w && !w.here) chips.push(`<b class="warnc">${T('hand over in {j}', {j: esc(placeOf(w.j))})}</b>`);
     return `<tr data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}" class="${st}">${nos ? `<td class="no">${hasNo(c) ? esc(c.no) : ''}</td>` : ''}<td class="mk3"><button data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">${esc(c.mark)}</button><span class="mt">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></span></td><td class="ty">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></td>${endCell(tx(c, 'from'))}${endCell(tx(c, 'to'))}
       <td class="r">${esc(c.len ?? '?')}</td><td class="r">${f === null || f === undefined ? '<span class="muted">—</span>' : (Number(f) === lenNum(c.len) ? `<b class="okc">${esc(fmtLen(Number(f)))}</b>` : `<b class="blue">${esc(fmtLen(Number(f)))}</b>`)}</td>
       <td class="r nw">${s.total ? `<span class="${s.checked === s.total ? 'okc' : ''}">${s.checked}/${s.total}</span>` : '<span class="muted">—</span>'}${s.changes ? ` <b class="blue" title="${T('{n} changes', {n: s.changes})}">±${s.changes}</b>` : ''}</td><td class="stc">${chips.join(' ')}</td></tr>`; };
@@ -4510,7 +4526,7 @@ function viewSectionWide(jid, part) {
       <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>${revLine(jid)}${izSum(jid)}</div>
       <div>${stageBar(T('Laid'), s.laid, s.cables, ksShort(ksList(jid, 'l')))}${stageBar(T('Connected'), s.conn, s.cables, ksShort(ksList(jid, 'c')))}</div>
       <div class="wact"><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${tasksButton(jid)}</div></div>
-    ${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
+    ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts.length ? `<div class="wtabs" role="tablist">${[{id: '*'}, ...parts].map(x => `<button role="tab" aria-selected="${x.id === cur}" class="${x.id === cur ? 'on' : ''}" data-act="tabP" data-p="${esc(x.id)}">${x.id === '*' ? T('All lines') : esc(partName(jid, x))} <span>${partLines(jid, x.id).length}</span></button>`).join('')}</div>` : ''}
     <div class="wtools"><input class="search mono" type="search" id="jq" value="${esc(S.ui.q[jid + ':' + tab] || '')}" placeholder="${tab === 'cable' ? T('Cable No. or mark, e.g. 4.0012') : T('Find tray, e.g. 109')}" autocomplete="off" spellcheck="false">${tab === 'cable' ? '<div class="flt" id="jflt"></div>' : '<span></span>'}
       <div class="tabs"><button data-act="tab" data-tab="cable" class="${tab === 'cable' ? 'on' : ''}">${T('By cable')}</button><button data-act="tab" data-tab="tray" class="${tab === 'tray' ? 'on' : ''}">${T('By tray')}</button></div></div><div id="jlist" class="${tab === 'tray' ? 'wgrid' : ''}"></div>
@@ -4520,7 +4536,7 @@ function viewSectionWide(jid, part) {
 function folderTable(ids) {
   return `<table class="wt ws"><thead><tr><th>${T('Section_')}</th><th>${T('What it is')}</th><th>${T('KS')}</th><th class="r">${T('Lines_')}</th><th class="r">${T('Laid')}</th><th class="r">${T('Connected')}</th><th class="r">${T('Handed over_')}</th><th class="r opt">${T('Not sent')}</th><th></th></tr></thead><tbody>${SEC_GROUPS.map(([g, title]) => { const l = ids.filter(id => groupOf(id) === g); return !l.length ? '' : `<tr class="sec"><td colspan="9"><b>${T(title)}</b></td></tr>` + l.map(id => {
     const j = S.journals[id], n = j ? j.cables.length : (metaOf(id).q || 0), s = j ? jstat(id) : null, r = S.results[id], v = x => (s ? (x ? `<b>${x}</b>` : '<span class="muted">0</span>') : '<span class="muted">—</span>');
-    return `<tr ${j ? `data-act="openJ" data-j="${esc(id)}"` : ''} class="${j ? '' : 'none'}"><td class="mk3">${j ? `<button data-act="openJ" data-j="${esc(id)}">${esc(codeOf(id))}</button>` : esc(codeOf(id))}</td><td>${esc(secNameOf(id))}${S.next[id] ? ` <span class="chip prog">${T('updated')}</span>` : ''}${vkChip(id)}</td><td class="nw">${esc(ksBase(id))}</td><td class="r">${n}</td><td class="r">${v(s && s.laid)}</td><td class="r">${v(s && s.conn)}</td><td class="r">${v(s && s.closed)}</td><td class="r opt">${r && r.unsent ? `<b class="red">${r.unsent}</b>` : ''}</td>
+    return `<tr ${j ? `data-act="openJ" data-j="${esc(id)}"` : ''} class="${j ? '' : 'none'}"><td class="mk3">${j ? `<button data-act="openJ" data-j="${esc(id)}">${esc(codeOf(id))}</button>` : esc(codeOf(id))}</td><td>${esc(secNameOf(id))}${S.next[id] ? ` <span class="chip prog">${T('updated')}</span>` : ''}${vkChip(id)}${j && dfN(id) ? ` <span class="small">${dfN(id)}</span>` : ''}</td><td class="nw">${esc(ksBase(id))}</td><td class="r">${n}</td><td class="r">${v(s && s.laid)}</td><td class="r">${v(s && s.conn)}</td><td class="r">${v(s && s.closed)}</td><td class="r opt">${r && r.unsent ? `<b class="red">${r.unsent}</b>` : ''}</td>
       <td class="r">${j ? `<span class="cv">${I.chev}</span>` : `<button class="btn sm" data-act="getJ" data-j="${esc(id)}" aria-label="${T('Load')}" ${S.net.dl[id] ? 'disabled' : ''}>${I.down}<span class="opt">${S.net.dl[id] ? '…' : T('Load')}</span></button>`}</td></tr>`; }).join(''); }).join('')}</tbody></table>`;
 }
 /* the first page on a computer: the tree stands on the left, here — what to do now */
@@ -4700,17 +4716,19 @@ function lineIssues(j, c, rc) {
 }
 /* res: a walk file, or nothing — the marks of this device. only: Set of marks */
 function ikzCheck(jid, res, only) {
-  const j = S.journals[jid], by = res ? new Map((res.cables || []).map(c => [IKJX.normMark(c.mark), c])) : null, gen = [], lines = []; let idle = 0, n = 0, iz = 0;
+  const j = S.journals[jid], by = res ? new Map((res.cables || []).map(c => [IKJX.normMark(c.mark), c])) : null, gen = [], lines = [], df = []; let idle = 0, n = 0, iz = 0;
   if (S.next[jid]) gen.push(T('A new revision of this journal is out. Update the journal first.'));
   if (res && res.journal && res.journal.hash && res.journal.hash !== j.hash) gen.push(T('The walk was made on another revision of the journal.'));
   for (const c of j.cables) {
     if (only && !only.has(c.mark)) continue; n++;
     const rc = by ? by.get(IKJX.normMark(c.mark)) : S.results[jid].cables[c.mark];
+    if (dfIs(j, c) && !(rc && (rc.closed || rc.finished))) df.push(c);
     if (!startedLine(rc)) { idle++; continue; }
     if (isIz(rc)) { iz++; continue; }
     const l = lineIssues(j, c, rc); if (l.length) lines.push({c, l, lvl: l[0].l});
   }
-  return {gen, lines, idle, iz, n, bad: lines.filter(x => x.lvl === 1).length, look: lines.filter(x => x.lvl === 2).length};
+  if (df.length) gen.push(T('Discrepancies not sorted out: {n}. In the IKJ they stand by the new design.', {n: plural(df.length, 'line')}));
+  return {gen, lines, idle, iz, n, df: df.length, bad: lines.filter(x => x.lvl === 1).length, look: lines.filter(x => x.lvl === 2).length};
 }
 /* ---- why the route differs */
 const WHY = {iz: ['As in the signed IKJ', 'По подписанному ИКЖ'], full: ['The design shelf is full', 'Проектная полка заполнена'], none: ['The design tray is not installed', 'Проектная трасса не смонтирована'],
@@ -5660,7 +5678,8 @@ async function lgPoll() {
 setInterval(() => { if (document.visibilityState === 'visible' && !lgBusy && baseId() && !hasBase() && LG().step === 'wait') lgPoll().catch(() => {}); }, 12000);
 
 /* ---- the administrator: requests and people */
-const admDev = p => (p.dev.length ? p.dev.map(d => `${esc(d.d)}${d.at ? `, ${T('last seen {t}', {t: esc(fmtTime(d.at))})}` : ''}${d.old ? ` <b class="warnc">${T('old revisions: {n}', {n: d.old})}</b>` : ''}`).join('<br>') : T('not logged in yet'));
+const verNum = v => String(v || '').split('.').reduce((a, x) => a * 1000 + (Number(x) || 0), 0);
+const admDev = p => (p.dev.length ? p.dev.map(d => `${esc(d.d)}${d.at ? `, ${T('last seen {t}', {t: esc(fmtTime(d.at))})}` : ''}${d.app ? `, ${verNum(d.app) < verNum(APP_VERSION) ? `<b class="warnc">${T('program {v}', {v: esc(d.app)})}</b>` : T('program {v}', {v: esc(d.app)})}` : ''}${d.old ? ` <b class="warnc">${T('old revisions: {n}', {n: d.old})}</b>` : ''}`).join('<br>') : T('not logged in yet'));
 function viewAdm() {
   setHeader({title: T('Administrator'), sub: T('requests and people'), back: '#/'});
   const paint = () => {
@@ -5786,6 +5805,7 @@ const onAct = async ev => {
     case 'openHome': nav('#/'); break;
     case 'gqClr': S.ui.gq = ''; $('#gq').value = ''; $('.sx').classList.add('hidden'); renderGlobal(''); break;
     case 'openP': nav(rL(jid, el.dataset.p)); break;
+    case 'dfShow': S.ui.flt[jid] = 'df'; S.ui.tab[jid] = 'cable'; delete S.ui.q[jid + ':cable']; if (!isWide() && usesParts(jid)) nav(rL(jid, '*')); else if (isWide() && r.part && r.part !== '*') go(rL(jid, '*'), {replace: true}); else { render(); const t = !isWide() && view.querySelector('.tabs'); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - $('header.top').offsetHeight - 10); } break;
     case 'allLines': S.ui.tab[jid] = el.dataset.tab; nav(rL(jid, '*')); break;
     case 'flt': S.ui.flt[jid] = el.dataset.f; if (r.v === 'cable') paintSideLines(r); else renderJList(jid, 'cable', $('#jq') ? $('#jq').value : '', r.part || null); break;
     case 'unit': S.settings.unit = el.dataset.u; saveSettings(); { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
@@ -5901,17 +5921,50 @@ view.addEventListener('change', ev => { const el = ev.target.closest('[data-nt=s
 view.addEventListener('change', ev => { const el = ev.target.closest('[data-xp]'); if (el) xpToggle(el); });
 $('#fileBackup').addEventListener('change', async ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (f) doRestore(f); });
 
-/* ---------------------------------------------------------------- install / service worker */
+/* ---------------------------------------------------------------- install / service worker
+   3.1.2: the program looks for a new version by itself — at the start (the browser does it), when the person comes back, every half an hour — and puts
+   it on when nobody is at work: nothing has been touched since the start, or for ten minutes with no window and no input open. In the middle of work
+   there is only the button. Marks are saved at once, so nothing is lost; the same screen opens again, at the same place. */
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; if (parseRoute().v === 'home') render(); });
 window.addEventListener('appinstalled', () => { S.installEvt = null; toast(T('App installed ✓')); });
+const UP = {reg: null, w: null, look: Date.now(), touch: 0}, UP_LOOK = 30 * 60 * 1000, UP_IDLE = 10 * 60 * 1000;
+['pointerdown', 'touchstart', 'wheel', 'keydown', 'input'].forEach(k => window.addEventListener(k, () => { UP.touch = Date.now(); }, {capture: true, passive: true}));
+const upKept = () => { try { return JSON.parse(sessionStorage.getItem('ikjUp')) || null; } catch (e) { return null; } };
+function upPut() {
+  window.__ikjUpdating = true;
+  try { sessionStorage.setItem('ikjUp', JSON.stringify({at: Date.now(), key: location.hash || '#/', y: window.scrollY, flt: S.ui.flt, tab: S.ui.tab, q: S.ui.q, list: S.ui.list})); } catch (e) {}
+  if (!UP.reg.waiting || UP.w.state === 'activated') { location.reload(); return; }          /* another window of the program has put it on already */
+  UP.w.postMessage('skipWaiting');
+}
+/* by itself: true — the new version is being put on */
+function upSelf() {
+  if (!UP.w || window.__ikjUpdating || S.net.busy || Object.keys(S.net.dl).length || sheetOpen() || !$('#busy').classList.contains('hidden')) return false;
+  if (UP.touch && (Date.now() - UP.touch < UP_IDLE || !calmView())) return false;
+  const k = upKept(); if (k && Date.now() - k.at < UP_IDLE) return false;                      /* never in a circle */
+  try { sessionStorage.setItem('ikjUpT', '1'); } catch (e) { return false; }                  /* no memory of the last time — only the button */
+  upPut(); return true;
+}
+function upLook() {
+  if (!UP.reg || UP.w || navigator.onLine === false || Date.now() - UP.look < UP_LOOK) return;
+  UP.look = Date.now(); UP.reg.update().catch(() => {});
+}
+/* after the update: the same place of the same screen */
+function upBack() {
+  const k = upKept(); if (!k || Date.now() - k.at > 60000 || k.key !== (location.hash || '#/')) return;
+  S.ui.scroll[k.key] = k.y; for (const x of ['flt', 'tab', 'q', 'list']) Object.assign(S.ui[x], k[x] || {});
+}
 function registerSW() {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (window.__ikjUpdating && !reloading) { reloading = true; location.reload(); } });
   navigator.serviceWorker.register('sw.js').then(reg => {
-    const show = w => { $('#upd').classList.remove('hidden'); $('#updBtn').onclick = () => { window.__ikjUpdating = true; w.postMessage('skipWaiting'); }; };
-    if (reg.waiting && navigator.serviceWorker.controller) show(reg.waiting);
-    reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) show(w); }); });
+    UP.reg = reg;
+    const show = w => { UP.w = w; $('#updBtn').onclick = upPut; if (!upSelf()) $('#upd').classList.remove('hidden'); };
+    const watch = w => { if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) show(w); }); };
+    if (reg.waiting && navigator.serviceWorker.controller) show(reg.waiting); else watch(reg.installing);
+    reg.addEventListener('updatefound', () => watch(reg.installing));
+    const tick = () => { upSelf(); upLook(); };
+    setInterval(tick, 60 * 1000); window.addEventListener('online', tick); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); });
   }).catch(e => console.warn('SW', e));
 }
 
@@ -5929,6 +5982,7 @@ function registerSW() {
     }
   } catch (e) { console.error(e); }
   for (const id in S.journals) await formForChat(id);                 /* 2.0.4: journals from a chat loaded by 2.0.3 */
+  const knew = !!S.settings.lang, was = S.settings.appv;                     /* 3.1.2 */
   if (!S.settings.lang) S.settings.lang = /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
   LANG = S.settings.lang === 'ru' ? 'ru' : 'en'; applyLang();
   for (const id in S.journals) {
@@ -5939,8 +5993,9 @@ function registerSW() {
   }
   for (const ej of [].concat(EMBEDDED_JOURNAL || [])) if (!S.journals[ej.id]) { try { await addJournal(ej, {silent: true}); } catch (e) { console.error(e); } }
   try { if (navigator.storage && navigator.storage.persist) { S.persisted = await navigator.storage.persisted(); if (!S.persisted) S.persisted = await navigator.storage.persist(); } } catch (e) {}
-  registerSW();
+  registerSW(); upBack();
   S.ready = true; render();
+  if (was !== APP_VERSION) { S.settings.appv = APP_VERSION; saveSettings(); if (knew) toast(T('The program has been updated: version {v}', {v: APP_VERSION})); }
   await baseIdLoad(); if (gate() || baseId()) calmRender(); baseCheck();
 })();
 </script>
