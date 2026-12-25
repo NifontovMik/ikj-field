@@ -345,6 +345,16 @@ body.wide .rr.kb{outline:3px solid var(--primary);outline-offset:-1px} body.wide
 .izs{margin-top:8px}.izs summary{cursor:pointer;font-weight:700;color:var(--ok);min-height:32px;display:flex;align-items:center}.izd{padding:6px 0;border-top:1px solid var(--line)}
 
 .rvl summary{cursor:pointer;display:inline-block;padding:4px 0}.rvl details[open]{margin-bottom:6px}.locked .rr .rb.wonly{visibility:hidden}
+/* 3.2.0: the marks go to the base by themselves; «Laid» with the date */
+.hsend.sy{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;white-space:nowrap;padding:0 11px} .hsend.sy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none} .hsend.sy.ok svg{stroke:#8fe3a9} .hsend.sy.wait{background:#ffd166;color:#3a2a00}
+.laidbox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:15px} .laidbox.on{background:var(--ok-bg);border-color:#b7dfc2} .laidbox .lt{min-width:0;line-height:1.35} .laidbox .btn.sm{min-height:46px;max-width:46%}
+.jsum .btn.lay{border-color:var(--ok);color:var(--ok)}
+.laybar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:end;border-top:1px solid var(--line);margin-top:4px} .laybar .lb label{display:block;font-size:13px;color:var(--muted);margin:0 2px 3px} .laybar .inp{width:152px;min-height:52px;font-size:16px} .laybar .btn{min-height:52px} .laybar #lyDoc,.laybar .hint{grid-column:1/-1;margin:0} .laybar .hint:empty{display:none}
+#lyF{margin:0 -12px 10px} #lyP{margin:0 0 10px;min-height:46px}
+body.wide .laidbox{font-size:14px;padding:6px 6px 6px 10px} body.wide .laidbox .btn.sm{min-height:38px;font-size:14px;padding:4px 12px;white-space:normal} body.wide .hsend.sy{min-height:36px;font-size:14px}
+body.wide #lyList{padding:6px 12px} body.wide #lyF{margin:0 0 10px;padding:0} body.wide .laybar{grid-template-columns:auto minmax(260px,420px) auto 1fr;padding-bottom:12px} body.wide .laybar #lyDoc{grid-column:auto;width:auto} body.wide .laybar .hint{align-self:center;grid-column:auto}
+@media (max-width:360px){.hsend.sy{padding:0 8px;gap:4px} .laybar .inp{width:140px;font-size:15px;padding:6px 6px}}
+.btn.alink{display:block;text-align:center;text-decoration:none;color:var(--ink);line-height:1.3}
 </style>
 </head>
 <body>
@@ -365,7 +375,7 @@ body.wide .rr.kb{outline:3px solid var(--primary);outline-offset:-1px} body.wide
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.1.4';
+const APP_VERSION = '3.2.0';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -396,7 +406,7 @@ const $ = (s, el) => (el || document).querySelector(s);
 const view = $('#view'), sheet = $('#sheet');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc = encodeURIComponent, dec = decodeURIComponent;
-const nowIso = () => new Date().toISOString();
+const nowMs = () => Date.now() + (typeof S === 'undefined' || !S.settings ? 0 : S.settings.syOff || 0), nowIso = () => new Date(nowMs()).toISOString();      /* 3.2.0: by the clock of the base, when the clock of the device is wrong */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const NAT = new Intl.Collator('en', {numeric: true, sensitivity: 'base'}), natCmp = (a, b) => NAT.compare(String(a), String(b));      /* 3.0: one collator — 143 journals are sorted at once */
 const normCode = s => String(s || '').trim().toUpperCase().replace(/\s+/g, '').replace(/,/g, '.');
@@ -789,6 +799,25 @@ Object.assign(RU, {"Discrepancy": "Расхождение", "discrepancy": "ра
   "Discrepancies not sorted out: {n}. In the IKJ they stand by the new design.": "Расхождения не разобраны: {n}. В ИКЖ они пойдут по новой рабочке.",
   "program {v}": "программа {v}", "The program has been updated: version {v}": "Программа обновлена: версия {v}"});
 Object.assign(RU, {"{ks} is handed over, but the design of this line has changed since": "{ks} сдана, но рабочка по этой линии потом изменилась", "By signed IKJ and handed-over КС: {n}": "По подписанным ИКЖ и сданным КС: {n}", "Handed-over lines have come": "Пришли сданные линии", "Handed-over lines: {j}. Your marks stay.": "Сданные линии: {j}. Отметки сохранятся."});
+Object.assign(RU, {
+  "in the base": "в базе", "waiting_": "ждут", "waiting: {n}": "ждут связи: {n}", "waiting for the connection: {n}": "ждут связи: {n}", "all marks are in the base": "все отметки в базе", "All marks are in the base": "Все отметки в базе",
+  "Waiting for the connection: {n}": "Ждут связи: {n}", "They are saved on this device and go to the base by themselves as soon as there is internet. You need not press anything.": "Они сохранены на этом устройстве и сами уйдут в базу, как только появится интернет. Нажимать ничего не нужно.",
+  "Every mark goes to the base by itself. Nothing has to be sent.": "Каждая отметка уходит в базу сама. Отправлять ничего не нужно.", "Last exchange with the base: {t}": "Последний обмен с базой: {t}", "Photos stay on this device.": "Фото остаются на этом устройстве.",
+  "Try now": "Попробовать сейчас", "Save the marks to a file…": "Сохранить отметки в файл…", "No connection with the base. The marks are saved here and will go by themselves.": "Связи с базой нет. Отметки сохранены здесь и уйдут сами.",
+  "Marked by {n}, {t}": "Отметил {n}, {t}", "Waiting_": "Ждут связи", "The table of marks (Google)": "Таблица отметок (Google)", "It opens under the mail where the base lives.": "Открывается под той почтой, на которой лежит база.",
+  "Give the date of laying.": "Укажите дату прокладки.", "This date has not come yet: {d}. Check the date.": "Эта дата ещё не наступила: {d}. Проверьте дату.", "Check the year: {d}.": "Проверьте год: {d}.",
+  "Cable laid": "Проложен", "Not laid": "Не проложен", "date by the document: {s}": "дата из документа: {s}", "the date of laying is not given": "дата прокладки не указана", "by the document it is laid: {s}": "по документу проложен: {s}",
+  "Give the date…": "Указать дату…", "Laid…": "Проложен…", "The cable is laid": "Кабель проложен", "Date of laying": "Дата прокладки", "Laid, m (if measured)": "Проложено, м (если мерили)", "design {n}": "по РД {n}",
+  "By the document {s}: {d}": "По документу {s}: {d}", "Drum, joints, photo…": "Барабан, муфты, фото…", "Remove the date": "Убрать дату", "Not laid (remove the mark)": "Не проложен (снять отметку)", "Laid: {n}": "Проложено: {n}",
+  "Not laid_": "Не проложены", "By documents laid, no mark yet": "По документам проложены, отметки нет", "Laid, no date": "Проложены, без даты", "Laid_": "Проложены", "by the document: {s}": "по документу: {s}",
+  "Laid lines": "Проложенные линии", "Tick the lines laid on one day, give the date and press the button. Then the next day.": "Отметьте линии, проложенные в один день, поставьте дату и нажмите кнопку. Потом следующий день.",
+  "All parts": "Все части", "✓ Laid {d}: {n}": "✓ Проложено {d}: {n}", "Tick the lines": "Отметьте линии", "Take the dates from the documents: {n}": "Поставить даты из документов: {n}",
+  "{n} already have another date of laying. Replace it with {d}?": "Другая дата прокладки уже стоит: {n}. Заменить её на {d}?", "Replace the date": "Заменить дату", "Mark the laid lines…": "Отметить проложенные…", "laid {d}": "проложен {d}",
+  "IKJ Field {v}. Works without internet. The marks are kept on this device and go to the base by themselves when there is internet.": "IKJ Field {v}. Работает без интернета. Отметки хранятся на этом устройстве и сами уходят в базу, когда есть интернет.",
+  "Not in the base yet: {n}. They will be lost!": "Ещё не ушли в базу: {n}. Они пропадут!", "The marks that are in the base will come back when you load the journal again.": "Отметки, которые уже в базе, вернутся, когда вы загрузите журнал снова.",
+  "These lines are no longer in the journal. Your marks are kept and go to the base.": "Этих линий больше нет в журнале. Ваши отметки сохранены и уходят в базу.",
+  "the cable on the tray with its tag and the tray number": "кабель на полке с биркой и номером полки"
+});
 function T(s, p) {
   let r = LANG === 'ru' && RU[s] !== undefined ? RU[s] : s; if (PC_T && /phone/i.test(s)) r = pcWords(s, r);
   if (p) r = r.replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
@@ -1154,8 +1183,8 @@ function renamedPairs(a, b) {
 /* the route is really the same line only when most of its trays stayed: then the marks go along with the new mark */
 const sameLine = (o, c) => { const a = new Set((o.route || []).flatMap(codesOf)), b = (c.route || []).flatMap(codesOf); return a.size === 0 && !b.length ? normTxt(tx(o, 'to')) === normTxt(tx(c, 'to')) : b.length > 0 && b.filter(x => a.has(x)).length >= Math.max(a.size, b.length) / 2; };
 function mergeResult(old, j, oj) {
-  const res = newResult(j), changed = [], infos = {}, ren = oj ? renamedPairs(oj, j) : new Map(), O = new Map(oj ? oj.cables.map(c => [c.mark, c]) : []);
-  Object.assign(res, {created: old.created, lastSent: old.lastSent, unsent: old.unsent || 0, updated: old.updated});
+  const T0 = syTimes(old), res = newResult(j), changed = [], infos = {}, ren = oj ? renamedPairs(oj, j) : new Map(), O = new Map(oj ? oj.cables.map(c => [c.mark, c]) : []);
+  Object.assign(res, {created: old.created, lastSent: old.lastSent, unsent: old.unsent || 0, updated: old.updated}, old.sy ? {sy: old.sy} : {});
   const was = new Set(), orphans = Object.assign({}, old.orphans || {});
   for (const c of j.cables) {
     let from = c.mark, oc = old.cables[c.mark], o = O.get(c.mark);
@@ -1167,7 +1196,7 @@ function mergeResult(old, j, oj) {
     res.cables[c.mark] = nc; infos[c.mark] = info; if (!same) changed.push(c.mark);
   }
   for (const m in old.cables) if (!was.has(m)) { const rc = old.cables[m], o = O.get(m); if (hasWork(rc)) orphans[m] = Object.assign({}, rc, o ? {c: slimCable(o)} : {}, {goneAt: nowIso()}); }
-  if (Object.keys(orphans).length) res.orphans = orphans;
+  if (Object.keys(orphans).length) res.orphans = orphans; syRebase(T0, res);
   return {res, changed, infos};
 }
 const slimCable = c => { const o = {}; for (const k of ['no', 'mark', 'section', 'sheet', 'type', 'typeRu', 'size', 'from', 'fromRu', 'to', 'toRu', 'len', 'route', 'segs']) if (c[k] !== undefined) o[k] = c[k]; return o; };
@@ -1185,7 +1214,7 @@ const izKeyJ = (j, c) => (izHas(j, c) ? JSON.stringify([c.iz, izDocJ(j, c)]) : '
 const IZK = {iz: 1, izx: 1}, izOnly = l => l.w.length > 0 && l.w.every(k => IZK[k]);
 /* the line stands as the document gave it: nobody has touched it after that */
 const isIz = rc => !!(rc && rc.iz && rc.closed && !rc.updated);
-const izFree = rc => !hasWork(rc) || isIz(rc);
+const izFree = rc => !hasWork(rc) || isIz(rc), izOps = rc => !!rc && !rc.closed && !rc.reopenedAt && !isIz(rc) && Object.keys(packRc(rc)).every(k => k === 'lay' || k === 'conn') && !(rc.photos || []).length, izTake = rc => izFree(rc) || izKept(rc) || izOps(rc);
 function izEntries(c) {
   const z = c.iz, route = c.route || [], out = []; let i = 0;
   if (z.u) return null;
@@ -1212,10 +1241,10 @@ function applyIz(j, r) {
   let n = 0; if (!j || !r) return 0;
   for (const c of j.cables) {
     const rc = r.cables[c.mark], on = izHas(j, c);
-    if (!on) { if (isIz(rc)) { r.cables[c.mark] = newCableResult(c); n++; } continue; }
-    if (rc && !izFree(rc)) continue;
+    if (!on) { if (isIz(rc) || izKept(rc)) { const nc = newCableResult(c); if (syWork(rc)) Object.assign(nc, {ops: rc.ops, updated: rc.updated, by: rc.by}); r.cables[c.mark] = nc; n++; } continue; }
+    if (rc && !izTake(rc)) continue;
     if (rc && rc.iz === h32(izKeyJ(j, c)) && JSON.stringify(designItems(rc.entries)) === JSON.stringify(c.route || [])) continue;
-    const nc = izFill(j, c); if (rc && rc.rv) nc.rv = rc.rv; r.cables[c.mark] = nc; n++;
+    const nc = izFill(j, c); if (rc && rc.rv) nc.rv = rc.rv; if (rc && rc.markWas) nc.markWas = rc.markWas; if ((izOps(rc) || izKept(rc)) && syWork(rc)) Object.assign(nc, {ops: rc.ops, updated: rc.updated || nowIso(), by: rc.by}); r.cables[c.mark] = nc; n++;
   }
   return n;
 }
@@ -1372,16 +1401,16 @@ async function takeNew(j, src) {
 /* a journal and its marks are saved in one operation: the phone may be switched off at any moment */
 function saveRev(jid, j, r, more) {
   const p = saveChain.then(() => Store.setAll([['journal:' + jid, j || S.journals[jid]], ['result:' + jid, r || S.results[jid]], ...(more || [])], ['next:' + jid]));
-  saveChain = p.catch(() => {}); return p;
+  saveChain = p.catch(() => {}); syTouch(jid); return p;
 }
 async function applyNext(jid) {
   const x = S.next[jid]; if (!x || !S.journals[jid]) return null;
   const oj = S.journals[jid], old = S.results[jid], d = diffOf(jid), at = nowIso();
   const m = mergeResult(freeze(old), x.j, oj), lost = lostMarks(old, m.res);
   if (lost.length) { console.error('marks would be lost', lost); throw new Error(T('The update was stopped: the marks of {n} would be lost. Nothing is changed. Tell the office.', {n: lost.slice(0, 5).join(', ')})); }
-  const lines = [], own = new Set(Object.keys(m.res.cables).filter(k => !izFree(m.res.cables[k]))); applyIz(x.j, m.res);
+  const lines = [], own = new Set(Object.keys(m.res.cables).filter(k => !izTake(m.res.cables[k]))); applyIz(x.j, m.res);
   for (const l of d.L) {
-    if (l.n && (izOnly(l) || (l.w.includes('iz') && !own.has(l.mark) && isIz(m.res.cables[l.mark])))) { lines.push({mark: l.mark, no: l.n.no, w: l.w, closed: !!m.res.cables[l.mark].closed, iz: l.w.includes('iz'), izx: l.w.includes('izx'), own: own.has(l.mark)}); continue; }
+    if (l.n && (izOnly(l) || (l.w.includes('iz') && !own.has(l.mark) && izKept(m.res.cables[l.mark])))) { lines.push({mark: l.mark, no: l.n.no, w: l.w, closed: !!m.res.cables[l.mark].closed, iz: l.w.includes('iz'), izx: l.w.includes('izx'), own: own.has(l.mark)}); continue; }
     if (!l.n) { lines.push({mark: l.mark, no: l.o.no, w: l.w, gone: true, work: !!(m.res.orphans || {})[l.mark]}); continue; }
     const rc = m.res.cables[l.mark], i = m.infos[l.mark] || {kept: 0, moved: 0, fresh: 0, extra: 0, gone: 0};
     const o = l.o ? {type: l.o.type, typeRu: l.o.typeRu, size: l.o.size, len: l.o.len, from: l.o.from, fromRu: l.o.fromRu, to: l.o.to, toRu: l.o.toRu, mark: l.o.mark} : null;
@@ -1401,7 +1430,7 @@ const isRv = rc => !!(rc && rc.rv && !rc.rv.ok);
 
 let saveChain = Promise.resolve();
 function saveResult(jid) {
-  const snap = S.results[jid]; dataRev++;
+  const snap = S.results[jid]; dataRev++; syTouch(jid);
   saveChain = saveChain.then(() => Store.set('result:' + jid, snap)).catch(err => { console.error(err); S.storageError = true; toast(T('Could not save to phone storage! Send results now.')); });
   return saveChain;
 }
@@ -1420,13 +1449,14 @@ function snapshotCable(jid, mark) {
 }
 function commit(jid, mark, msg, snap) {
   const r = S.results[jid]; r.unsent = (r.unsent || 0) + 1; r.updated = nowIso();
-  if (mark) r.cables[mark].updated = nowIso();
+  if (mark) { r.cables[mark].updated = nowIso(); if (S.settings.inspector) r.cables[mark].by = S.settings.inspector; }
   saveResult(jid);
   if (snap) { undo = snap; toast(msg || T('Saved'), T('Undo'), doUndo); } else if (msg) toast(msg);
 }
 function doUndo() {
-  if (!undo) return; const {jid, mark, data} = undo; undo = null;
+  if (!undo) return; const {jid, mark, data, many} = undo; undo = null;
   if (!S.results[jid]) return;
+  if (many) { const r = S.results[jid]; many.forEach(([m, x]) => { r.cables[m] = x; }); r.unsent = (r.unsent || 0) + many.length; r.updated = nowIso(); saveResult(jid); render(); toast(T('Undone')); return; }      /* 3.2.0: «Laid» on many lines */
   if (isClosed(jid, mark)) { lockedToast(); return; }
   S.results[jid].cables[mark] = data; S.results[jid].unsent = (S.results[jid].unsent || 0) + 1; saveResult(jid); render(); toast(T('Undone'));
 }
@@ -1451,7 +1481,7 @@ function journalStats(jid) {
     t.total += s.total; t.checked += s.checked; t.changes += s.changes; if (rc.closed) { t.done++; t.closed++; } t.photos += (rc.photos || []).length;
     if (isLaid(rc)) t.laid++; if (isConn(rc)) t.conn++; if (hasWork(rc)) t.touched++;
     const o = rc.ops || {}, lay = o.lay || {}, tg = o.tags || {};
-    if (lay.st === 'done') { t.ops.laid++; t.ops.laidM += lenNum(lay.laidM) || 0; } else if (lay.st === 'wip') t.ops.layWip++;
+    if (lay.st === 'done') { t.ops.laid++; t.ops.laidM += laidLen(c, rc); } else if (lay.st === 'wip') t.ops.layWip++;
     if (tg.hung) t.ops.tagsHung++; if (tg.received) t.ops.tagsReceived++; if (o.mat && o.mat.ok) t.ops.matOk++;
     for (const k in o) t.ops.photos += ((o[k] && o[k].photos) || []).length;
     if (rc.factLength !== null && rc.factLength !== undefined) { t.lenConf++; t.lenFact += Number(rc.factLength) || 0; }
@@ -1667,7 +1697,7 @@ async function buildExport(jid, withPhotos, photoZip) {
     const row = {mark: c.mark, no: c.no, finished: !!rc.closed, closed: !!rc.closed, closedAt: rc.closedAt || null, iz: rc.iz ? 1 : undefined,
                  reopenedAt: rc.reopenedAt || null, designLength: c.len, factLength: rc.factLength ?? null,
                  lengthConfirmed: rc.factLength !== null && rc.factLength !== undefined, note: rc.note || '', updated: rc.updated, segs, entries, photos};
-    const ops = await exportOps(rc); if (ops) row.ops = ops;
+    const ops = await exportOps(rc); if (ops && ops.lay && ops.lay.st === 'done' && lenNum(ops.lay.laidM) === null) ops.lay.laidM = laidLen(c, rc); if (ops) row.ops = ops;
     if (rc.why && routeDiffers(rc)) { row.why = rc.why; row.whyRu = whyRu(rc.why); }
     if (rc.rv) row.rv = {at: rc.rv.at, rev: rc.rv.rev, w: rc.rv.w, ok: rc.rv.ok || null}; if (rc.markWas) row.markWas = rc.markWas;
     cables.push(row);
@@ -3062,7 +3092,7 @@ const OP_FIELDS = ['date', 'drum', 'drumLen', 'cutM', 'laidM', 'joints', 'temp',
 const opsOf = rc => (rc.ops || (rc.ops = {}));
 const opRec = (rc, op) => (rc && rc.ops && rc.ops[op]) || null;
 const opSt = (rc, op) => { const o = opRec(rc, op); return o ? (o.st || null) : null; };
-const todayStr = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const todayStr = () => { const d = new Date(nowMs()), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const localDay = iso => { const t = new Date(iso), p = n => String(n).padStart(2, '0'); return Number.isNaN(t.getTime()) ? '' : `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`; };
 const stampC = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
 const safeMark = m => String(m).replace(/\//g, '-').replace(/[^A-Za-z0-9._()-]/g, '_');
@@ -3182,7 +3212,7 @@ function taskRow(t, {it, c, done}) {
 /* one line under the strip: what is marked on laying / tags */
 function opLine(jid, c, rc) {
   const lay = opRec(rc, 'lay'), tg = opRec(rc, 'tags'), t = openTaskFor(jid, c.mark, 'lay') || openTaskFor(jid, c.mark, 'tags'), parts = [];
-  if (lay && lay.st) parts.push(`<b>${T('Laying')}</b>: ${lay.st === 'done' ? '✓ ' : ''}${esc(fmtDate(lay.date))}${lay.drum ? ` · ${T('drum')} ${esc(lay.drum)}` : ''}${lenNum(lay.laidM) !== null ? ` · ${esc(fmtLen(lenNum(lay.laidM)))} ${T('m')}` : ''}`);
+  if (lay && lay.st && (lay.st !== 'done' || lay.drum)) parts.push(`<b>${T('Laying')}</b>: ${lay.st === 'done' ? '✓ ' : ''}${esc(fmtDate(lay.date))}${lay.drum ? ` · ${T('drum')} ${esc(lay.drum)}` : ''}${lenNum(lay.laidM) !== null ? ` · ${esc(fmtLen(lenNum(lay.laidM)))} ${T('m')}` : ''}`);
   if (tg && (tg.received || tg.hung)) parts.push(`<b>${T('Cable tags')}</b>: ${tg.received ? T('received') : ''}${tg.received && tg.hung ? ', ' : ''}${tg.hung ? T('hung') + ' ✓' : ''}`);
   if (t) parts.push(`📋 ${T('task')} ${esc(fmtDate(t.due))}${t.assignee ? ' · ' + esc(t.assignee) : ''}`);
   return parts.length ? `<div class="small" style="margin:4px 2px 0">${parts.join('<br>')}</div>` : '';
@@ -3227,7 +3257,7 @@ async function openOpSheet(jid, mark, op, taskId, draft) {
       ${inp('opLaid', T('Laid, m'), o.laidM ?? (lenNum(c.len) ?? ''), 'inputmode="decimal"')}${inp('opJoints', T('Joints, pcs'), o.joints ?? 0, 'inputmode="numeric"')}
       ${inp('opTemp', T('Air temperature, °C'), o.temp ?? '', 'inputmode="decimal"')}${inp('opHeat', T('Cable heating'), o.heat ?? T('no'))}
       ${inp('opNote', T('Note'), o.note || '', '', true)}</div>
-      <div class="lbl">${T('Photos')} <span class="muted">— ${T('the cable on the tray with its tag and the tray number (required)')}</span></div><div class="photos" id="opPhotos"></div>`;
+      <div class="lbl">${T('Photos')} <span class="muted">— ${taskId ? T('the cable on the tray with its tag and the tray number (required)') : T('the cable on the tray with its tag and the tray number')}</span></div><div class="photos" id="opPhotos"></div>`;
   } else {
     const allYes = rc.segs.length > 0 && rc.segs.every(x => x.tags === 'yes');
     body = `<label class="chk inl"><input type="checkbox" id="opRecv" ${o.received ? 'checked' : ''}> ${T('Tags received')}</label>
@@ -3248,7 +3278,7 @@ async function openOpSheet(jid, mark, op, taskId, draft) {
     const v = readOpForm(op), st = act === 'opDone' ? 'done' : 'wip';
     if (op === 'lay' && st === 'done') {
       if (lenNum(v.laidM) === null) { toast(T('Enter the laid length in metres.')); $('#opLaid').focus(); return; }
-      if (!photos.length) { toast(T('Add a photo: the cable on the tray with its tag and the tray number.')); return; }
+      if (!photos.length && taskId) { toast(T('Add a photo: the cable on the tray with its tag and the tray number.')); return; }
     }
     if (op === 'tags' && st === 'done' && !v.hung) { toast(T('«Done» = the tags are hung on the cable. Tick it, or save «In work».')); return; }
     saveOp(jid, mark, op, st, v, taskId); closeSheet(); render();
@@ -3320,7 +3350,7 @@ function daySummary(jid) {
   const j = S.journals[jid], r = S.results[jid], d = todayStr(); let laid = 0, m = 0, hung = 0, chk = 0;
   for (const c of j.cables) {
     const rc = r.cables[c.mark]; if (!rc) continue; const o = rc.ops || {};
-    if (o.lay && o.lay.st === 'done' && o.lay.date === d) { laid++; m += lenNum(o.lay.laidM) || 0; }
+    if (o.lay && o.lay.st === 'done' && o.lay.date === d) { laid++; m += laidLen(c, rc); }
     if (o.tags && o.tags.hung && o.tags.date === d) hung++;
     for (const e of rc.entries) if (e.t && localDay(e.t) === d) { chk++; break; }
   }
@@ -3848,6 +3878,7 @@ function copyRoute(jid, mark, sj, sm) {
 let toastTimer = null;
 function toast(msg, actLabel, actFn) {
   const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>` + (actLabel ? `<button id="toastAct">${esc(actLabel)}</button>` : '');
+  { const bar = $('#view .xpbar'); t.style.bottom = bar ? `calc(${bar.offsetHeight + 10}px + env(safe-area-inset-bottom))` : ''; }
   t.classList.remove('hidden'); clearTimeout(toastTimer);
   if (actLabel) $('#toastAct').onclick = () => { t.classList.add('hidden'); actFn && actFn(); };
   toastTimer = setTimeout(() => t.classList.add('hidden'), actLabel ? 5000 : 2600);
@@ -3993,7 +4024,8 @@ function setHeader({title, sub, back, send, onTitle}) {
   const tl = String(title || '').length + (onTitle ? 2 : 0); $('#hT1').classList.toggle('long', tl > 18 && tl <= 24); $('#hT1').classList.toggle('xlong', tl > 24);
   const b = $('#hBack'); b.classList.toggle('hidden', !back); b.onclick = back ? () => nav(back) : null;
   let a = '';
-  if (send) {
+  if (send && syOn()) a = syChip(send);
+  else if (send) {
     const n = send === '*' ? totalUnsent() : ((S.results[send] || {}).unsent || 0);
     a = `<button class="hsend" id="hSend">${T('Send')}${n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`;
   } else if (!back && !isWide()) a = `<button class="hlang" id="hLang" aria-label="Language" title="${LANG === 'ru' ? 'English' : 'Русский'}">🌐 ${LANG === 'ru' ? 'EN' : 'RU'}</button>`
@@ -4001,7 +4033,7 @@ function setHeader({title, sub, back, send, onTitle}) {
   $('#hAct').innerHTML = headWide() + a;
   for (const b of $('#hAct').querySelectorAll('[data-h]')) b.onclick = () => ({adm: () => nav('#/adm'), lang: () => setLang(LANG === 'ru' ? 'en' : 'ru'), set: () => nav('#/settings'), out: openLogOut}[b.dataset.h]());
   if ($('#hLang')) $('#hLang').onclick = () => setLang(LANG === 'ru' ? 'en' : 'ru');
-  if (send) $('#hSend').onclick = () => (send === '*' ? openSendHub() : openSend(send));
+  if (send) { if ($('#hSync')) $('#hSync').onclick = () => openSync(send); else $('#hSend').onclick = () => (send === '*' ? openSendHub() : openSend(send)); }
   if ($('#hSet')) $('#hSet').onclick = () => nav('#/settings');
   const tt = $('#hTitle'); tt.classList.toggle('tap', !!onTitle); tt.onclick = onTitle || null;
   $('#hOff').classList.toggle('hidden', navigator.onLine !== false);
@@ -4029,6 +4061,7 @@ function parseRoute() {
   if (p[0] === 'k' && p[1]) { const f = p[2] === 'r' && /^\d+$/.test(p[3] || ''); return {v: 'check', jid: p[1], src: f ? +p[3] : null, part: p[f ? 4 : 2] === 'p'}; }
   if (p[0] === 'adm') return {v: 'adm'};
   if (p[0] === 'in') return {v: 'login', id: p[1] || ''};
+  if (p[0] === 'l' && p[1]) return {v: 'lay', jid: p[1]};
   if (p[0] === 'x' && p[1]) return {v: 'xpart', jid: p[1], src: p[2] === 'r' && p[3] !== undefined && /^\d+$/.test(p[3]) ? +p[3] : null};
   if (p[0] === 'task') return p[1] === 'new' ? {v: 'tasknew'} : (p[1] ? {v: 'task', id: p.slice(1).join('/')} : {v: 'tasks'});
   return {v: 'home'};
@@ -4063,6 +4096,7 @@ function render() {
     else if (r.v === 'folder') viewFolder(r.b);
     else if (r.v === 'res') viewResFiles();
     else if (r.v === 'xpart' && S.journals[r.jid] && (r.src === null || S.ui.resFiles[r.src])) viewXPart(r.jid, r.src);
+    else if (r.v === 'lay' && S.journals[r.jid]) { S.ui.lastJid = r.jid; viewLay(r.jid); }
     else if (r.v === 'tasks') viewTasks();
     else if (r.v === 'task') viewTask(r.id);
     else if (r.v === 'tasknew') viewTaskNew();
@@ -4080,7 +4114,8 @@ const I = {
   down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>',
   chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   upd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4.300L4 8.500M4 4v4.500h4.500M4 13a8 8 0 0 0 14.300 4.300L20 15.500M20 20v-4.500h-4.500"/></svg>',
-  ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'
+  ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg>'
 };
 const lines = n => plural(n, 'line');
 const one1 = n => n % 10 === 1 && n % 100 !== 11;
@@ -4106,7 +4141,7 @@ function recents() {
 function recentCard(id) {
   const s = jstat(id), r = S.results[id];
   return `<button class="card rec" data-act="openJ" data-j="${esc(id)}"><b class="rt">${esc(placeOf(id))}</b>
-    <span class="small muted">${s.total ? T('{a} of {b} trays', {a: s.checked, b: s.total}) : lines(s.cables)}</span>${bar(s.checked, s.total)}${r.unsent ? `<span class="tiny unsent">${T('Not sent yet: {n}', {n: plural(r.unsent, 'edit')})}</span>` : ''}</button>`;
+    <span class="small muted">${s.total ? T('{a} of {b} trays', {a: s.checked, b: s.total}) : lines(s.cables)}</span>${bar(s.checked, s.total)}${syOn() ? `<span class="tiny" data-sy="${esc(id)}">${syN(id)}</span>` : r.unsent ? `<span class="tiny unsent">${T('Not sent yet: {n}', {n: plural(r.unsent, 'edit')})}</span>` : ''}</button>`;
 }
 function updBanner() {
   const l = nextIds(); if (!l.length) return '';
@@ -4150,7 +4185,7 @@ function viewHome() {
     if (us.length > 1) h += `<div class="tabs utabs">${us.map(u => `<button data-act="unit" data-u="${u}" class="${u === cur ? 'on' : ''}">${T(UNITS[u])}</button>`).join('')}</div>`;
     h += `<div class="units">${unitHtml(cur, all)}</div>`;
   }
-  if (base) h += `<div class="small muted basel">${S.net.busy ? T('Checking the base…') : (S.settings.base.at ? T('Base: checked {t}', {t: fmtTime(S.settings.base.at)}) : T('Base: not connected yet'))} <button class="link" data-act="baseNow">${T('Check now')}</button></div>`;
+  if (base) h += `<div class="small muted basel">${S.net.busy ? T('Checking the base…') : (S.settings.base.at ? T('Base: checked {t}', {t: fmtTime(S.settings.base.at)}) : T('Base: not connected yet'))}${syOn() ? `, <span data-sy="*" class="${waitAll() ? 'warnc' : 'okc'}">${syWord()}</span>` : ''} <button class="link" data-act="baseNow">${T('Check now')}</button></div>`;
   if (isAdmin()) h += `<div class="grid2"><button class="btn" data-act="adm">${T('Administrator')}</button><button class="btn" data-act="who">${T('Who has updated')}</button></div>`;
   h += `<button class="btn ${base || ids.length ? '' : 'primary big'}" data-act="loadJ">${isDesktop() ? T('Open journals or walk files') : T('Load journal files')}</button>`;
   if (isDesktop()) h += `<div class="small muted dhint">${T('On a computer: drag journal files (.ikj.json) or walk files (IKJ_….txt) into this window.')}</div>`;
@@ -4168,7 +4203,7 @@ function secRow(id) {
   const s = jstat(id), r = S.results[id], done = s.closed === n && n > 0, work = s.checked || s.ops.laid || s.laid || s.conn || s.touched;
   const chip = S.next[id] ? `<span class="chip prog">${T('updated')}</span>` : (done ? `<span class="chip closed">${T('handed over')}</span>` : '');
   return `<li class="srow"><button class="sm" data-act="openJ" data-j="${esc(id)}"><span class="sh"><span class="sc">${esc(codeOf(id))}</span>${chip}${vkChip(id)}</span><span class="small muted">${name}</span>
-    <span class="tiny muted">${work ? T('laid {a}, connected {b} of {n}', {a: s.laid, b: s.conn, n}) : `${lines(n)}, ${T('not started')}`}${dfN(id) ? ` · ${dfN(id)}` : ''}${r.unsent ? ` · <span class="red">${T('not sent {n}', {n: r.unsent})}</span>` : ''}</span></button><span class="cv">${I.chev}</span></li>`;
+    <span class="tiny muted">${work ? T('laid {a}, connected {b} of {n}', {a: s.laid, b: s.conn, n}) : `${lines(n)}, ${T('not started')}`}${dfN(id) ? ` · ${dfN(id)}` : ''}${syOn() ? (waitN(id) ? ` · ${syN(id)}` : '') : r.unsent ? ` · <span class="red">${T('not sent {n}', {n: r.unsent})}</span>` : ''}</span></button><span class="cv">${I.chev}</span></li>`;
 }
 function viewFolder(b) {
   const ids = buildingsAll().get(b) || [];
@@ -4195,7 +4230,7 @@ function viewJournal(jid) {
       <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${s.changes ? ` · <span class="blue">${T('{n} changes', {n: s.changes})}</span>` : ''}</div>
       <div class="small muted">${T('Length by design <b>{d} m</b> · confirmed <b>{c}/{n}</b> cables', {d: fmtLen(s.lenDesign), c: s.lenConf, n: s.cables})}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>
       ${revLine(jid)}${izSum(jid)}
-      <button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${tasksButton(jid)}</div>
+      <button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${tasksButton(jid)}</div>
     ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts ? `<h4>${T('Parts of the journal')}</h4>${partsOf(jid).map(p => partCard(jid, p)).join('')}
       <div class="grid2"><button class="btn" data-act="allLines" data-tab="cable">${T('All lines in a row')}</button><button class="btn" data-act="allLines" data-tab="tray">${T('By tray')}</button></div>` : listHtml(jid, tab, null)}
@@ -4209,7 +4244,7 @@ function partCard(jid, p) {
 }
 /* the list of lines: a filter, a search, «by cable / by tray» */
 const lineState = rc => (rc.closed ? 'done' : (hasWork(rc) ? 'wip' : 'new'));
-const FLT = [['all', 'All'], ['df', 'Discrepancies_'], ['new', 'Not started_'], ['wip', 'In work'], ['done', 'Handed over_'], ['rv', 'Changed_']];
+const FLT = [['all', 'All'], ['df', 'Discrepancies_'], ['new', 'Not started_'], ['lay', 'Laid_'], ['wip', 'In work'], ['done', 'Handed over_'], ['rv', 'Changed_']];
 function listHtml(jid, tab, part) {
   const q = S.ui.q[jid + ':' + tab] || '';
   return `${part && part !== '*' ? '' : `<div class="tabs" style="margin-top:10px"><button data-act="tab" data-tab="cable" class="${tab === 'cable' ? 'on' : ''}">${T('By cable')}</button><button data-act="tab" data-tab="tray" class="${tab === 'tray' ? 'on' : ''}">${T('By tray')}</button></div>`}
@@ -4223,12 +4258,12 @@ function listInit(jid, tab, part) {
 }
 const partLines = (jid, part) => { const cs = S.journals[jid].cables; return part && part !== '*' ? cs.filter(c => c.section === part) : cs; };
 const renderFilter = (jid, part) => filterRow($('#jflt'), jid, part);
-const fltOk = (jid, c, f) => { const rc = S.results[jid].cables[c.mark]; return f === 'all' || (f === 'rv' ? isRv(rc) : f === 'df' ? dfOn(jid, c) : lineState(rc) === f); };
+const fltOk = (jid, c, f) => { const rc = S.results[jid].cables[c.mark]; return f === 'all' || (f === 'rv' ? isRv(rc) : f === 'df' ? dfOn(jid, c) : f === 'lay' ? isLaid(rc) : lineState(rc) === f); };
 function filterRow(box, jid, part) {
-  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, rv: 0, df: 0};
-  for (const c of cs) { const rc = R[c.mark]; n[lineState(rc)]++; if (isRv(rc)) n.rv++; if (dfOn(jid, c)) n.df++; }
+  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, rv: 0, df: 0, lay: 0};
+  for (const c of cs) { const rc = R[c.mark]; n[lineState(rc)]++; if (isLaid(rc)) n.lay++; if (isRv(rc)) n.rv++; if (dfOn(jid, c)) n.df++; }
   const cur = S.ui.flt[jid] || 'all'; if (cur !== 'all' && !n[cur]) S.ui.flt[jid] = 'all';
-  box.innerHTML = FLT.filter(([k]) => n[k] || (k !== 'rv' && k !== 'df')).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
+  box.innerHTML = FLT.filter(([k]) => n[k] || !['rv', 'df', 'lay'].includes(k)).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
 }
 function viewLines(jid, part) {
   if (isWide()) { viewSectionWide(jid, part); return; }
@@ -4244,7 +4279,7 @@ function cableCard(jid, c) {
   const info = [];
   if (s.total ? s.checked || st !== 'new' : false) info.push(T('{a}/{b} trays checked', {a: s.checked, b: s.total})); else if (!s.total) info.push(c.routeNote ? T('Route in-situ') : T('No trays in design route'));
   if (s.add) info.push(`<span class="blue">${T('+{n} added', {n: s.add})}</span>`); if (s.chg + s.no) info.push(`<span class="blue">${T('{n} changed', {n: s.chg + s.no})}</span>`);
-  if (opSt(rc, 'lay') === 'done') info.push(T('laid')); if (isConn(rc)) info.push(`<span class="okc">${T('connected')}</span>`);
+  if (isLaid(rc)) { const x = layDate(jid, c.mark, rc); if (x.d || !rc.closed) info.push(`<span class="okc">${x.d ? T('laid {d}', {d: esc(fmtDate(x.d))}) : T('laid')}</span>`); } if (isConn(rc)) info.push(`<span class="okc">${T('connected')}</span>`);
   const w = twinOf(c);
   return `<button class="card ln ${rc.closed ? 'closed' : ''}" data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">
     <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${chip}</div>
@@ -4364,7 +4399,7 @@ function viewChanges(jid) {
   for (const l of same.values()) { const work = l.filter(y => hasWork(S.results[jid].cables[y.o.mark])).length;
     h += `<div class="card chg"><div class="chl">${l.map(y => `<span>${lineHead(y)}</span>`).join('')}</div>${changeText(l[0])}${work ? `<div class="mk">${I.ok}<span>${T('Your marks on these lines stay: {n}.', {n: lines(work)})}</span></div>` : ''}</div>`; }
   const izx = d.L.filter(l => l.w.includes('izx') && l.n); if (izx.length) h += `<div class="card chg"><b>${T('Signed IKJ taken back: {n}', {n: lines(izx.length)})}</b><div class="small muted">${T('The lines without your own marks are in work again.')}</div><span class="mono tiny">${izx.slice(0, 40).map(l => esc(hasNo(l.n) ? l.n.no : l.mark)).join(', ')}${izx.length > 40 ? ' …' : ''}</span></div>`;
-  if (izl.length) { const x2 = x.j, own = izl.filter(l => l.o && !izFree(S.results[jid].cables[l.o.mark])).length, by = new Map(); for (const l of izl) { const D = izDocJ(x2, l.n), k = D ? izName(D) : ''; if (!by.has(k)) by.set(k, {D, l: []}); by.get(k).l.push(l); }
+  if (izl.length) { const x2 = x.j, own = izl.filter(l => l.o && !izTake(S.results[jid].cables[l.o.mark])).length, by = new Map(); for (const l of izl) { const D = izDocJ(x2, l.n), k = D ? izName(D) : ''; if (!by.has(k)) by.set(k, {D, l: []}); by.get(k).l.push(l); }
     h += `<div class="card chg izc"><b class="okc">${T(d.nf ? 'Lines handed over by КС' : 'Lines handed over by signed IKJ')}</b>${[...by].map(([k, v]) => `<div class="izd small">${k ? `<b>${esc(k)}</b> — ` : ''}${lines(v.l.length)}${v.D ? `<br><span class="muted">${izKs(v.D)}</span>` : ''}<br><span class="mono tiny">${v.l.slice(0, 40).map(l => esc(hasNo(l.n) ? l.n.no : l.mark)).join(', ')}${v.l.length > 40 ? ' …' : ''}</span></div>`).join('')}${own ? `<div class="mk">${I.ok}<span>${T('The lines you have marked yourself stay with your marks: {n}.', {n: own})}</span></div>` : ''}</div>`; }
   const order = {route: 0, mark: 1, cable: 2, len: 3, ends: 4, prot: 5, note: 6, add: 7, del: 8}; rest.sort((a, b) => order[a.w[0]] - order[b.w[0]]);
   rest.forEach((l, i) => { h += `<details class="card chg" ${i < 3 ? 'open' : ''}><summary>${lineHead(l)}<span class="small muted${l.o && l.n ? ' kinds' : ''}">${l.w.map(k => T({mark: 'mark', route: 'route', cable: 'cable', len: 'length', ends: 'ends', prot: 'protection', note: 'note', add: 'new line', del: 'removed from the design'}[k])).join(', ')}</span></summary>${changeBody(jid, l)}</details>`; });
@@ -4402,7 +4437,7 @@ function viewDone() {
 }
 function openGone(jid) {
   const o = S.results[jid].orphans || {}, ks = Object.keys(o);
-  openSheet(`<div class="sh-title"><div class="big">${T('Removed from the design')}</div><div class="small muted">${T('These lines are no longer in the journal. Your marks are kept and go to the office with «Send».')}</div></div>${ks.map(m => { const rc = o[m], c = rc.c || {}, s = cableStats(rc); return `<div class="card small"><span class="cno">${esc(c.no || '')}</span><b class="mono">${esc(m)}</b><br><span class="muted">${esc(tx(c, 'type'))} ${esc(c.size || '')}${c.len !== undefined ? ` · ${esc(c.len)} ${T('m')}` : ''}<br>${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span><br>${T('{a}/{b} trays checked', {a: s.checked, b: s.total})}${rc.closed ? ` · <span class="okc">${T('✓ Handed over')}</span>` : ''}</div>`; }).join('')}<button class="btn ghost" data-sact="close">${T('Close')}</button>`, () => {});
+  openSheet(`<div class="sh-title"><div class="big">${T('Removed from the design')}</div><div class="small muted">${syOn() ? T('These lines are no longer in the journal. Your marks are kept and go to the base.') : T('These lines are no longer in the journal. Your marks are kept and go to the office with «Send».')}</div></div>${ks.map(m => { const rc = o[m], c = rc.c || {}, s = cableStats(rc); return `<div class="card small"><span class="cno">${esc(c.no || '')}</span><b class="mono">${esc(m)}</b><br><span class="muted">${esc(tx(c, 'type'))} ${esc(c.size || '')}${c.len !== undefined ? ` · ${esc(c.len)} ${T('m')}` : ''}<br>${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span><br>${T('{a}/{b} trays checked', {a: s.checked, b: s.total})}${rc.closed ? ` · <span class="okc">${T('✓ Handed over')}</span>` : ''}</div>`; }).join('')}<button class="btn ghost" data-sact="close">${T('Close')}</button>`, () => {});
 }
 /* a line touched by the last update: what was and what is, until the person says «Checked» */
 function rvBox(jid, c, rc) {
@@ -4524,6 +4559,7 @@ function linesTable(jid, list, secs) {
   const nos = list.some(hasNo), row = c => {
     const rc = R[c.mark], s = cableStats(rc), st = lineState(rc), f = rc.factLength, w = twinOf(c), chips = [];
     chips.push(st === 'done' ? `<span class="chip closed">${T('handed over')}</span>` : (st === 'wip' ? `<span class="chip prog">${T('in work')}</span>` : `<span class="muted">${T('not started')}</span>`));
+    if (isLaid(rc)) { const x = layDate(jid, c.mark, rc); if (x.d || !rc.closed) chips.push(`<span class="chip ok">${x.d ? T('laid {d}', {d: esc(fmtDate(x.d))}) : T('laid')}</span>`); }
     if (isConn(rc)) chips.push(`<span class="chip ok">${T('connected')}</span>`); if (dfOn(jid, c)) chips.push(`<b class="warnc" title="${dfTip(jid, c)}">${T('discrepancy')}</b>`); if (isRv(rc)) chips.push(`<b class="warnc">${T('the design changed')}</b>`); if (w && !w.here) chips.push(`<b class="warnc">${T('hand over in {j}', {j: esc(placeOf(w.j))})}</b>`);
     return `<tr data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}" class="${st}">${nos ? `<td class="no">${hasNo(c) ? esc(c.no) : ''}</td>` : ''}<td class="mk3"><button data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">${esc(c.mark)}</button><span class="mt">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></span></td><td class="ty">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></td>${endCell(tx(c, 'from'))}${endCell(tx(c, 'to'))}
       <td class="r">${esc(c.len ?? '?')}</td><td class="r">${f === null || f === undefined ? '<span class="muted">—</span>' : (Number(f) === lenNum(c.len) ? `<b class="okc">${esc(fmtLen(Number(f)))}</b>` : `<b class="blue">${esc(fmtLen(Number(f)))}</b>`)}</td>
@@ -4540,7 +4576,7 @@ function viewSectionWide(jid, part) {
     <div class="card jsum wsum"><div><b class="jt">${lines(s.cables)}, ${fmtLen(s.lenDesign).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${T('m')}</b><div class="tiny muted mono jline">${esc(j.id)}</div>
       <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>${revLine(jid)}${izSum(jid)}</div>
       <div>${stageBar(T('Laid'), s.laid, s.cables, ksShort(ksList(jid, 'l')))}${stageBar(T('Connected'), s.conn, s.cables, ksShort(ksList(jid, 'c')))}</div>
-      <div class="wact"><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${tasksButton(jid)}</div></div>
+      <div class="wact"><button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${tasksButton(jid)}</div></div>
     ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts.length ? `<div class="wtabs" role="tablist">${[{id: '*'}, ...parts].map(x => `<button role="tab" aria-selected="${x.id === cur}" class="${x.id === cur ? 'on' : ''}" data-act="tabP" data-p="${esc(x.id)}">${x.id === '*' ? T('All lines') : esc(partName(jid, x))} <span>${partLines(jid, x.id).length}</span></button>`).join('')}</div>` : ''}
     <div class="wtools"><input class="search mono" type="search" id="jq" value="${esc(S.ui.q[jid + ':' + tab] || '')}" placeholder="${tab === 'cable' ? T('Cable No. or mark, e.g. 4.0012') : T('Find tray, e.g. 109')}" autocomplete="off" spellcheck="false">${tab === 'cable' ? '<div class="flt" id="jflt"></div>' : '<span></span>'}
@@ -4549,9 +4585,9 @@ function viewSectionWide(jid, part) {
   listInit(jid, tab, cur);
 }
 function folderTable(ids) {
-  return `<table class="wt ws"><thead><tr><th>${T('Section_')}</th><th>${T('What it is')}</th><th>${T('KS')}</th><th class="r">${T('Lines_')}</th><th class="r">${T('Laid')}</th><th class="r">${T('Connected')}</th><th class="r">${T('Handed over_')}</th><th class="r opt">${T('Not sent')}</th><th></th></tr></thead><tbody>${SEC_GROUPS.map(([g, title]) => { const l = ids.filter(id => groupOf(id) === g); return !l.length ? '' : `<tr class="sec"><td colspan="9"><b>${T(title)}</b></td></tr>` + l.map(id => {
+  return `<table class="wt ws"><thead><tr><th>${T('Section_')}</th><th>${T('What it is')}</th><th>${T('KS')}</th><th class="r">${T('Lines_')}</th><th class="r">${T('Laid')}</th><th class="r">${T('Connected')}</th><th class="r">${T('Handed over_')}</th><th class="r opt">${syOn() ? T('Waiting_') : T('Not sent')}</th><th></th></tr></thead><tbody>${SEC_GROUPS.map(([g, title]) => { const l = ids.filter(id => groupOf(id) === g); return !l.length ? '' : `<tr class="sec"><td colspan="9"><b>${T(title)}</b></td></tr>` + l.map(id => {
     const j = S.journals[id], n = j ? j.cables.length : (metaOf(id).q || 0), s = j ? jstat(id) : null, r = S.results[id], v = x => (s ? (x ? `<b>${x}</b>` : '<span class="muted">0</span>') : '<span class="muted">—</span>');
-    return `<tr ${j ? `data-act="openJ" data-j="${esc(id)}"` : ''} class="${j ? '' : 'none'}"><td class="mk3">${j ? `<button data-act="openJ" data-j="${esc(id)}">${esc(codeOf(id))}</button>` : esc(codeOf(id))}</td><td>${esc(secNameOf(id))}${S.next[id] ? ` <span class="chip prog">${T('updated')}</span>` : ''}${vkChip(id)}${j && dfN(id) ? ` <span class="small">${dfN(id)}</span>` : ''}</td><td class="nw">${esc(ksBase(id))}</td><td class="r">${n}</td><td class="r">${v(s && s.laid)}</td><td class="r">${v(s && s.conn)}</td><td class="r">${v(s && s.closed)}</td><td class="r opt">${r && r.unsent ? `<b class="red">${r.unsent}</b>` : ''}</td>
+    return `<tr ${j ? `data-act="openJ" data-j="${esc(id)}"` : ''} class="${j ? '' : 'none'}"><td class="mk3">${j ? `<button data-act="openJ" data-j="${esc(id)}">${esc(codeOf(id))}</button>` : esc(codeOf(id))}</td><td>${esc(secNameOf(id))}${S.next[id] ? ` <span class="chip prog">${T('updated')}</span>` : ''}${vkChip(id)}${j && dfN(id) ? ` <span class="small">${dfN(id)}</span>` : ''}</td><td class="nw">${esc(ksBase(id))}</td><td class="r">${n}</td><td class="r">${v(s && s.laid)}</td><td class="r">${v(s && s.conn)}</td><td class="r">${v(s && s.closed)}</td><td class="r opt">${syOn() ? (r && waitN(id) ? `<b class="warnc">${waitN(id)}</b>` : '') : r && r.unsent ? `<b class="red">${r.unsent}</b>` : ''}</td>
       <td class="r">${j ? `<span class="cv">${I.chev}</span>` : `<button class="btn sm" data-act="getJ" data-j="${esc(id)}" aria-label="${T('Load')}" ${S.net.dl[id] ? 'disabled' : ''}>${I.down}<span class="opt">${S.net.dl[id] ? '…' : T('Load')}</span></button>`}</td></tr>`; }).join(''); }).join('')}</tbody></table>`;
 }
 /* the first page on a computer: the tree stands on the left, here — what to do now */
@@ -4561,7 +4597,7 @@ function homeWide() {
   h += `<div class="wcols"><section><h3 class="hh">${T('Recent')}</h3>${rec.length ? `<div class="tiles g3">${rec.map(recentCard).join('')}</div>` : `<div class="card small muted">${ids.length || buildingsAll().size ? T('Choose a building on the left, then a section.') : T('Drag the journal files (.ikj.json) into this window or press «Open files».')}</div>`}
     <h3 class="hh">${T('IKJ from walk files')}</h3><div class="card"><p class="small" style="margin:0 0 10px">${T('Drag here the files that came from the phones (IKJ_….txt). The program puts them together and makes the IKJ and the summary.')}</p><div class="wact2"><button class="btn primary" data-act="loadJ">${T('Open files')}</button>${S.ui.resFiles.length ? `<button class="btn" data-act="openR">${T('Walk files: {n}', {n: S.ui.resFiles.length})}</button>` : ''}</div></div></section>
     <aside>${tasksButton(null)}${isAdmin() ? `<button class="btn" data-act="adm">${T('Administrator')}${S.net.asks ? ` <span class="chip prog">${S.net.asks}</span>` : ''}</button><button class="btn" data-act="who">${T('Who has updated')}</button>` : ''}<button class="btn" data-act="help">${T('How to use')}</button>
-      ${base ? `<p class="small muted">${S.net.busy ? T('Checking the base…') : (S.settings.base.at ? T('Base: checked {t}', {t: fmtTime(S.settings.base.at)}) : T('Base: not connected yet'))}<br><button class="link" data-act="baseNow">${T('Check now')}</button></p>` : ''}
+      ${base ? `<p class="small muted">${S.net.busy ? T('Checking the base…') : (S.settings.base.at ? T('Base: checked {t}', {t: fmtTime(S.settings.base.at)}) : T('Base: not connected yet'))}${syOn() ? `<br><span data-sy="*" class="${waitAll() ? 'warnc' : 'okc'}">${syWord()}</span>` : ''}<br><button class="link" data-act="baseNow">${T('Check now')}</button></p>` : ''}
       <div class="keys small"><b>${T('Keys')}</b><span><kbd>/</kbd> ${T('search')}</span><span><kbd>↑</kbd><kbd>↓</kbd> ${T('choose a tray or a line')}</span><span><kbd>${T('Space')}</kbd> ${T('✓ cable is here')}</span><span><kbd>Del</kbd> ${T('✗ not here')}</span><span><kbd>F2</kbd> ${T('other tray, shelf, note')}</span><span><kbd>Ins</kbd> ${T('add a tray after')}</span><span><kbd>PgDn</kbd><kbd>PgUp</kbd> ${T('next line, line before')}</span><span><kbd>Esc</kbd> ${T('back')}</span></div></aside></div>`;
   view.innerHTML = h;
 }
@@ -4761,7 +4797,7 @@ function openWhy(jid, marks) {
   const cur = marks.length === 1 ? S.results[jid].cables[marks[0]].why || {} : {};
   const put = async w => {
     if (marks.length === 1) { const snap = snapshotCable(jid, marks[0]), rc = S.results[jid].cables[marks[0]]; if (w) rc.why = w; else delete rc.why; commit(jid, marks[0], w ? T('Reason saved') : T('Reason removed'), snap); }
-    else { const r = S.results[jid]; for (const m of marks) { r.cables[m].why = w; r.cables[m].updated = nowIso(); } r.unsent = (r.unsent || 0) + 1; r.updated = nowIso(); saveResult(jid); toast(T('The reason is given for {n}', {n: plural(marks.length, 'line')})); }
+    else { const r = S.results[jid]; for (const m of marks) { r.cables[m].why = w; r.cables[m].updated = nowIso(); if (S.settings.inspector) r.cables[m].by = S.settings.inspector; } r.unsent = (r.unsent || 0) + 1; r.updated = nowIso(); saveResult(jid); toast(T('The reason is given for {n}', {n: plural(marks.length, 'line')})); }
     closeSheet(); render();
   };
   openSheet(`<div class="sh-title"><div class="small muted mono">${marks.length === 1 ? esc(marks[0]) : T('for {n}', {n: plural(marks.length, 'line')})}</div><div class="big">${T('Why the route differs from the design')}</div><div class="small muted" style="margin-top:4px">${T('The design institute asks for the reason of every cable. It goes into the Excel, sheet «Отступления».')}</div></div>
@@ -4853,7 +4889,7 @@ function viewCable(jid, mark) {
       <div style="margin-top:4px"><span class="muted">${T('From')}</span> ${esc(tx(c, 'from'))}${c.fromRoom ? ` <span class="muted">(${esc(c.fromRoom)})</span>` : ''}</div>
       <div style="margin-top:2px"><span class="muted">${T('To')}</span> ${esc(tx(c, 'to'))}${c.toRoom ? ` <span class="muted">(${esc(c.toRoom)})</span>` : ''}</div>
       ${c.protection ? `<div style="margin-top:2px"><span class="muted">${T('Protection')}</span> ${esc(trProt(c.protection))}</div>` : ''}
-      ${opStrip(jid, c, rc)}${opLine(jid, c, rc)}
+      ${laidRow(jid, c, rc)}${opStrip(jid, c, rc)}${opLine(jid, c, rc)}
       ${sd ? totalLenBox(c, rc) : lenBox(c, rc, {i: 0, len: c.len}, true)}
       ${s.total ? bar(s.checked, s.total) + `<div class="muted">${T('{a}/{b} trays checked', {a: s.checked, b: s.total})}${s.changes ? ` · <span class="blue">${plural(s.changes, 'change')}</span>` : ''}</div>` : ''}
     </div>
@@ -5009,7 +5045,7 @@ function viewSettings() {
     <button class="btn" data-act="backup">${T('Backup all data to a file')}</button>
     <button class="btn" data-act="restore">${T('Restore from a backup file')}</button>
     <button class="btn" data-act="help">${T('How to use')}</button>
-    <div class="card tiny muted">${T('IKJ Field {v}. Works without internet. Your marks stay only on this phone until you send them.', {v: APP_VERSION})}</div>`;
+    <div class="card tiny muted">${syOn() ? T('IKJ Field {v}. Works without internet. The marks are kept on this device and go to the base by themselves when there is internet.', {v: APP_VERSION}) : T('IKJ Field {v}. Works without internet. Your marks stay only on this phone until you send them.', {v: APP_VERSION})}</div>`;
   if ($('#sName')) $('#sName').onchange = e => { S.settings.inspector = e.target.value.trim(); saveSettings(); toast(T('Saved')); };
 }
 function viewHelp() {
@@ -5019,7 +5055,8 @@ function viewHelp() {
   <p><b>1. Login.</b> Once, with internet: <b>Request access</b>: surname, name, mail (any) → a code comes to your mail → the administrator allows → the window <b>Make up a password</b> opens. The same mail and password work on the phone and on the computer. After that the program works without internet and does not ask the password every time. Forgot it: <b>Forgot the password</b>, the administrator confirms, you make up a new one. Several people use one laptop: tap your name on top (on the phone ⚙) → <b>Log out</b>, the next one logs in with his own password. Journals and marks on the device are common, the name in the files is the name of the person logged in.</p>
   <p><b>Journals.</b> <b>Unit 1</b>, <b>Unit 2</b>, <b>Common</b> → building → section. A section is the code of the design set, the same as for the hand-over. The arrow loads a journal, then it works without internet. A file ending with <b>.ikj.json</b> also works: <b>Load journal files</b>.</p>
   <p><b>New design.</b> When a new revision comes, the first screen shows <b>New design has come</b>. Tap <b>Open</b>: you see what changed on every line — route, cable, length, ends, new and removed lines. <b>Update, keep the marks</b> — the journal is updated, your marks stay. New trays wait for a check. A cable handed over before and touched by the revision is marked <b>The design changed</b>: look at it and tap <b>Checked</b>.</p>
-  <p><b>Laid and connected.</b> A section has two counters: the cable is laid (handed over, or «Laying» is marked) and the cable is connected. The numbers of the КС stand next to them. The mark <b>Connected…</b> is at the bottom of the cable card, also for a handed-over cable.</p>
+  <p><b>Laid.</b> In the cable card tap <b>Laid…</b>, give the date (today by default) and the length if it was measured. It works on a handed-over cable too. Many lines of one day: in the journal tap <b>✓ Mark the laid lines…</b>, tick them, give the date, press the button. A date known from a document (F-31A, a check-list) is shown with the name of the document until you give your own.</p>
+  <p><b>Laid and connected.</b> A section has two counters: the cable is laid (handed over, or «Laid» is marked) and the cable is connected. The numbers of the КС stand next to them. The mark <b>Connected…</b> is at the bottom of the cable card, also for a handed-over cable.</p>
   <p><b>Signed IKJ.</b> The lines already handed over by a signed IKJ come closed: the route and the length are as in the signed document, the number of the КС and the date stand next to them. Do not walk them again. It is different on site? <b>Return to work…</b> If you have marked such a line yourself, your marks stay, and what the IKJ says is shown separately. For the next IKJ: <b>IKJ to Excel</b> → <b>New IKJ</b>, only the handed-over lines that are not in a signed one. <b>WD at inspection</b>: the revision is taken from a set that is still at incoming inspection.</p>
   <p><b>One cable in two sections.</b> When the same cable is printed in two design sets, its card says in which section to hand it over. Do not hand it over in the other one.</p>
   <p><b>2. Find a cable.</b> On the first screen type the cable number (e.g. <b>4.0012</b>) or part of the mark — all journals are searched. Inside a cable use <b>‹ ›</b> for the previous / next cable, or tap the title on top to jump to any cable or another journal.</p>
@@ -5044,10 +5081,11 @@ function viewHelp() {
   <p><b>4. Check by tray.</b> Standing at one tray? Open <b>By tray</b> (or search the tray code on the first screen) — you see the cables of <b>all</b> loaded journals on this tray and mark them at once.</p>
   <p><b>5. Colours</b> are the same as in the journal: black = as designed, <span class="red"><s>red crossed</s></span> = design tray not used, <span class="blue">blue</span> = actual tray.</p>
   <p><b>6. Mistake?</b> Tap <b>Undo</b> in the message at the bottom, or tap the tray code → <b>Clear mark</b>.</p>
-  <p><b>7. Send.</b> Tap <b>Send</b> (top right) → Telegram/WhatsApp → your supervisor. Each journal is a separate file. No signal? Telegram sends it automatically when the signal is back. Each file contains <b>all</b> your work so far — always send the newest one.</p>
+  <p><b>7. Marks go to the base by themselves.</b> Nothing has to be sent. At the top you see <b>in the base</b> or <b>waiting</b> and the number of lines: they are saved here and go as soon as there is internet. Marks of other people on the same journals come to you the same way. Two people have marked one line: the later mark stands, both are kept in the history of the base. Photos stay on your device.</p>
+  <p><b>File instead of the base.</b> Without the login (or: tap <b>in the base</b> → <b>Save the marks to a file…</b>) the old way works: <b>Send</b> (top right) → Telegram/WhatsApp → your supervisor. Each journal is a separate file. No signal? Telegram sends it automatically when the signal is back. Each file contains <b>all</b> your work so far — always send the newest one.</p>
   <p><b>Tasks and operations (2.0).</b> Your supervisor sends a <b>task file</b> (ends with <b>.ikjt.json</b>): which cables to lay, by when, from which drum, with which materials. Load it like a journal → <b>📋 Tasks</b> on the first screen: <b>Today</b> (due today and overdue) / <b>All</b>. In a task every cable has buttons <b>Laying…</b> and <b>Cable tags…</b> and a tick <b>Materials available</b>; done cables go down the list, the counter of what is left is on top.</p>
   <ul>
-    <li><b>Laying</b>: date, drum No. and length on it, cut off and laid metres (laid = design length by default), joints, air temperature, heating, a note — and a <b>photo</b> (required: the cable on the tray with its tag and the tray number). <b>✓ Done</b> or <b>In work</b>. The laid length becomes the actual length of the cable if it was not confirmed yet.</li>
+    <li><b>Laying</b>: date, drum No. and length on it, cut off and laid metres (laid = design length by default), joints, air temperature, heating, a note — and a <b>photo</b> (required in a task: the cable on the tray with its tag and the tray number). <b>✓ Done</b> or <b>In work</b>. The laid length becomes the actual length of the cable if it was not confirmed yet.</li>
     <li><b>Cable tags</b>: <b>received</b> / <b>hung on the cable</b> (+ photo). «Hung» also marks the tags «present» on every segment of the cable.</li>
     <li>In the cable card the strip <b>1–8</b> shows the operations: 2 Laying and 5 Cable tags are marked here (also outside a task), 6 Route check and 8 Handed over are the usual marks, 1 / 3 / 4 / 7 come later. A handed-over cable is locked, as before.</li>
     <li><b>Send</b> makes two files: the results file and the archive <b>…_фото.zip</b> with the photos of the operations (each photo is captioned with the cable, operation and date). The message text is the summary of the day.</li>
@@ -5055,7 +5093,7 @@ function viewHelp() {
   <p><b>Search.</b> The field on the first screen looks through all loaded journals: line No., system (12SAQ25), tray, code of the section, number of the КС.</p>
   <p><b>On a computer.</b> On the left: buildings and sections, and when a cable is open, all lines of the section. On the right: the table or the card. Keys: <kbd>↑</kbd> <kbd>↓</kbd> tray, <kbd>Space</kbd> ✓, <kbd>Del</kbd> ✗, <kbd>F2</kbd> other tray and note, <kbd>Ins</kbd> add a tray, <kbd>PgDn</kbd> <kbd>PgUp</kbd> next line, <kbd>/</kbd> search, <kbd>Esc</kbd> back. The button under the route marks all remaining trays as designed.</p>
   <p><b>The program on a computer (Windows).</b> Open the site in Edge or Chrome → <b>Install IKJ Field</b> (the icon in the address bar, or menu ⋯ → Apps). Load the journals, then open — or drag into the window — the walk files IKJ_….txt that electricians sent: for every file <b>Handed-over / In work / All</b> → Excel. With 2.0: <b>📊 Summary</b> → Excel «Сводка выполнения» (plan of the tasks / fact, operations, what is left, the cable laying log F-31A as a draft) from all opened walk files and tasks; <b>📋 Tasks → Create a task…</b> → pick the journal, the cables, the due date, drum and materials → the task file for the phone.</p>
-  <p><b>Important:</b> the app works without internet. Your marks are kept only on this phone until you send them — do not uninstall the app or clear Chrome data. Send at least once a day.</p>
+  <p><b>Important:</b> the app works without internet. Marks that are waiting for the connection are only on this device: do not uninstall the app or clear the browser data until you see <b>in the base</b>.</p>
   <p class="small muted">Language: the <b>🌐 RU</b> button at the top of the main screen (or ⚙ → Language).</p>
   </div>`;
 }
@@ -5064,7 +5102,8 @@ const HELP_RU = `<div class="card help">
   <p><b>1. Вход.</b> Один раз, с интернетом: <b>Запросить доступ</b>: фамилия, имя, почта (любая) → на почту придёт код → администратор разрешит → откроется окно <b>Придумайте пароль</b>. С этой почтой и паролем входите и на телефоне, и на компьютере. Дальше программа работает без интернета и пароль при каждом открытии не спрашивает. Забыли пароль: <b>Сбросить пароль</b>, администратор подтвердит, и вы придумаете новый. За одним ноутбуком работают несколько человек: нажмите на своё имя вверху (на телефоне ⚙) → <b>Выйти</b>, следующий входит со своим паролем. Журналы и отметки на устройстве общие, имя в файлах — того, кто вошёл.</p>
   <p><b>Журналы.</b> <b>Блок 1</b>, <b>Блок 2</b>, <b>Общестанционные</b> → здание → раздел. Раздел — это шифр комплекта, так же, как при сдаче. Стрелка вниз загружает журнал, дальше он работает без интернета. Можно и файлом с окончанием <b>.ikj.json</b>: <b>Загрузить файлы журналов</b>.</p>
   <p><b>Новая рабочка.</b> Когда выходит новая ревизия, на главном экране появляется плашка <b>Вышла новая рабочка</b>. Нажмите <b>Открыть</b>: видно, что изменилось по каждой линии — трасса, кабель, длина, концы, новые и убранные линии. <b>Обновить, отметки сохранить</b> — журнал обновляется, ваши отметки остаются. Новые полки ждут проверки. Сданный раньше кабель, которого коснулась ревизия, помечен <b>Рабочка изменилась</b>: проверьте его и нажмите <b>Проверено</b>.</p>
-  <p><b>Проложено и подключено.</b> В разделе два счёта: кабель проложен (сдан или отмечена укладка) и кабель подключён. Рядом стоят номера КС. Отметка <b>Кабель подключён…</b> — внизу карточки кабеля, её можно ставить и на сданном кабеле.</p>
+  <p><b>Проложен.</b> В карточке кабеля нажмите <b>Проложен…</b>, поставьте дату (сама стоит сегодняшняя) и длину, если мерили. На сданном кабеле тоже можно. Много линий за один день: в журнале <b>✓ Отметить проложенные…</b>, поставьте галочки, дату и нажмите кнопку. Если дата известна по документу (F-31A, чек-лист), она показана вместе с названием документа, пока вы не поставите свою.</p>
+  <p><b>Проложено и подключено.</b> В разделе два счёта: кабель проложен (сдан или отмечен «Проложен») и кабель подключён. Рядом стоят номера КС. Отметка <b>Кабель подключён…</b> — внизу карточки кабеля, её можно ставить и на сданном кабеле.</p>
   <p><b>Подписанные ИКЖ.</b> Линии, уже сданные подписанным ИКЖ, приходят закрытыми: трасса и длина как в подписанном документе, рядом номер КС и дата. Обходить их заново не нужно. На месте не так? <b>Вернуть в работу…</b> Если вы сами уже отметили такую линию, ваши отметки остаются, а данные ИКЖ показаны отдельно. Для следующего ИКЖ: <b>ИКЖ в Excel</b> → <b>Новый ИКЖ</b>, в нём только сданные линии, которых ещё нет в подписанных. <b>РД на ВК</b>: ревизия взята из комплекта, который ещё на входном контроле.</p>
   <p><b>Кабель выпущен в двух разделах.</b> Если один кабель напечатан в двух комплектах, в карточке написано, в каком разделе его сдавать. Во втором не сдавайте.</p>
   <p><b>2. Найти кабель.</b> На главном экране наберите номер кабеля (например, <b>4.0012</b>) или часть марки — поиск идёт по всем журналам. В карточке кабеля <b>‹ ›</b> — предыдущий и следующий кабель; нажатие на заголовок вверху открывает список кабелей и других журналов.</p>
@@ -5089,10 +5128,11 @@ const HELP_RU = `<div class="card help">
   <p><b>4. Проверка у полки.</b> Стоите у одной полки? Откройте <b>По полкам</b> (или наберите код полки на главном экране) — видны кабели <b>всех</b> загруженных журналов на этой полке, их можно отметить разом.</p>
   <p><b>5. Цвета</b> как в журнале: чёрный — по проекту, <span class="red"><s>красный зачёркнутый</s></span> — проектная полка не использована, <span class="blue">синий</span> — фактическая полка.</p>
   <p><b>6. Ошибка?</b> Нажмите <b>Отменить</b> в сообщении внизу или код полки → <b>Снять отметку</b>.</p>
-  <p><b>7. Отправка.</b> Нажмите <b>Отправить</b> (вверху справа) → Telegram → руководителю. Каждый журнал — отдельный файл. Нет связи — Telegram отправит, когда связь появится. В каждом файле <b>вся</b> работа на момент отправки — отправляйте самый свежий.</p>
+  <p><b>7. Отметки уходят в базу сами.</b> Отправлять ничего не нужно. Вверху видно <b>в базе</b> или <b>ждут</b> и число линий: они сохранены здесь и уйдут, как только появится интернет. Отметки других людей в тех же журналах приходят к вам так же. Если одну линию отметили двое, остаётся более поздняя отметка, обе хранятся в истории базы. Фото остаются на вашем устройстве.</p>
+  <p><b>Файлом, без базы.</b> Если входа нет (или так: нажмите <b>в базе</b> → <b>Сохранить отметки в файл…</b>), работает прежний способ: <b>Отправить</b> (вверху справа) → Telegram → руководителю. Каждый журнал — отдельный файл. Нет связи — Telegram отправит, когда связь появится. В каждом файле <b>вся</b> работа на момент отправки — отправляйте самый свежий.</p>
   <p><b>Задания и операции (2.0).</b> Руководитель присылает <b>файл задания</b> (окончание <b>.ikjt.json</b>): какие кабели проложить, к какому сроку, с какого барабана, с какими материалами. Загрузите его как журнал → на главном экране <b>📋 Задания</b>: <b>Сегодня</b> (срок сегодня и просроченные) / <b>Все</b>. В задании у каждого кабеля кнопки <b>Укладка…</b> и <b>Бирки…</b> и галочка <b>Материалы есть</b>; выполненные кабели уходят вниз, сверху — сколько осталось.</p>
   <ul>
-    <li><b>Укладка</b>: дата, № барабана и длина на нём, отрезано и уложено метров (уложено = длина по РД по умолчанию), муфты, температура воздуха, подогрев, примечание — и <b>фото</b> (обязательно: кабель на полке с биркой и номером полки). <b>✓ Выполнено</b> или <b>В работе</b>. Уложенная длина становится длиной по факту, если она ещё не была подтверждена.</li>
+    <li><b>Укладка</b>: дата, № барабана и длина на нём, отрезано и уложено метров (уложено = длина по РД по умолчанию), муфты, температура воздуха, подогрев, примечание — и <b>фото</b> (в задании обязательно: кабель на полке с биркой и номером полки). <b>✓ Выполнено</b> или <b>В работе</b>. Уложенная длина становится длиной по факту, если она ещё не была подтверждена.</li>
     <li><b>Бирки</b>: <b>получены</b> / <b>нацеплены</b> (+ фото). «Нацеплены» ставит бирки «есть» на всех отрезках кабеля.</li>
     <li>В карточке кабеля полоса <b>1–8</b> — операции: 2 Укладка и 5 Бирки отмечаются здесь (и вне задания), 6 Проверка трассы и 8 Сдан — прежние отметки, 1 / 3 / 4 / 7 появятся позже. Сданный кабель закрыт для изменений, как и раньше.</li>
     <li><b>Отправить</b> делает два файла: файл результатов и архив <b>…_фото.zip</b> с фото операций (на каждом снимке подпись: кабель, операция, дата). Текст сообщения — сводка за день.</li>
@@ -5100,7 +5140,7 @@ const HELP_RU = `<div class="card help">
   <p><b>Поиск.</b> Строка на главном экране ищет по всем загруженным журналам: номер линии, система (12SAQ25), полка, шифр раздела, номер КС.</p>
   <p><b>На компьютере.</b> Слева здания и разделы, а когда открыт кабель — все линии раздела. Справа таблица или карточка. Клавиши: <kbd>↑</kbd> <kbd>↓</kbd> полка, <kbd>Пробел</kbd> ✓, <kbd>Del</kbd> ✗, <kbd>F2</kbd> другая полка и примечание, <kbd>Ins</kbd> добавить полку, <kbd>PgDn</kbd> <kbd>PgUp</kbd> соседняя линия, <kbd>/</kbd> поиск, <kbd>Esc</kbd> назад. Кнопка под трассой отмечает все оставшиеся полки как по РД.</p>
   <p><b>Программа на компьютере (Windows).</b> Откройте сайт в Edge или Chrome → <b>Установить IKJ Field</b> (значок в адресной строке или меню ⋯ → Приложения). Загрузите журналы, затем откройте — или перетащите в окно — файлы обхода IKJ_….txt, которые прислали электрики: у каждого файла <b>Сданные / В работе / Все</b> → Excel. С 2.0: <b>📊 Сводка</b> → Excel «Сводка выполнения» (план заданий / факт, операции, невыполненное, журнал прокладки F-31A черновиком) по всем открытым файлам обхода и заданиям; <b>📋 Задания → Создать задание…</b> → журнал, кабели, срок, барабан, материалы → файл задания для телефона.</p>
-  <p><b>Важно:</b> приложение работает без интернета. Отметки хранятся только в этом телефоне, пока вы их не отправите — не удаляйте приложение и не очищайте данные Chrome. Отправляйте хотя бы раз в день.</p>
+  <p><b>Важно:</b> приложение работает без интернета. Отметки, которые ждут связи, есть только на этом устройстве: не удаляйте приложение и не очищайте данные браузера, пока вверху не появится <b>в базе</b>.</p>
   <p class="small muted">Язык: кнопка <b>🌐 EN</b> вверху главного экрана (или ⚙ → Язык / Language).</p>
   </div>`;
 
@@ -5113,7 +5153,7 @@ function openJournalSwitcher() {
     const s = jstat(id), r = S.results[id], b = bldOf(id);
     if (multiB && b !== lastB) { lastB = b; h += `<h3>${esc(b || T('Other'))}</h3>`; }
     h += `<button class="card" data-sact="pickJ" data-j="${esc(id)}"><div class="item-top"><span class="jid">${esc(placeOf(id))}</span></div>
-      <div class="tiny muted">${esc(secNameOf(id) || tx(S.journals[id], 'title'))}</div>${bar(s.checked, s.total)}<div class="tiny">${T('{a}/{b} trays · {c}/{d} handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${r.unsent ? ` · <span class="red">${T('{n} not sent', {n: r.unsent})}</span>` : ''}</div></button>`;
+      <div class="tiny muted">${esc(secNameOf(id) || tx(S.journals[id], 'title'))}</div>${bar(s.checked, s.total)}<div class="tiny">${T('{a}/{b} trays · {c}/{d} handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${syOn() ? (waitN(id) ? ` · ${syN(id)}` : '') : r.unsent ? ` · <span class="red">${T('{n} not sent', {n: r.unsent})}</span>` : ''}</div></button>`;
   }
   h += `<button class="btn" data-sact="home">${T('First screen (search all)')}</button><button class="btn ghost" data-sact="close">${T('Cancel')}</button>`;
   openSheet(h, (act, ds) => { if (act === 'pickJ') go(rJ(ds.j)); else if (act === 'home') go('#/'); });
@@ -5385,7 +5425,7 @@ function openSendHub() {
   for (const id of ids) {
     const r = S.results[id], b = bldOf(id);
     if (multiB && b !== lastB) { lastB = b; h += `<h3>${esc(b || T('Other'))}</h3>`; }
-    h += `<button class="card" data-sact="pick" data-j="${esc(id)}"><div class="item-top"><span class="jid">${esc(shortId(id))}</span>${r.unsent ? `<span class="chip red">${T('{n} not sent', {n: r.unsent})}</span>` : `<span class="chip ok">${r.lastSent ? T('sent {t}', {t: fmtTime(r.lastSent)}) : T('nothing new')}</span>`}</div><div class="tiny muted">${esc(tx(S.journals[id], 'title'))}</div></button>`;
+    h += `<button class="card" data-sact="pick" data-j="${esc(id)}"><div class="item-top"><span class="jid">${esc(shortId(id))}</span>${syOn() ? syN(id) : r.unsent ? `<span class="chip red">${T('{n} not sent', {n: r.unsent})}</span>` : `<span class="chip ok">${r.lastSent ? T('sent {t}', {t: fmtTime(r.lastSent)}) : T('nothing new')}</span>`}</div><div class="tiny muted">${esc(tx(S.journals[id], 'title'))}</div></button>`;
   }
   h += `<button class="btn ghost" data-sact="close">${T('Cancel')}</button>`;
   openSheet(h, (act, ds) => { if (act === 'pick') openSend(ds.j); });
@@ -5443,7 +5483,7 @@ async function doRestore(file) {
   busy(true);
   try {
     for (const j of o.journals || []) { if (validateJournal(j)) continue; S.journals[j.id] = j; await Store.set('journal:' + j.id, j); await formForChat(j.id); buildIdx(j.id); }
-    for (const r of o.results || []) { if (!r.journalId || !S.journals[r.journalId]) continue; S.results[r.journalId] = r; await Store.set('result:' + r.journalId, r); }
+    for (const r of o.results || []) { if (!r.journalId || !S.journals[r.journalId]) continue; S.results[r.journalId] = r; await Store.set('result:' + r.journalId, r); syTouch(r.journalId); }
     for (const p of o.photos || []) { await Store.putPhoto({id: p.id, jid: p.jid, mark: p.mark, name: p.name, takenAt: p.takenAt, blob: await dataURLToBlob(p.data)}); }
     if (o.settings && o.settings.inspector && !S.settings.inspector) { S.settings.inspector = o.settings.inspector; await saveSettings(); }
     statCache.clear(); dataRev++;
@@ -5455,8 +5495,7 @@ async function doRestore(file) {
 /* ================================================================ 3.0: the base of journals (Google Apps Script on the work account)
    The address of the base stands in base.json next to the program (or comes with the link  …/#/in/<address>). The person logs in once
    on every device (login.js), then the device keeps its own key. The program asks for the list of journals, loads new revisions in
-   advance (so «Update» works without internet) and tells the base which revisions it has. Marks are not sent anywhere:
-   as before, they stay on the device until «Send». */
+   advance (so «Update» works without internet) and tells the base which revisions it has. The marks: 3.2.0, below. */
 S.net = {busy: false, err: '', last: 0, dl: {}, who: null, asks: 0, adm: null};
 const BASE_EVERY = 5 * 60 * 1000;
 const hasBase = () => !!(S.settings.base && S.settings.base.id && S.settings.base.k);
@@ -5492,6 +5531,7 @@ async function baseCheck(force) {
     if (o.cat) await saveCat(o.cat);
     Object.assign(b, {at: nowIso(), who: o.who || b.who || '', role: o.role || ''}); S.net.asks = o.asks || 0;
     if (o.who) S.settings.inspector = o.who;
+    { const on = o.mn !== undefined; syClock(o.t); SY.mn = o.mn; SY.ep = o.ep || ''; if (on !== !!b.mk) { b.mk = on; if (on) journalIds().forEach(syScan); } }      /* 3.2.0: the base takes marks; the number of the last change there */
     S.net.err = ''; await saveSettings();
     for (const id of journalIds()) {
       const c = cj(id); if (!c || !c.fp || fpOf(S.journals[id]) === c.fp || (S.next[id] && fpOf(S.next[id].j) === c.fp)) continue;
@@ -5507,7 +5547,7 @@ async function baseCheck(force) {
     console.warn('base', e); S.net.err = 'net';
     if (e.base === 'key' || e.base === 'off') { await shutOut(e.base); return false; }
     if (force) toast(baseErrText(e)); return false;
-  } finally { S.net.busy = false; calmRender(); }
+  } finally { S.net.busy = false; calmRender(); if (!S.net.err) syGo(); }
 }
 async function baseJournal(id) {
   const o = await baseCall({a: 'j', id});
@@ -5533,11 +5573,303 @@ async function getJournals(ids) {
   await Promise.all([work(), work(), work()]);          /* three at a time: the base answers in a second or two */
   ids.forEach(id => { delete S.net.dl[id]; }); calmRender();
   if (errs.length) toast(baseErrText(errs[0])); else if (ids.length === 1) toast(T('Loaded: {id} ({n})', {id: placeOf(ids[0]), n: plural(S.journals[ids[0]].cables.length, 'line')}));
-  baseHave();
+  baseHave(); syGo();
 }
 window.addEventListener('online', () => { baseIdLoad().then(() => baseCheck(true)); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') baseCheck(); });
 setInterval(() => { if (document.visibilityState === 'visible') baseCheck(); }, 60 * 1000);
+
+/* ================================================================ 3.2.0: the marks go to the base by themselves
+   A mark is saved on the device at once, as before. When there is internet, the line goes to the base a few seconds later; without internet it waits
+   here and goes when the connection is back. Nobody presses anything. The marks other people made on the same journals come back the same way.
+   What the base already has is kept in the same record as the marks (r.sy), so the two can never part:
+     sy = {ep — which base, n — the last change taken from it, m: {mark: [number of the change, print of the line, prints of its parts, their times]},
+           c: {mark: [prints of the parts, their times]} — lines changed here since, w — lines that wait: they are open under the hands or not in this revision}
+   A line is «waiting» when its print differs from the one the base has: nothing depends on remembering to set a flag.
+   Two people on one line: the base refuses a change made from an old copy and gives the newer line; the device puts them together by parts (route, lengths and
+   tags, laying, connection, hand-over, note, reason): each part keeps the time of its last change, a removal too, and the later one stands. Photos stay on the device.
+   What a signed ИКЖ says comes with the journal, not with the marks: on a line closed by it only the laying and the connection are marks of people. */
+const SY = {d: {}, busy: false, err: '', tm: 0, first: 0, scan: {}, bad: {}};
+const P_ST = [ST.U, ST.OK, ST.CHG, ST.NO, ST.ADD], P_OPS = ['lay', 'tags', 'mat', 'conn'], P_KEYS = ['st', 'date', 'by', 'drum', 'drumLen', 'cutM', 'laidM', 'joints', 'temp', 'heat', 'note', 'received', 'hung', 'ok', 't', 'task'];
+const PARTS = [['e'], ['g'], ['lay'], ['tags'], ['mat'], ['conn'], ['c', 'ro', 'fn'], ['n'], ['w']], isSet = v => v !== undefined && v !== null && v !== '';
+/* the base takes marks: said by the list of journals, remembered for the time without internet */
+const syOn = () => hasBase() && !!S.settings.base.mk;
+const cut0 = a => { while (a.length && !isSet(a[a.length - 1])) a.pop(); return a.map(x => (isSet(x) ? x : 0)); };
+/* one line in a few words, without the keys of the screen and the photos; {} — nothing is marked */
+const izKept = rc => !!(rc && rc.iz && rc.closed && !rc.reopenedAt);          /* the line still stands as the signed ИКЖ gave it */
+function packRc(rc) {
+  const o = {}, es = izKept(rc) ? [] : rc.entries || [];
+  if (es.some(e => e.seg === null || e.st !== ST.U)) o.e = es.map(e => cut0([e.seg, P_ST.indexOf(e.st), e.t, e.fact, isSet(e.sg) ? e.sg + 1 : 0, e.rg, e.noteKey, e.note, e.was]));
+  if (!izKept(rc) && (rc.segs || []).some(x => isSet(x.fact) || x.tags)) o.g = rc.segs.map(x => cut0([isSet(x.fact) ? String(x.fact) : 0, x.tags, x.tagsN]));
+  for (const k of P_OPS) { const a = rc.ops && rc.ops[k]; if (!a) continue; const x = {}; for (const f of P_KEYS) if (isSet(a[f])) x[f] = a[f]; o[k] = x; }
+  if (izKept(rc)) return o; if (rc.closed) o.c = rc.closedAt || 1; else if (rc.reopenedAt) o.ro = rc.reopenedAt;
+  if (rc.finished && !rc.closed) o.fn = 1; if (rc.note) o.n = rc.note; if (rc.why) o.w = rc.why;
+  return o;
+}
+const printOf = o => { const s = JSON.stringify(o); return s === '{}' ? 'e' : h32(s) + '-' + s.length.toString(36); };
+const partsH = o => PARTS.map(ks => (ks.every(k => o[k] === undefined) ? '' : h32(JSON.stringify(ks.map(k => (o[k] === undefined ? null : o[k])))))).join('.');
+/* the time of a change goes by the clock of the base: the clock of a laptop may be wrong. nowMs(), nowIso(), todayStr() give the time already put right */
+const tMs = v => (Number.isFinite(v) ? Math.round(v).toString(36) : ''), tIso = v => tMs(Date.parse(v || '')), tNum = v => parseInt(v || '0', 36) || 0, isoT = v => (Number.isFinite(Date.parse(v || '')) ? v : nowIso());
+const syClock = t => { if (!t) return; const d = t - Date.now(); S.settings.syOff = Math.abs(d) > 90000 ? d : 0; };      /* the clock of this device is wrong by so much */
+const maxT = (...l) => l.filter(x => typeof x === 'string').reduce((a, b) => (b > a ? b : a), '');
+/* marks made before the exchange existed: of the last tray, of the operation, of the hand-over; the rest go by the time of the line */
+const timesOf = (o, at) => PARTS.map((ks, i) => (ks.every(k => o[k] === undefined) ? '' : tIso((i === 0 ? maxT(...o.e.map(x => x[2])) : i > 1 && i < 6 ? o[ks[0]].t : i === 6 ? maxT(o.c, o.ro) : '') || at))).join('.');
+/* own marks of a person: not the line a signed ИКЖ has closed, not a photo alone */
+const syWork = rc => !!rc && !isIz(rc) && hasWork(rc) && printOf(packRc(rc)) !== 'e';
+const syPack = rc => (rc && !isIz(rc) ? packRc(rc) : {});
+const syRec = r => { const y = r.sy; return y && y.m && y.ep === (S.settings.syEp || '') ? y : (r.sy = {ep: S.settings.syEp || '', n: 0, m: {}, c: syPast(y), w: {}}); };
+/* another base, or its sheet of marks was made anew: everything goes again, but when each part was changed is remembered */
+function syPast(y) { const c = Object.assign({}, y && y.c); if (y && y.m) for (const m in y.m) if (!c[m] && y.m[m][3]) c[m] = [y.m[m][2], y.m[m][3]]; return c; }
+const syOrph = r => r.orphans || {};
+
+/* ---- which lines wait */
+function syScan(jid) {
+  const r = S.results[jid], j = S.journals[jid]; if (!r || !j) { delete SY.d[jid]; return; }
+  const y = syRec(r), d = new Map(), ren1 = m => { const w = (r.cables[m] || {}).markWas, k = w && y.m[w]; return !!k && k[1] !== 'mv'; }, look = (m, rc) => {      /* ren1: the line has got a new mark, and the base still knows it by the old one: when a mark was removed here matters */
+    const k = y.m[m]; if (!k && !syWork(rc)) { if (!ren1(m)) delete y.c[m]; return; } const o = syPack(rc), h = printOf(o); if (k ? k[1] === h : h === 'e') { delete y.c[m]; return; }
+    const ps = partsH(o), q = y.c[m]; d.set(m, h); if (q && q[0] === ps) return;
+    const a = (q ? q[0] : k ? k[2] : '').split('.'), t = ((q ? q[1] : k ? k[3] : '') || '').split('.'), now = tMs(nowMs()), own = !q && !k ? timesOf(o, rc.updated).split('.') : null;
+    y.c[m] = [ps, ps.split('.').map((x, i) => (x === (a[i] || '') ? t[i] || '' : own ? own[i] : now)).join('.')];      /* which part has changed, and when */
+  };
+  for (const c of j.cables) if (r.cables[c.mark]) look(c.mark, r.cables[c.mark]);
+  for (const m in syOrph(r)) look(m, r.orphans[m]);
+  /* the design gave the cable another mark: the old line of the base says so */
+  let ren = null; for (const m in y.m) { if (r.cables[m] || syOrph(r)[m] || y.m[m][1] === 'mv') continue; ren = ren || new Map(Object.keys(r.cables).filter(k => r.cables[k].markWas).map(k => [r.cables[k].markWas, k])); if (ren.has(m)) d.set(m, 'mv'); else delete y.m[m]; }
+  for (const m in y.c) if (!d.has(m) && !ren1(m)) delete y.c[m];
+  SY.d[jid] = d;
+}
+const waitN = jid => ((SY.d[jid] && SY.d[jid].size) || 0), waitAll = () => Object.keys(SY.d).reduce((n, id) => n + (S.journals[id] ? waitN(id) : 0), 0);
+/* any change of the marks ends in saveResult(): right after it the journal is looked through again */
+function syTouch(jid) { if (!S.ready || !syOn() || SY.scan[jid]) return; SY.scan[jid] = 1; Promise.resolve().then(() => { delete SY.scan[jid]; syScan(jid); syPaint(); if (waitN(jid)) sySoon(); }); }
+/* three seconds after the last mark, but not later than twenty after the first one */
+function sySoon() { if (!syOn()) return; const now = Date.now(); if (!SY.first) SY.first = now; clearTimeout(SY.tm); SY.tm = setTimeout(syGo, Math.max(0, Math.min(3000, SY.first + 20000 - now))); }
+
+/* ---- what the people read in the table; what a signed ИКЖ says the base knows itself */
+function sySay(jid, m, c, rc, i) {
+  const lay = opRec(rc, 'lay') || {}, cn = opRec(rc, 'conn') || {}, own = !izKept(rc), s = own ? cableStats(rc) : {checked: 0, add: 0}, sg = own ? rc.segs || [] : [], tags = sg.filter(x => x.tags), day = v => (/^\d{4}-\d\d-\d\d$/.test(v || '') ? v : '');
+  const tg = !tags.length ? '' : tags.some(x => x.tags === 'add') ? 'добавить: ' + sg.reduce((n, x) => n + (x.tags === 'add' ? Number(x.tagsN) || 0 : 0), 0) : tags.some(x => x.tags === 'no') ? 'нет' : tags.length === sg.length ? 'есть' : 'есть не на всех участках';
+  return {b: bldOf(jid), no: String(c.no ?? ''), cab: [c.typeRu || c.type, c.size].filter(Boolean).join(' '), from: c.fromRu || c.from || '', to: c.toRu || c.to || '', len: lenNum(c.len), i, l: (own && rc.closed) || lay.st === 'done' ? 1 : 0, ld: day(lay.date), ln: own && isSet(rc.factLength) ? Number(rc.factLength) : lenNum(lay.laidM),
+    c: own && rc.closed ? 1 : 0, cd: own && rc.closed ? rc.closedAt || '' : '', re: rc.reopenedAt && !rc.closed ? 1 : 0, cn: isConn(rc) ? 1 : 0, nd: day(cn.date), tr: s.checked || s.add ? `${s.checked}/${s.total}${s.changes ? `, не по РД: ${s.changes}` : ''}` : '', tg, nt: [rc.note, lay.note].filter(Boolean).join('; '),
+    by: rc.by || lay.by || cn.by || S.settings.inspector || '', w: syWork(rc) ? 1 : 0};
+}
+function syItem(jid, m, h) {
+  const r = S.results[jid], y = syRec(r), k = y.m[m]; let rc = r.cables[m], c = rc && S.idx[jid].byMark.get(m), i = c ? S.journals[jid].cables.indexOf(c) : 99999;
+  if (h === 'mv') { const nm = Object.keys(r.cables).find(x => r.cables[x].markWas === m), nc = S.idx[jid].byMark.get(nm) || {}; return {t: [jid, m, k ? k[0] : 0, 'mv', nowIso(), Object.assign(sySay(jid, m, nc, newCableResult(nc), S.journals[jid].cables.indexOf(nc)), {mv: nm}), '{}'], h, p: k ? k[2] : '', q: k ? k[3] : ''}; }
+  if (!rc) { rc = syOrph(r)[m]; if (!rc) return null; c = rc.c || {mark: m}; }
+  const o = syPack(rc), s = sySay(jid, m, c, rc, i); if (i === 99999) s.nt = ['линии нет в рабочке', s.nt].filter(Boolean).join('; ');
+  const h1 = printOf(o), ps = partsH(o), q = y.c[m] && y.c[m][0] === ps ? y.c[m][1] : timesOf(o, rc.updated), at = isoT(rc.updated);
+  return {t: [jid, m, k ? k[0] : 0, h1, at, s, JSON.stringify(Object.assign({}, o, {at, pt: q}))], h: h1, p: ps, q};
+}
+
+/* ---- the exchange: first what waits here, then what is new there; in portions, until there is nothing left */
+const syGoes = id => { const w = syRec(S.results[id]).w, b = SY.bad[id] || {}; return [...(SY.d[id] || [])].filter(([m, h]) => !w[m] && b[m] !== h); };      /* a line whose newer copy waits for a quiet screen goes after it; a line the base has refused waits for a change */
+async function syGo() {
+  clearTimeout(SY.tm); if (!syOn() || SY.busy || (navigator.onLine === false && !window.__ikjBase)) return false;
+  SY.busy = true; let ok = false, idle = 0; const key = S.settings.base.k;
+  try {
+    for (let turn = 0; turn < 300 && idle < 3; turn++) {
+      const up = [], sent = new Map(), since = {}, ep = S.settings.syEp || ''; let size = 0;
+      for (const id of journalIds()) { since[id] = syRec(S.results[id]).n; for (const [m, h] of syGoes(id)) { if (up.length >= 40 || size > 250000) break; const x = syItem(id, m, h); if (!x) continue; up.push(x.t); size += x.t[6].length; sent.set(id + '|' + m, x); } }
+      if (!up.length && SY.mn !== undefined && SY.ep === ep && Object.values(since).every(n => n >= SY.mn)) { ok = true; break; }
+      const o = await baseCall({a: 'marks', ep, since, up, app: APP_VERSION});
+      if (!hasBase() || S.settings.base.k !== key) return false;                          /* logged out meanwhile */
+      if (o.reset || (o.ep || '') !== ep) { S.settings.syEp = o.ep || ''; await saveSettings(); if (o.reset) { SY.mn = undefined; journalIds().forEach(syScan); idle++; continue; } }      /* the sheet of marks was made anew: everything goes again */
+      syClock(o.t);
+      idle = (o.got || []).length + (o.down || []).length + (o.bad || []).length ? 0 : idle + 1; await syTake(o, sent, since); SY.mn = o.more ? o.n + 1 : o.n || 0; SY.ep = S.settings.syEp || '';
+    }
+    SY.err = ''; SY.first = 0; S.settings.syAt = nowIso(); await saveSettings();
+  } catch (e) {
+    console.warn('marks', e); SY.err = e.base || 'net';
+    if (e.base === 'what') { S.settings.base.mk = false; await saveSettings(); } else if (e.base === 'key' || e.base === 'off') { SY.busy = false; await shutOut(e.base); return false; }
+  } finally { SY.busy = false; syPaint(); if (ok && journalIds().some(id => syGoes(id).length)) sySoon(); }
+  return ok;
+}
+/* the answer: numbers for what has been taken, then the lines of the others */
+async function syTake(o, sent, since) {
+  const hit = new Set(), n0 = dataRev;
+  for (const [id, m, v] of o.got || []) { const x = sent.get(id + '|' + m), r = S.results[id]; if (!x || !r) continue; const y = syRec(r); if (v) y.m[m] = [v, x.h, x.p, x.q]; else delete y.m[m]; hit.add(id); }
+  for (const [id, m] of o.bad || []) { const x = sent.get(id + '|' + m); if (x) { (SY.bad[id] = SY.bad[id] || {})[m] = x.h; hit.add(id); console.error('mark refused', id, m); } }
+  for (const [id, m, v, h, s, t] of o.down || []) { const r = S.results[id]; if (!r) continue; const y = syRec(r); if ((y.m[m] && y.m[m][0] >= v) || (y.w[m] && y.w[m][0] >= v)) continue; y.w[m] = [v, h, s || {}, t]; hit.add(id); }
+  for (const id in since) { const r = S.results[id]; if (!r) continue; const y = syRec(r); if ((o.n || 0) > y.n) { y.n = o.n; hit.add(id); } }
+  for (const [id, m] of o.clash || []) { const r = S.results[id], y = r && syRec(r), k = y && y.m[m], x = sent.get(id + '|' + m); if (y && x && !y.w[m] && (!k || k[0] === x.t[2])) { y.n = 0; hit.add(id); } }      /* somebody has a newer line, and it did not come: take the journal from the beginning */
+  for (const id of hit) { syFlush1(id); syScan(id); }
+  if (dataRev !== n0) calmRender(); syPaint();
+  await Promise.all([...hit].map(id => sySave(id)));
+}
+const sySave = jid => { const r = S.results[jid]; if (!waitN(jid)) r.unsent = 0; const p = saveChain.then(() => (S.results[jid] === r ? Store.set('result:' + jid, r) : null)).catch(e => { console.error(e); S.storageError = true; }); saveChain = p; return p; };
+/* the lines that wait are put in when nobody is at work on the screen: an open line must not change under the hands */
+function syFlush() { if (!syOn() || !calmView()) return; let n = 0; for (const id of journalIds()) { const r = S.results[id]; if (r && r.sy && r.sy.w && Object.keys(r.sy.w).length) { const k = Object.keys(r.sy.w).length; syFlush1(id); if (Object.keys(r.sy.w).length !== k) { syScan(id); sySave(id); n++; } } } if (n) { calmRender(); syPaint(); if (waitAll()) sySoon(); } }
+/* where a line of the base belongs here: in the journal, on the line that has got another mark in the design, or among the marks kept aside */
+function sySlot(jid, m) {
+  const r = S.results[jid], B = S.idx[jid].byMark; if (B.has(m)) return {m, c: B.get(m), box: r.cables};
+  const nm = Object.keys(r.cables).find(x => r.cables[x].markWas === m && B.has(x)); if (nm) return {m: nm, c: B.get(nm), box: r.cables, ren: true};
+  const o = syOrph(r)[m]; return o ? {m, c: o.c || null, box: r.orphans, orph: true} : null;
+}
+function syFlush1(jid) {
+  const r = S.results[jid], y = syRec(r), j = S.journals[jid]; let n = 0; if (!j) return;
+  for (const m in y.w) {
+    const p = sySlot(jid, m), [v, h, s, t] = y.w[m]; if (!p) { if (s.mv) delete y.w[m]; continue; }      /* a line of another revision: it waits for the update of the journal */
+    let o; try { o = JSON.parse(t); } catch (e) { o = {}; } const at = String(o.at || ''), tt = String(o.pt || timesOf(o, at)), done = (...q) => { y.m[m] = [v, ...q]; delete y.w[m]; }; delete o.at; delete o.pt;
+    const cur = p.box[p.m], mine = syPack(cur), h0 = printOf(mine), p0 = partsH(mine), k = y.m[m], q = y.c[p.m], own = p.ren || (k ? k[1] !== h0 : h0 !== 'e' || !!(q && q[0] === p0)), tm = q && q[0] === p0 ? q[1] : (k && !own && k[3]) || timesOf(mine, cur.updated);
+    if (s.mv) { if (p.ren) done('mv', k ? k[2] : '', k ? k[3] : ''); else done(own ? 'x' : h0, own ? '' : p0, tm); continue; }                 /* there the cable has a new mark already; here it will come with the revision */
+    if (h0 === printOf(o) && !p.ren) { done(h0, p0, tt); delete y.c[m]; if (!isIz(cur)) cur.by = s.by || cur.by; continue; }
+    if (!p.c) { done(own ? 'x' : h0, own ? partsH(o) : p0, tt); continue; } if (!p.orph && !calmView()) continue;
+    const z = syMerge(p.c, cur, mine, o, own, k ? k[2] : '', tm, tt), now = syPack(z.rc), h1 = printOf(now), mix = p.ren || (own && h1 !== printOf(o)); if (undo && undo.jid === jid && (undo.mark === p.m || undo.many)) undo = null;
+    if (!own || !z.kept) { z.rc.by = s.by || ''; z.rc.updated = at || nowIso(); } p.box[p.m] = z.rc; n++;
+    if (mix) { done('x', partsH(o), tt); y.c[p.m] = [partsH(now), z.t]; } else { done(h1, partsH(now), tt); delete y.c[m]; }
+  }
+  if (n) { applyIz(j, r); r.updated = nowIso(); dataRev++; statCache.delete(jid); }
+}
+/* a new revision moves the marks to other places, but nobody has marked anything: the times of the changes stay as they were. T0 — syTimes() before the update */
+const syTimes = r => { const T = new Map(), y = r.sy; if (y && y.m) for (const box of [r.cables, syOrph(r)]) for (const m in box) { const rc = box[m], q = (y.c || {})[m], k = y.m[m]; if (!syWork(rc) && !k && !q) continue; const o = syPack(rc), ps = partsH(o); T.set(m, [printOf(o), q && q[0] === ps ? q[1] : k && k[2] === ps && k[3] ? k[3] : timesOf(o, rc.updated)]); } return T; };
+function syRebase(T0, res) { const y = res.sy; if (!y || !y.m) return; for (const box of [res.cables, syOrph(res)]) for (const m in box) { const rc = box[m], x = T0.get(m) || (rc.markWas && T0.get(rc.markWas)); if (!x) continue; const o = syPack(rc); if (T0.has(m) && printOf(o) === x[0]) continue; (y.c = y.c || {})[m] = [partsH(o), x[1]]; } }
+/* theirs (o) into ours (rc), part by part. own — there are changes here that the base does not have; without them theirs is simply the next state of the line.
+   tm, tt — when the parts were changed here and there; the same time and different words — the route on two revisions of the design: ours stands if we have changed it */
+function syMerge(c, rc, mine, o, own, base, tm, tt) {
+  const P = partsH(mine).split('.'), Q = partsH(o).split('.'), B = String(base || '').split('.'), A = String(tm || '').split('.'), Z = String(tt || '').split('.'), t = [], built = rcOf(c, o, rc); let kept = 0;
+  const nc = izKept(rc) ? newCableResult(c) : freeze(rc); if (izKept(rc)) for (const f of ['ops', 'photos', 'rv', 'markWas', 'updated', 'by', 'c', 'goneAt']) if (rc[f] !== undefined) nc[f] = freeze(rc[f]);      /* applyIz() fills it again */
+  PARTS.forEach((ks, i) => {
+    const a = tNum(A[i]), z = tNum(Z[i]), take = !own || (a !== z ? z > a : P[i] === (B[i] || '')); t[i] = (take ? Z[i] : A[i]) || ''; if (P[i] === Q[i]) { if (z > a) t[i] = Z[i]; return; } if (!take) { kept++; return; }
+    if (i === 0) nc.entries = built.entries; else if (i === 1) { nc.segs = built.segs; nc.factLength = built.factLength; }
+    else if (i < 6) { const op = ks[0]; if (built.ops && built.ops[op]) opsOf(nc)[op] = built.ops[op]; else if (nc.ops) delete nc.ops[op]; }
+    else if (i === 6) { for (const f of ['closed', 'closedAt', 'finished']) nc[f] = built[f]; if (built.reopenedAt) nc.reopenedAt = built.reopenedAt; else delete nc.reopenedAt; delete nc.iz; }
+    else if (i === 7) nc.note = built.note; else if (built.why) nc.why = built.why; else delete nc.why;
+  });
+  if (nc.entries.some(e => (e.sg || 0) >= nSegs(c))) nc.entries.forEach(e => { delete e.sg; }); ensureSegs(c, nc); return {rc: nc, kept, t: t.join('.')};
+}
+/* the line of the base on the design of this device; its own photos stay with it */
+function rcOf(c, o, cur) {
+  const S0 = (v, n) => (typeof v === 'string' && v ? v.slice(0, n || 200) : undefined), nc = newCableResult(c), put = (x, k, v) => { if (v !== undefined && v !== null) x[k] = v; }; let rc = nc;
+  if (Array.isArray(o.e)) rc.entries = o.e.filter(Array.isArray).map(a => { const seg = S0(a[0]), e = {k: uid(), seg: seg === undefined ? null : seg, st: P_ST[a[1]] || ST.U, t: S0(a[2], 40) || null}; put(e, 'fact', S0(a[3])); if (a[4]) e.sg = Math.max(0, (Number(a[4]) || 1) - 1); put(e, 'rg', S0(a[5])); put(e, 'noteKey', S0(a[6], 40)); put(e, 'note', S0(a[7], 500)); put(e, 'was', S0(a[8])); return e; }).filter(e => e.seg !== null || e.fact);
+  if (Array.isArray(o.g)) rc.segs = o.g.filter(Array.isArray).map(a => ({fact: a[0] ? Number(a[0]) : null, tags: ['yes', 'no', 'add'].includes(a[1]) ? a[1] : null, tagsN: a[2] ? Number(a[2]) : null})).map(x => (Number.isFinite(x.fact) ? x : Object.assign(x, {fact: null})));
+  for (const k of P_OPS) if (o[k] && typeof o[k] === 'object') { const x = {}; for (const f of P_KEYS) if (['string', 'number', 'boolean'].includes(typeof o[k][f])) x[f] = o[k][f]; const old = opRec(cur, k); if (k === 'lay' || k === 'tags') x.photos = (old && old.photos) || []; opsOf(rc)[k] = x; }
+  if (o.c) Object.assign(rc, {closed: true, closedAt: S0(o.c, 40) || null, finished: true}); else if (o.ro) rc.reopenedAt = S0(o.ro, 40); if (o.fn) rc.finished = true;
+  rc.note = S0(o.n, 5000) || ''; if (o.w && typeof o.w === 'object') rc.why = o.w; rc.photos = (cur && cur.photos) || [];
+  if ((o.e && !sameDesign(rc, c)) || rc.segs.length !== nSegs(c)) rc = mergeCable(rc, null, c).nc; ensureSegs(c, rc); return rc;
+}
+window.addEventListener('hashchange', () => setTimeout(() => { if (S.ready) syFlush(); }, 0));
+setInterval(() => { if (!S.ready || !syOn()) return; syFlush(); if (waitAll() && document.visibilityState === 'visible') syGo(); }, 60 * 1000);      /* no internet a minute ago — once more */
+document.addEventListener('visibilitychange', () => { if (S.ready && document.visibilityState === 'hidden' && waitAll()) syGo(); });
+
+/* ---- what the person sees: everything is in the base, or so many lines wait */
+const syWord = () => { const n = waitAll(); return n ? T('waiting for the connection: {n}', {n: lines(n)}) : T('all marks are in the base'); };
+const syN = jid => { const n = waitN(jid); return n ? `<span class="warnc nw">${T('waiting: {n}', {n: lines(n)})}</span>` : ''; };
+function syChip(jid) { const n = jid === '*' ? waitAll() : waitN(jid); return `<button class="hsend sy ${n ? 'wait' : 'ok'}" id="hSync" data-j="${esc(jid)}" title="${n ? T('waiting for the connection: {n}', {n: lines(n)}) : T('all marks are in the base')}">${n ? `${I.clock}<span>${T_('waiting_')} ${n}</span>` : `${I.ok}<span>${T('in the base')}</span>`}</button>`; }
+function syPaint() {
+  const b = $('#hSync'); if (b) { const d = document.createElement('div'); d.innerHTML = syChip(b.dataset.j); const x = d.firstChild; if (x.outerHTML !== b.outerHTML) { b.replaceWith(x); x.onclick = () => openSync(x.dataset.j); } }
+  for (const e of document.querySelectorAll('[data-sy]')) { const h = e.dataset.sy === '*' ? syWord() : syN(e.dataset.sy); if (e.innerHTML !== h) e.innerHTML = h; if (e.dataset.sy === '*') e.className = waitAll() ? 'warnc' : 'okc'; }
+}
+function openSync(jid) {
+  const all = Object.keys(SY.d).filter(id => S.journals[id] && waitN(id) && (jid === '*' || id === jid)), n = all.reduce((a, id) => a + waitN(id), 0), at = S.settings.syAt;
+  const L = all.flatMap(id => [...SY.d[id].keys()].map(m => ({id, m, c: S.idx[id].byMark.get(m) || {}})));
+  openSheet(`<div class="sh-title"><div class="big">${n ? T('Waiting for the connection: {n}', {n: lines(n)}) : T('All marks are in the base')}</div><div class="small muted">${n ? T('They are saved on this device and go to the base by themselves as soon as there is internet. You need not press anything.') : T('Every mark goes to the base by itself. Nothing has to be sent.')}</div></div>
+    ${at ? `<p class="small muted" style="margin:0 2px 10px">${T('Last exchange with the base: {t}', {t: fmtTime(at)})}</p>` : ''}
+    ${L.length ? `<div class="card small">${L.slice(0, 12).map(x => `<div>${jid === '*' ? `<span class="muted">${esc(placeOf(x.id))}</span> ` : ''}${noTag(x.c)}<b class="mono">${esc(x.m)}</b></div>`).join('')}${L.length > 12 ? `<div class="muted">${T('and {n} more', {n: L.length - 12})}</div>` : ''}</div>` : ''}
+    <p class="small muted" style="margin:0 2px 12px">${T('Photos stay on this device.')}</p>
+    ${n ? `<button class="btn primary" data-sact="now">${T('Try now')}</button>` : ''}<button class="btn" data-sact="file">${T('Save the marks to a file…')}</button><button class="btn ghost" data-sact="close">${T('Close')}</button>`, async act => {
+    if (act === 'file') { if (jid === '*') openSendHub(); else openSend(jid); return; }
+    if (act === 'now') { closeSheet(); await syGo(); toast(waitAll() ? T('No connection with the base. The marks are saved here and will go by themselves.') : T('All marks are in the base')); }
+  });
+}
+/* who has marked the line and when: under the state of the line */
+const byLine = rc => (rc.by && rc.updated && !isIz(rc) ? `<div class="tiny muted">${T('Marked by {n}, {t}', {n: esc(rc.by), t: fmtTime(rc.updated)})}</div>` : '');
+
+/* ================================================================ 3.2.0: «Laid» — one button and the date, one line or many at once, no photo needed.
+   It can be marked on a handed-over line as well: the date of laying is often known later. Dates known from the documents (F-31A, check-lists) come with
+   the list of journals, S.cat.ld = {s: [documents], j: {journal: {mark: [date, document, metres, No., 1 — signed ИКЖ]}}}: they are shown where the person has given no date. */
+const docOf = (jid, m) => { const L = S.cat && S.cat.ld, x = L && L.j && L.j[jid] && L.j[jid][m]; return x ? {d: x[0] || '', s: (L.s || [])[x[1]] || '', len: x[2] ?? null} : null; };
+const layDate = (jid, m, rc) => { const l = opRec(rc, 'lay'); if (l && l.st === 'done' && l.date) return {d: l.date, s: ''}; const x = docOf(jid, m); return x && x.d ? {d: x.d, s: x.s} : {d: '', s: ''}; };
+const dayOk = d => (!/^\d{4}-\d\d-\d\d$/.test(d || '') ? T('Give the date of laying.') : d > todayStr() ? T('This date has not come yet: {d}. Check the date.', {d: fmtDate(d)}) : d < '2019-01-01' ? T('Check the year: {d}.', {d: fmtDate(d)}) : '');
+function laidRow(jid, c, rc) {
+  const on = isLaid(rc), x = on ? layDate(jid, c.mark, rc) : null, lay = opRec(rc, 'lay') || {}, dc = docOf(jid, c.mark), len = lay.st === 'done' && lenNum(lay.laidM) !== null ? ` · ${esc(fmtLen(lenNum(lay.laidM)))} ${T('m')}` : '';
+  return `<div class="laidbox ${on ? 'on' : ''}"><div class="lt">${on ? `<b class="okc">✓ ${T('Cable laid')}${x.d ? ' ' + esc(fmtDate(x.d)) : ''}</b>${len}${x.d ? (x.s ? `<br><span class="small muted">${T('date by the document: {s}', {s: esc(x.s)})}</span>` : '') : `<br><span class="small warnc">${T('the date of laying is not given')}</span>`}` : `<b>${T('Not laid')}</b>${dc ? `<br><span class="small warnc">${T('by the document it is laid: {s}', {s: [dc.d ? esc(fmtDate(dc.d)) : '', esc(dc.s)].filter(Boolean).join(', ')})}</span>` : ''}`}${byLine(rc)}</div>
+    <button class="btn sm ${on ? '' : 'primary'}" data-act="laid">${on ? (x.d ? T('Change…') : T('Give the date…')) : T('Laid…')}</button></div>`;
+}
+/* metres laid: measured, confirmed, by design */
+const laidLen = (c, rc) => lenNum((opRec(rc, 'lay') || {}).laidM) ?? (isSet(rc.factLength) ? Number(rc.factLength) : lenNum(c.len)) ?? 0;
+const askName = async () => { if (S.settings.inspector) return true; const n = await promptSheet(T('Your name'), '', T('Name and surname'), T('Continue')); if (!n) return false; S.settings.inspector = n; await saveSettings(); return true; };
+async function openLaid(jid, mark) {
+  if (!(await askName())) return; const c = S.idx[jid].byMark.get(mark), rc = S.results[jid].cables[mark], lay = opRec(rc, 'lay') || {}, dc = docOf(jid, mark), done = lay.st === 'done', dl = lenNum(c.len);
+  openSheet(`<div class="sh-title"><div class="small muted">${noTag(c)}<span class="mono">${esc(mark)}</span></div><div class="big">${T('The cable is laid')}</div></div>
+    <div class="fgrid"><div><label for="ldDate">${T('Date of laying')}</label><input class="inp sm" id="ldDate" type="date" max="${todayStr()}" value="${esc((done && lay.date) || (dc && dc.d) || todayStr())}"></div>
+      <div><label for="ldLen">${T('Laid, m (if measured)')}</label><input class="inp sm" id="ldLen" inputmode="decimal" autocomplete="off" value="${esc(done && isSet(lay.laidM) ? lay.laidM : '')}" placeholder="${dl !== null ? T('design {n}', {n: esc(fmtLen(dl))}) : ''}"></div>
+      <div class="w2"><label for="ldNote">${T('Note')}</label><input class="inp sm" id="ldNote" autocomplete="off" value="${esc(lay.note || '')}"></div></div>
+    ${dc && dc.d ? `<div class="hint small muted">${T('By the document {s}: {d}', {s: esc(dc.s), d: esc(fmtDate(dc.d))})}</div>` : ''}<div class="hint red" id="ldErr"></div>
+    <button class="btn primary big" data-sact="ok" id="ldOk"></button>${rc.closed ? '' : `<button class="btn" data-sact="more">${T('Drum, joints, photo…')}</button>`}
+    ${done ? `<button class="btn danger-outline" data-sact="off">${rc.closed ? T('Remove the date') : T('Not laid (remove the mark)')}</button>` : ''}<button class="btn ghost" data-sact="close">${T('Cancel')}</button>`, async act => {
+    if (act === 'more') { openOpSheet(jid, mark, 'lay', null); return; }
+    if (act === 'off') { closeSheet(); if ((lay.photos || []).length && !(await confirmSheet(T('Clear the operation «{o}» of cable <b>{m}</b> (its marks and photos)?', {o: T(OP_LABEL.lay), m: esc(mark)}), T('Clear'), T('Cancel'), true))) return; const ph = lay.photos || []; saveLaid(jid, [mark], null); if (ph.length) { undo = null; for (const p of ph) await Store.delPhoto(p); } render(); return; }
+    if (act !== 'ok') return; const d = $('#ldDate').value, raw = $('#ldLen').value.trim(), n = raw ? lenNum(raw) : null, err = dayOk(d) || (raw && (n === null || n <= 0 || n > 5000) ? T('Enter the length in metres, e.g. 32 or 31.5') : '');
+    if (err) { $('#ldErr').textContent = err; return; } saveLaid(jid, [mark], {date: d, laidM: n, note: $('#ldNote').value.trim()}); closeSheet(); render();
+  });
+  const say = () => { $('#ldOk').textContent = `✓ ${T('Cable laid')} ${fmtDate($('#ldDate').value)}`.trim(); $('#ldErr').textContent = ''; }; $('#ldDate').oninput = $('#ldDate').onchange = say; say();      /* the calendar of the browser may write the month first: the button always says day.month.year */
+}
+/* v = null — the mark is removed; v.date may be a function of the mark (the dates of the documents) */
+function saveLaid(jid, marks, v) {
+  const r = S.results[jid], at = nowIso(), old = [], me = S.settings.inspector || ''; let one = '';
+  for (const m of marks) {
+    const rc = r.cables[m], c = S.idx[jid].byMark.get(m); if (!rc) continue; const d = v && (typeof v.date === 'function' ? v.date(m) : v.date); if (v && !d) continue; old.push([m, freeze(rc)]); one = d;
+    if (!v) { if (rc.ops) delete rc.ops.lay; }
+    else {
+      const p = opRec(rc, 'lay') || {}, x = Object.assign({}, p, {st: 'done', date: d, by: me || p.by || '', t: at, photos: p.photos || []}); if (v.note !== undefined) x.note = v.note;
+      if (v.laidM !== undefined) { if (v.laidM === null) delete x.laidM; else x.laidM = v.laidM; } opsOf(rc).lay = x; ensureSegs(c, rc);
+      if (!rc.closed && isSet(x.laidM) && v.laidM && rc.segs.length === 1 && !isSet(rc.segs[0].fact)) { rc.segs[0].fact = v.laidM; syncLen(rc); }
+    }
+    rc.updated = at; rc.by = me;
+  }
+  if (!old.length) return 0; r.unsent = (r.unsent || 0) + old.length; r.updated = at; saveResult(jid); undo = {jid, many: old};
+  toast(!v ? T('Mark cleared') : old.length > 1 ? T('Laid: {n}', {n: lines(old.length)}) + (typeof v.date === 'function' ? '' : ', ' + fmtDate(one)) : `${T('Cable laid')} ${fmtDate(one)} ✓`, T('Undo'), doUndo); return old.length;
+}
+
+/* ---- many lines at once: tick, give one date, one button */
+const rLay = jid => '#/l/' + enc(jid);
+function layState(jid) { if (!S.ui.lay || S.ui.lay.jid !== jid) S.ui.lay = {jid, sel: new Set(), q: '', f: '', p: '*', d: todayStr()}; return S.ui.lay; }
+const layKind = (jid, c) => { const rc = S.results[jid].cables[c.mark]; return isLaid(rc) ? (layDate(jid, c.mark, rc).d ? 'yes' : 'nd') : docOf(jid, c.mark) ? 'doc' : 'no'; };
+const LAY_F = [['no', 'Not laid_'], ['doc', 'By documents laid, no mark yet'], ['nd', 'Laid, no date'], ['yes', 'Laid_'], ['all', 'All']];
+function layList(jid) {
+  const st = layState(jid), qs = squash(st.q);
+  return partLines(jid, st.p).filter(c => { const k = layKind(jid, c); return (st.f === 'all' || k === st.f || (st.f === 'no' && k === 'doc')) && (!qs || squash(c.no).includes(qs) || squash(c.mark).includes(qs) || squash(`${c.from || ''} ${c.to || ''} ${c.fromRu || ''} ${c.toRu || ''}`).includes(qs)); });
+}
+function layRows(jid) {
+  const st = layState(jid), L = layList(jid), R = S.results[jid].cables, many = st.p === '*' && usesParts(jid); let last = null; if (!L.length) return `<div class="small muted">${T('No lines here.')}</div>`;
+  return L.map(c => { const rc = R[c.mark], on = st.sel.has(c.mark), laid = isLaid(rc), x = layDate(jid, c.mark, rc), dc = docOf(jid, c.mark); let h = '';
+    if (many && c.section !== last) { last = c.section; const p = partsOf(jid).find(y => y.id === last); h = `<div class="sec-h">${esc(p ? partName(jid, p) : last || '')}</div>`; }
+    return h + `<label class="xprow ${on ? 'on' : ''}"><input type="checkbox" data-lay="1" data-m="${esc(c.mark)}" ${on ? 'checked' : ''}><span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${laid ? ` <span class="chip ok">${T('laid')}${x.d ? ' ' + esc(fmtDate(x.d)) : ''}</span>${x.d ? '' : ` <span class="chip prog">${T('no date')}</span>`}` : ''}${rc.closed ? ` <span class="chip closed">${T('handed over')}</span>` : ''}<br>
+      <span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len ?? '?')} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span>${dc && (!laid || x.s) ? `<br><span class="tiny warnc">${T('by the document: {s}', {s: [dc.d ? esc(fmtDate(dc.d)) : T('no date'), esc(dc.s)].join(', ')})}</span>` : ''}</span></label>`; }).join('');
+}
+function viewLay(jid) {
+  const st = layState(jid), n = {no: 0, doc: 0, nd: 0, yes: 0, all: 0}; for (const c of partLines(jid, st.p)) { const k = layKind(jid, c); n[k]++; n.all++; if (k === 'doc') n.no++; }
+  if (!st.f || (st.f !== 'all' && !n[st.f])) st.f = n.no ? 'no' : n.nd ? 'nd' : 'all'; const parts = usesParts(jid) ? partsOf(jid) : [];
+  setHeader({title: T('Laid lines'), sub: [placeOf(jid), secNameOf(jid)].filter(Boolean).join(', '), back: rJ(jid), send: syOn() ? jid : undefined});
+  view.innerHTML = `<div class="card"><div class="small muted" style="margin:0 2px 10px">${T('Tick the lines laid on one day, give the date and press the button. Then the next day.')}</div>
+      ${parts.length ? `<select class="inp sm" id="lyP"><option value="*">${T('All parts')}</option>${parts.map(p => `<option value="${esc(p.id)}" ${p.id === st.p ? 'selected' : ''}>${esc(partName(jid, p))}</option>`).join('')}</select>` : ''}
+      <div class="flt" id="lyF">${LAY_F.filter(([k]) => n[k] || k === 'no' || k === 'yes').map(([k, t]) => `<button data-act="lyF" data-f="${k}" class="${st.f === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('')}</div>
+      <input class="search mono" type="search" id="lyQ" value="${esc(st.q)}" placeholder="${T('Cable No. or mark, e.g. 4.0012')}" autocomplete="off">
+      <div class="grid2"><button class="btn" data-act="lyAll">${T('Tick shown')}</button><button class="btn" data-act="lyClr">${T('Untick all')}</button></div></div>
+    <div class="card" id="lyList">${layRows(jid)}</div>
+    <div class="xpbar laybar"><div class="lb"><label for="lyD">${T('Date of laying')}</label><input class="inp sm" id="lyD" type="date" max="${todayStr()}" value="${esc(st.d)}"></div><button class="btn primary big" data-act="lyGo" id="lyGo"></button><button class="btn hidden" data-act="lyDoc" id="lyDoc"></button><div class="hint red" id="lyErr"></div></div>`;
+  $('#lyQ').oninput = e => { st.q = e.target.value; $('#lyList').innerHTML = layRows(jid); }; $('#lyD').onchange = e => { st.d = e.target.value; $('#lyErr').textContent = ''; layUpd(); }; if ($('#lyP')) $('#lyP').onchange = e => { st.p = e.target.value; st.f = ''; st.sel.clear(); viewLay(jid); };
+  layUpd();
+}
+const layDocs = (jid, st) => [...st.sel].filter(m => { const x = docOf(jid, m), l = opRec(S.results[jid].cables[m], 'lay'); return x && x.d && !(l && l.st === 'done' && l.date); });
+function layUpd() {
+  const st = S.ui.lay, b = $('#lyGo'), k = $('#lyDoc'); if (!st || !b) return; const n = st.sel.size, dn = layDocs(st.jid, st).length; b.disabled = !n;
+  b.textContent = n ? T('✓ Laid {d}: {n}', {d: fmtDate(st.d) || '…', n: lines(n)}) : T('Tick the lines'); k.classList.toggle('hidden', !dn); k.textContent = T('Take the dates from the documents: {n}', {n: lines(dn)});
+}
+async function layAct(a, el) {
+  const st = S.ui.lay, r = parseRoute(); if (r.v !== 'lay') return; const jid = r.jid;
+  if (a === 'lyF') { st.f = el.dataset.f; st.sel.clear(); const y = window.scrollY; viewLay(jid); window.scrollTo(0, y); return; }
+  if (a === 'lyAll') { layList(jid).forEach(c => st.sel.add(c.mark)); $('#lyList').innerHTML = layRows(jid); layUpd(); return; }
+  if (a === 'lyClr') { st.sel.clear(); $('#lyList').innerHTML = layRows(jid); layUpd(); return; }
+  if (!(await askName())) return; st.d = $('#lyD') ? $('#lyD').value : st.d;
+  if (a === 'lyGo') {
+    const err = dayOk(st.d); if (err) { $('#lyErr').textContent = err; return; } const had = [...st.sel].filter(m => { const l = opRec(S.results[jid].cables[m], 'lay'); return l && l.st === 'done' && l.date && l.date !== st.d; });
+    if (had.length && !(await confirmSheet(T('{n} already have another date of laying. Replace it with {d}?', {n: lines(had.length), d: `<b>${fmtDate(st.d)}</b>`}), T('Replace the date'), T('Cancel'), true))) return;
+    saveLaid(jid, [...st.sel], {date: st.d});
+  } else { const L = layDocs(jid, st); saveLaid(jid, L, {date: m => docOf(jid, m).d}); L.forEach(m => st.sel.delete(m)); }
+  if (a === 'lyGo') st.sel.clear(); const y = window.scrollY; viewLay(jid); window.scrollTo(0, y);
+}
+function layTick(el) { const st = S.ui.lay; if (!st) return; if (el.checked) st.sel.add(el.dataset.m); else st.sel.delete(el.dataset.m); el.closest('.xprow').classList.toggle('on', el.checked); layUpd(); }
 
 /* ================================================================ 3.0: who works in the program
    Surname, name, mail → a code comes to this mail (so the mail is really his) → the administrator allows → the person makes up
@@ -5702,7 +6034,7 @@ function viewAdm() {
     view.innerHTML = `<h3 class="hh">${T('Requests')}</h3>${x.asks.length ? `<div class="agrid">${x.asks.map(a => `<div class="card ask"><b class="an">${esc(a.n)}</b><div>${a.pw ? T('asks for a new password') : T('asks for access')}</div><div class="small">${esc(a.m)}</div>
         <div class="small ${a.c ? 'okc' : 'red'}">${a.c ? T('the mail is confirmed by the code') : T('the mail is NOT confirmed: ask the person himself')}</div><div class="small muted">${esc(a.d)}, ${esc(fmtTime(a.at))}</div>
         <div class="grid2"><button class="btn primary" data-act="admYes" data-i="${esc(a.id)}">${T('Allow')}</button><button class="btn danger-outline" data-act="admNo" data-i="${esc(a.id)}">${T('Decline')}</button></div></div>`).join('')}</div>` : `<div class="card small muted">${T('No requests are waiting.')}</div>`}
-      <button class="btn" data-act="who">${T('Who has updated')}</button><h3 class="hh">${T('People: {n}', {n: x.people.length})}</h3><div class="card plist">${x.people.map(p => `<button class="prow ${p.on ? '' : 'off'}" data-act="admP" data-m="${esc(p.m)}"><span><b>${esc(p.n)}</b>${p.adm ? ` <span class="chip blue">${T('administrator')}</span>` : ''}${p.on ? '' : ` <span class="chip">${T('closed')}</span>`}<br><span class="small muted">${esc(p.m)}</span></span><span class="small muted">${admDev(p)}</span></button>`).join('')}</div>`;
+      ${/^https:\/\/docs\.google\.com\//.test(x.tab || '') ? `<a class="btn alink" href="${esc(x.tab)}" target="_blank" rel="noopener"><b>${T('The table of marks (Google)')}</b><br><span class="small muted">${T('It opens under the mail where the base lives.')}</span></a>` : ''}<button class="btn" data-act="who">${T('Who has updated')}</button><h3 class="hh">${T('People: {n}', {n: x.people.length})}</h3><div class="card plist">${x.people.map(p => `<button class="prow ${p.on ? '' : 'off'}" data-act="admP" data-m="${esc(p.m)}"><span><b>${esc(p.n)}</b>${p.adm ? ` <span class="chip blue">${T('administrator')}</span>` : ''}${p.on ? '' : ` <span class="chip">${T('closed')}</span>`}<br><span class="small muted">${esc(p.m)}</span></span><span class="small muted">${admDev(p)}</span></button>`).join('')}</div>`;
   };
   paint(); admLoad(paint);
 }
@@ -5844,6 +6176,10 @@ const onAct = async ev => {
     case 'restOk': restOk(jid, r.mark); break;
     case 'gone': openGone(el.dataset.j); break;
     case 'conn': openConn(jid, r.mark); break;
+    /* 3.2.0 */
+    case 'laid': openLaid(jid, r.mark); break;
+    case 'layMany': S.ui.lay = null; nav(rLay(jid)); break;
+    case 'lyF': case 'lyAll': case 'lyClr': case 'lyGo': case 'lyDoc': await layAct(a, el); break;
     case 'connClr': clearConn(jid, r.mark); break;
     case 'rvOk': { const rc = S.results[jid].cables[r.mark]; if (rc && rc.rv) { rc.rv.ok = nowIso(); commit(jid, r.mark, T_('Checked_')); render(); } break; }
     case 'xls': openXls(jid); break;
@@ -5871,10 +6207,10 @@ const onAct = async ev => {
     case 'navC': go(rC(r.jid, el.dataset.m), {replace: true}); break;
     case 'delJ': {
       const res = S.results[jid];
-      const ok = await confirmSheet(T('Remove <b>{j}</b> and all your marks for it from this phone?', {j: esc(jid)}) + (res && res.unsent ? `<br><br><span class="red"><b>${T('{n} not sent yet!', {n: plural(res.unsent, 'edit')})}</b></span>` : ''), T('Remove'), T('Cancel'), true);
+      const ok = await confirmSheet(T('Remove <b>{j}</b> and all your marks for it from this phone?', {j: esc(jid)}) + (syOn() ? `<br><br>${waitN(jid) ? `<span class="red"><b>${T('Not in the base yet: {n}. They will be lost!', {n: lines(waitN(jid))})}</b></span><br>` : ''}${T('The marks that are in the base will come back when you load the journal again.')}` : res && res.unsent ? `<br><br><span class="red"><b>${T('{n} not sent yet!', {n: plural(res.unsent, 'edit')})}</b></span>` : ''), T('Remove'), T('Cancel'), true);
       if (!ok) break;
       const rc = S.results[jid]; for (const m in (rc ? rc.cables : {})) for (const pid of (rc.cables[m].photos || [])) await Store.delPhoto(pid);
-      const b = bldOf(jid); delete S.journals[jid]; delete S.results[jid]; delete S.idx[jid]; delete S.next[jid]; dataRev++;
+      const b = bldOf(jid); delete S.journals[jid]; delete S.results[jid]; delete S.idx[jid]; delete S.next[jid]; delete SY.d[jid]; dataRev++;
       for (const k of ['journal:', 'result:', 'next:', 'bak:']) await Store.del(k + jid);
       nav(buildingsAll().has(b) ? rB(b) : '#/'); toast(T('Journal removed')); break;
     }
@@ -5919,7 +6255,8 @@ const onAct = async ev => {
     case 'mat': toggleMat(jid, el.dataset.m, el.dataset.task || null); render(); break;
     case 'opc': {
       const op = el.dataset.op, m = r.mark;
-      if (op === 'lay' || op === 'tags') { if (isClosed(jid, m)) { lockedToast(); break; } openOpSheet(jid, m, op, null); }
+      if (op === 'lay' && !openTaskFor(jid, m, 'lay')) openLaid(jid, m);
+      else if (op === 'lay' || op === 'tags') { if (isClosed(jid, m)) { lockedToast(); break; } openOpSheet(jid, m, op, null); }
       else if (op === 'done') { if (isClosed(jid, m)) toast(T('The cable is handed over ✓')); else closeCable(jid, m); }
       else if (op === 'route') toast(T('Route check: tick the trays below.'));
       else toast(T('Operation {n} «{o}» comes later.', {n: OPS.indexOf(op) + 1, o: T(OP_LABEL[op])}));
@@ -5934,6 +6271,7 @@ $('#fileJournal').addEventListener('change', async ev => { const files = [...(ev
 view.addEventListener('input', ev => { const el = ev.target.closest('[data-nt]'); if (el) newTaskInput(el); });
 view.addEventListener('change', ev => { const el = ev.target.closest('[data-nt=sel]'); if (el) newTaskInput(el); });
 view.addEventListener('change', ev => { const el = ev.target.closest('[data-xp]'); if (el) xpToggle(el); });
+view.addEventListener('change', ev => { const el = ev.target.closest('[data-lay]'); if (el) layTick(el); });
 $('#fileBackup').addEventListener('change', async ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (f) doRestore(f); });
 
 /* ---------------------------------------------------------------- install / service worker
@@ -6009,7 +6347,7 @@ function registerSW() {
   for (const ej of [].concat(EMBEDDED_JOURNAL || [])) if (!S.journals[ej.id]) { try { await addJournal(ej, {silent: true}); } catch (e) { console.error(e); } }
   try { if (navigator.storage && navigator.storage.persist) { S.persisted = await navigator.storage.persisted(); if (!S.persisted) S.persisted = await navigator.storage.persist(); } } catch (e) {}
   registerSW(); upBack();
-  S.ready = true; render();
+  S.ready = true; if (syOn()) journalIds().forEach(syScan); render();
   if (was !== APP_VERSION) { S.settings.appv = APP_VERSION; saveSettings(); if (knew) toast(T('The program has been updated: version {v}', {v: APP_VERSION})); }
   await baseIdLoad(); if (gate() || baseId()) calmRender(); baseCheck();
 })();
