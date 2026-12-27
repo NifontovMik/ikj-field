@@ -120,9 +120,12 @@ ol.route{list-style:none;margin:0 0 10px;padding:0}
 .trow .cbtn{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
 /* handed-over cable (Сдан): green tint, edit controls look inactive (taps explain why) */
 .card.closed,.trow.closed{background:#eef8f0;border-color:#8fcb9d}
-.chip.closed{background:var(--ok);color:#fff}
+.chip.closed{background:var(--ok);color:#fff} .chip.closed.own{background:#fff;color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)} .chip.hikj{background:#0f766e;color:#fff} .chip.hf2{background:#3949ab;color:#fff} .chip.hpnr{background:#7b3fa0;color:#fff}
+.hoic,.hoi{color:#0f766e} .hok{color:var(--ok)} .hof{color:#3949ab} .hop{color:#7b3fa0} .hot{font-weight:400} .kswatch{margin:0 0 10px} .kswatch div{margin-top:4px} .holeg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 .trow.closed .tb button{opacity:.4}
 .closedbar{margin:0 0 8px;padding:7px 10px;border-radius:9px;background:var(--ok);color:#fff;font-weight:700;font-size:15px}
+.closedbar.ks0{background:#0f766e;color:#fff}
+.laidbox .lt{overflow-wrap:anywhere}
 .stcard{border-width:2px}
 .stcard.closed{background:#eef8f0;border-color:var(--ok)}
 .stval{font-size:19px;font-weight:800;margin:2px 2px 0}
@@ -134,7 +137,7 @@ ol.route{list-style:none;margin:0 0 10px;padding:0}
 .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0 2px}      /* 3.1.1: two rows of four, the words were cut */
 .opchip{border:1px solid var(--line);border-radius:9px;background:#fff;min-height:46px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11px;line-height:1.1;text-align:center;overflow:hidden}
 .opchip .n{font-weight:800;font-size:14px;color:var(--ink)}
-.opchip.done{background:var(--ok);border-color:var(--ok);color:#fff}.opchip.done .n{color:#fff}
+.opchip.done{background:var(--ok);border-color:var(--ok);color:#fff}.opchip.done .n{color:#fff} .opchip.done.hik{background:#0f766e;border-color:#0f766e}
 .opchip.wip{background:var(--warn-bg);border-color:#f0c36d;color:var(--warn)}
 .opchip.later{opacity:.45;border-style:dashed}
 @media (max-width:370px){.opchip{font-size:10.3px}}
@@ -310,7 +313,8 @@ body.wide .sheet-pn{top:50%;bottom:auto;transform:translateY(-50%);border-radius
 .wtools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px} .wtools .tabs{margin-left:auto!important} .wtools .search{margin:0;width:260px;min-height:42px;font-size:15px} .wtools .flt{margin:0;padding:0} .wtools .flt button,.wtools .tabs button{min-height:38px;font-size:14px} .wtools .tabs{margin:0;grid-template-columns:auto auto} .wtools .tabs button{padding:0 14px}
 .wt{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.35} .wt th{position:sticky;top:var(--top,52px);z-index:2;background:#f1f5f8;text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap} .wt th:first-child{border-radius:12px 0 0 0} .wt th:last-child{border-radius:0 12px 0 0}
 .wt td{padding:7px 10px;border-top:1px solid #edf1f4;vertical-align:top;overflow-wrap:anywhere} .wt .r{text-align:right;font-variant-numeric:tabular-nums} .wt .no{font-family:var(--mono);color:var(--muted);white-space:nowrap} .wt .mk3{font-family:var(--mono);font-weight:700;font-size:13.5px;overflow-wrap:normal;word-break:keep-all} .wt .mk3 button{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left} .wt .fx{font-size:13px;color:#3d4853} .wt .stc{white-space:normal;min-width:98px;overflow-wrap:normal} .wt .chip{font-size:12px}
-.wt tbody tr[data-act]{cursor:pointer} .wt tbody tr[data-act]:hover td{background:#f3f8fc} .wt tr.done td{background:#f1f9f3} .wt tr.sec td{background:#f8fafb;padding:9px 10px 7px} .wt tr.none td{color:#5b6672} .wt tr.kb td,.wt tr.kb:hover td{background:#e2eefa} .wt tr.kb td:first-child{box-shadow:inset 4px 0 0 var(--primary)} .wt .cv svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2.2;display:inline-block} .wt .btn.sm{min-height:34px;font-size:14px;padding:3px 12px}
+.wt tbody tr[data-act]{cursor:pointer} .wt tbody tr[data-act]:hover td{background:#f3f8fc} .wt tr.done td{background:#f1f9f3} .wt tr.ks0 td{background:#e6f5f3}
+.card.closed.ks0,.stcard.closed.ks0{background:#e6f5f3;border-color:#5fb3ad} .wt tr.sec td{background:#f8fafb;padding:9px 10px 7px} .wt tr.none td{color:#5b6672} .wt tr.kb td,.wt tr.kb:hover td{background:#e2eefa} .wt tr.kb td:first-child{box-shadow:inset 4px 0 0 var(--primary)} .wt .cv svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2.2;display:inline-block} .wt .btn.sm{min-height:34px;font-size:14px;padding:3px 12px}
 .wgrid,body.wide .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;align-items:start} .wgrid .card,.agrid .card{margin:0} .agrid{margin-bottom:12px}
 .wcols{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px;align-items:start} .tiles.g3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))} .keys{display:grid;gap:7px;margin-top:16px;color:var(--muted)} .keys b{color:var(--ink)} kbd{display:inline-block;font:600 12px var(--mono);background:#fff;border:1px solid #c3ced8;border-bottom-width:2px;border-radius:5px;padding:1px 6px;margin-right:4px;color:var(--ink)}
 .link.dngr{color:var(--red);display:block;margin:26px 0 0}
@@ -402,7 +406,7 @@ textarea.inp{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.5.1';
+const APP_VERSION = '3.6.0';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -858,6 +862,36 @@ Object.assign(RU, {
   "In a task till {d}": "В задании до {d}", "{n} segments": "участков: {n}",
   "The task is saved as Excel to Downloads.": "Задание сохранено в «Загрузки» как Excel.", "Could not make the Excel: {e}": "Excel не получился: {e}",
   "Task as Excel (cable journal)": "Задание в Excel (мини-КЖ)", "Task file for a phone": "Файл задания для телефона"
+});
+/* 3.6.0: кабельный журнал в форме базы АСЭ */
+Object.assign(RU, {
+  "In the form of the ASE base": "В форме базы АСЭ", "In the form of the ASE base…": "В форме базы АСЭ…", "Journal in the form of the ASE base": "Журнал в форме базы АСЭ",
+  "All the lines of a unit, or of the whole base, as one table of 35 columns, as ASE keeps its cable base. By a building or a journal — the button stands on the screen of the building and of the journal.": "Все линии блока или всей базы одной таблицей в 35 граф, как АСЭ ведёт кабельную базу. По зданию или журналу — кнопка на экране здания и журнала.",
+  "The whole base — all the journals": "Вся база — все журналы",
+  "The journal in the form of the ASE base is saved to Downloads: {n}.": "Журнал в форме базы АСЭ сохранён в «Загрузки»: {n}.", "The journals are not loaded to this device.": "Журналы на это устройство не загружены.",
+  "Loading the journals and making the table…": "Загружаю журналы и собираю таблицу…",
+  /* виды «сдана»: на чём стоит статус */
+  "handed over, key closed": "сдан, ключ закрыт", "handed over by IKJ": "сдан по ИКЖ", "handed over by F-2 and IKJ": "сдан по F-2 и ИКЖ",
+  "✓ Handed over, key closed": "✓ Сдан, ключ закрыт", "✓ Handed over by IKJ": "✓ Сдан по ИКЖ", "✓ Handed over by F-2 and IKJ": "✓ Сдан по F-2 и ИКЖ",
+  "Line handed over, key closed": "Сдана, ключ закрыт", "Line handed over by IKJ": "Сдана по ИКЖ", "Line handed over by F-2 and IKJ": "Сдана по F-2 и ИКЖ",
+  "key closed {n}": "ключ закрыт {n}", "by IKJ {n}": "по ИКЖ {n}", "in the program, no document {n}": "в программе без документа {n}", "key closed: {n}": "ключ закрыт: {n}", "by IKJ: {n}": "по ИКЖ: {n}", "no document: {n}": "без документа: {n}",
+  "Key closed_": "Ключ закрыт", "By IKJ_": "По ИКЖ", "a mark in the program, the base has no document": "отметка в программе, документа в базе нет",
+  "Handed over by the {n}; the key is not closed yet": "Сдан: {n}; ключ ещё не закрыт", "By the {n} this line is handed over; the key is not closed yet": "Линия сдана: {n}; ключ ещё не закрыт",
+  "of them by IKJ ": "из них по ИКЖ ", "Key not closed, lines handed over: {n}": "Ключ не закрыт, а линии сданы: {n}", "KS not named": "КС не указана", "by IKJ {a} of {b}": "по ИКЖ {a} из {b}", "by F-2 {a} of {b}": "по F-2 {a} из {b}",
+});
+/* 3.5.2: «ИКЖ подписан, КС не сдана» отдельно от «сдана»; «сдана по F-2» по документам; подсказки справочника кабеля */
+Object.assign(RU, {
+  "IKJ signed, KS not handed over": "ИКЖ подписан, КС не сдана", "IKJ signed, KS not handed over: {n}": "ИКЖ подписан, КС не сдана: {n}", "There is a {n}, the KS is not handed over": "Есть {n}, КС не сдана",
+  "IKJ signed, KS not handed over ": "ИКЖ подписан, КС не сдана ",
+  "line: by the documents handed over by F-2": "по документам сдана по F-2", "line: by the documents handed over by F-2, conditionally": "по документам сдана по F-2, условно",
+  "By the documents line handed over by F-2": "По документам сдана по F-2", "By the documents line handed over by F-2, conditionally": "По документам сдана по F-2, условно",
+  "By the documents handed over by F-2": "По документам сдан по F-2", "By the documents handed over by F-2, conditionally": "По документам сдан по F-2, условно",
+  "by the documents handed over by F-2: {s}": "по документам сдан по F-2: {s}", "handed over by F-2 by the documents": "по документам сдано по F-2",
+  "Not ticked by themselves: {n} — by the documents they are already handed over for commissioning or by F-2.": "Сами не отмечены: {n} — по документам они уже сданы под ПНР или по F-2.",
+  "According to: {s}.": "По данным: {s}.", "Read once, not checked: {f}. Compare with the sheet of the specification and save.": "Прочитано один раз, не сверено: {f}. Сверьте с листом спецификации и сохраните.",
+  "By the documents: ": "По документам: ", "handed over for commissioning {n}": "сдано под ПНР {n}", "handed over by F-2 {n}": "сдано по F-2 {n}", "laid, no mark in the program {n}": "проложено без отметки в программе {n}",
+  "+{n} by the documents": "+{n} по документам", "for commissioning: {n}": "под ПНР: {n}", "by F-2: {n}": "по F-2: {n}",
+  "there is a hint from the specification — open, check and save": "есть подсказка из спецификации — откройте, сверьте и сохраните",
 });
 /* 3.5.1: «сдана под ПНР» по документам (F-31A в акте РПК) */
 Object.assign(RU, {
@@ -1387,13 +1421,13 @@ const dfTip = (jid, c) => esc(`${T('Discrepancy')}: ${dfWhy(jid, c)}`);
 const dfN = jid => { const n = dfList(jid).length; return n ? `<b class="warnc nw">${T('discrepancies: {n}', {n})}</b>` : ''; };
 function dfBtn(jid) { const cs = dfList(jid); return cs.length ? `<button class="btn gone df" data-act="dfShow" data-j="${esc(jid)}"><b>${T('Discrepancies: {n}', {n: lines(cs.length)})}</b><br><span class="small">${esc(dfText(S.journals[jid], cs))}</span></button>` : ''; }
 const izWords = z => (LANG === 'ru' ? z.nRu || z.n : z.n || z.nRu) || '';
-const izBar = (jid, c, rc) => { const D = izDocJ(S.journals[jid], c); return D && rc.iz ? `✓ ${T('Handed over by the {n}', {n: esc(izName(D))})} · ${T('changes are closed')}` : ''; };
+const izBar = (jid, c, rc) => { const D = izDocJ(S.journals[jid], c); return D && rc.iz ? `✓ ${T(!D.ok && !D.nf ? 'Handed over by the {n}; the key is not closed yet' : 'Handed over by the {n}', {n: esc(izName(D))})} · ${T('changes are closed')}` : ''; };
 /* under the state of the line: the КС, words of the document; for a line with own marks — what the document says */
 function izBox(jid, c, rc) {
   const j = S.journals[jid], D = izDocJ(j, c); if (!D) return ''; const z = c.iz, w = izWords(z), sum = (z.L || []).every(x => x !== null) && (z.L || []).length ? (z.L || []).reduce((a, b) => a + Number(b), 0) : null;
   if (izHas(j, c) && (isIz(rc) || (rc.closed && rc.iz))) return `<div class="izb small">${izKs(D)}${z.u ? `<br>${izPaper(D)}` : ''}${w ? `<br>${esc(w)}` : ''}</div>`;
   const es = z.u || !z.e ? null : izEntries(c), act = es ? es.filter(e => e.st !== ST.NO).map(e => e.fact || e.seg) : null;
-  return `<div class="warnbox izw"><b>${dfOn(jid, c) ? T('Discrepancy') + '. ' : ''}${z.o ? (D.nf ? T('{ks} is handed over, but the design of this line has changed since', {ks: esc(D.ks || '')}) : T('The line is in the document, but it is not handed over: {n}', {n: esc(izName(D, 1))})) : T('By the {n} this line is handed over', {n: esc(izName(D))})}</b><div class="small">${izKs(D)}${sum !== null ? `<br>${T('Length')}: ${esc(fmtLen(sum))} ${T('m')}` : ''}${z.u ? `<br>${izPaper(D)}` : `<br>${T('Route')}: ${act ? `<span class="mono">${act.map(x => esc(x)).join(', ')}</span>` : T('as designed')}`}${w ? `<br>${esc(w)}` : ''}${z.o ? '' : `<br>${T('Your marks stay as they are.')}`}</div></div>`;
+  return `<div class="warnbox izw"><b>${dfOn(jid, c) ? T('Discrepancy') + '. ' : ''}${z.o ? (D.nf ? T('{ks} is handed over, but the design of this line has changed since', {ks: esc(D.ks || '')}) : T('The line is in the document, but it is not handed over: {n}', {n: esc(izName(D, 1))})) : T(!D.ok && !D.nf ? 'By the {n} this line is handed over; the key is not closed yet' : 'By the {n} this line is handed over', {n: esc(izName(D))})}</b><div class="small">${izKs(D)}${sum !== null ? `<br>${T('Length')}: ${esc(fmtLen(sum))} ${T('m')}` : ''}${z.u ? `<br>${izPaper(D)}` : `<br>${T('Route')}: ${act ? `<span class="mono">${act.map(x => esc(x)).join(', ')}</span>` : T('as designed')}`}${w ? `<br>${esc(w)}` : ''}${z.o ? '' : `<br>${T('Your marks stay as they are.')}`}</div></div>`;
 }
 function izSum(jid) {
   const j = S.journals[jid]; if (!j.iz || !j.iz.length) return ''; const n = j.iz.map(() => 0); j.cables.forEach(c => { if (izDocJ(j, c) && !c.iz.o) n[c.iz.d]++; });
@@ -1590,12 +1624,12 @@ function cableStats(rc) {
 }
 function journalStats(jid) {
   const j = S.journals[jid], r = S.results[jid];
-  const t = {total: 0, checked: 0, changes: 0, cables: j.cables.length, done: 0, closed: 0, laid: 0, conn: 0, touched: 0, photos: 0, lenDesign: 0, lenConf: 0, lenFact: 0,
+  const t = {total: 0, checked: 0, changes: 0, cables: j.cables.length, done: 0, closed: 0, ks0: 0, key: 0, own: 0, laid: 0, conn: 0, touched: 0, photos: 0, lenDesign: 0, lenConf: 0, lenFact: 0,
              ops: {laid: 0, laidM: 0, layWip: 0, tagsHung: 0, tagsReceived: 0, matOk: 0, photos: 0}};
   for (const c of j.cables) {
     const dl = lenNum(c.len); if (dl !== null) t.lenDesign += dl;
     const rc = r.cables[c.mark]; if (!rc) continue; const s = cableStats(rc);
-    t.total += s.total; t.checked += s.checked; t.changes += s.changes; if (rc.closed) { t.done++; t.closed++; } t.photos += (rc.photos || []).length;
+    t.total += s.total; t.checked += s.checked; t.changes += s.changes; if (rc.closed) { t.done++; t.closed++; const hk = hoKind(jid, c, rc); if (hk === 'ikj' || hk === 'f2i') t.ks0++; else if (hk === 'key') t.key++; else t.own++; } t.photos += (rc.photos || []).length;
     if (isLaid(rc)) t.laid++; if (isConn(rc)) t.conn++; if (hasWork(rc)) t.touched++;
     const o = rc.ops || {}, lay = o.lay || {}, tg = o.tags || {};
     if (lay.st === 'done') { t.ops.laid++; t.ops.laidM += laidLen(c, rc); } else if (lay.st === 'wip') t.ops.layWip++;
@@ -1605,6 +1639,12 @@ function journalStats(jid) {
   }
   return t;
 }
+/* 3.5.2: the lines of a journal that are not closed: what the documents say — [handed over for commissioning, by F-2, laid without a mark in the program] */
+function docStats(jid) { const j = S.journals[jid], R = S.results[jid] && S.results[jid].cables, L = S.cat && S.cat.ld && S.cat.ld.j && S.cat.ld.j[jid], t = {p: 0, f: 0, l: 0}; if (!j || !R || !L) return t;
+  for (const c of j.cables) { const rc = R[c.mark]; if (!rc || rc.closed) continue; const dc = docOf(jid, c.mark); if (!dc) continue; if (dc.p) t.p++; else if (dc.f) t.f++; else if (!isLaid(rc)) t.l++; } return t; }
+const docLine = jid => { const d = docStats(jid), x = [d.f ? `<span class="hof">${T('handed over by F-2 {n}', {n: d.f})}</span>` : '', d.p ? `<span class="hop">${T('handed over for commissioning {n}', {n: d.p})}</span>` : '', d.l ? `<span class="warnc">${T('laid, no mark in the program {n}', {n: d.l})}</span>` : ''].filter(Boolean); return x.length ? `<div class="small docl">${T('By the documents: ')}${x.join(' · ')}</div>` : ''; };
+/* 3.6.0: by what the lines are handed over */
+const ks0Tail = s => (s.done ? ` <span class="hot">(${[s.key ? `<span class="hok">${T('key closed {n}', {n: s.key})}</span>` : '', s.ks0 ? `<span class="hoi">${T('by IKJ {n}', {n: s.ks0})}</span>` : '', s.own ? T('in the program, no document {n}', {n: s.own}) : ''].filter(Boolean).join(' · ')})</span>` : '');
 const bar = (a, b) => `<div class="bar"><i style="width:${b ? Math.round(100 * a / b) : 0}%"></i></div>`;
 const bldOf = id => (S.journals[id] && S.journals[id].building) || (cj(id) && cj(id).b) || '';
 const rB = b => '#/b/' + enc(b || '-');
@@ -1811,7 +1851,7 @@ async function buildExport(jid, withPhotos, photoZip) {
       const p = await Store.getPhoto(pid); if (!p) continue;
       const o = {name: p.name, takenAt: p.takenAt}; if (withPhotos) o.data = await blobToDataURL(p.blob); photos.push(o);
     }
-    const row = {mark: c.mark, no: c.no, finished: !!rc.closed, closed: !!rc.closed, closedAt: rc.closedAt || null, iz: rc.iz ? 1 : undefined,
+    const row = {mark: c.mark, no: c.no, finished: !!rc.closed, closed: !!rc.closed, closedAt: rc.closedAt || null, iz: rc.iz ? 1 : undefined, ks0: rc.closed && izKs0(jid, c) ? 1 : undefined,
                  reopenedAt: rc.reopenedAt || null, designLength: c.len, factLength: rc.factLength ?? null,
                  lengthConfirmed: rc.factLength !== null && rc.factLength !== undefined, note: rc.note || '', updated: rc.updated, segs, entries, photos};
     const ops = await exportOps(rc); if (ops && ops.lay && ops.lay.st === 'done' && lenNum(ops.lay.laidM) === null) ops.lay.laidM = laidLen(c, rc); if (ops) row.ops = ops;
@@ -2106,7 +2146,7 @@ const IKJX = (() => {
     if (closed !== null) {
       if (closed) {
         const why = []; if (cnt.u) why.push('есть непроверенные полки'); if (!lenOk) why.push(lenWhy || 'длина не подтверждена');
-        status = 'сдан' + (why.length ? ', но ' + why.join(' и ') : '');
+        status = (rc.ks0 ? 'сдан по ИКЖ, ключ не закрыт' : 'сдан') + (why.length ? ', но ' + why.join(' и ') : '');
       } else if (touched === 0) status = 'не начат';
       else if (cnt.u === 0 && lenOk) status = 'проверен, не сдан';
       else status = 'в работе';
@@ -2139,7 +2179,7 @@ const IKJX = (() => {
     const F9 = {n: 'Arial', s: 9}, F9B = {n: 'Arial', s: 9, b: 1}, F12B = {n: 'Arial', s: 12, b: 1};
     const HF = {t: 'solid', fg: 'FFD9D9D9'};
     const FILL = {'проверен': 'FFE2EFDA', 'проверен, «готов» не нажат': 'FFE2EFDA', 'в работе': 'FFFFF2CC', 'не начат': 'FFF8CBAD',
-                  'сдан': 'FFC6E0B4', 'проверен, не сдан': 'FFE2EFDA', 'нет в файле обхода': 'FFF8CBAD'};
+                  'сдан': 'FFC6E0B4', 'сдан по ИКЖ, ключ не закрыт': 'FFD5EFEB', 'проверен, не сдан': 'FFE2EFDA', 'нет в файле обхода': 'FFF8CBAD'};
     const factCell = it => (!isNone(it.fact_len) && it.fact_len !== '' ? it.fact_len : ('ok' in it ? 'не подтв.' : ''));
     const g = (it, k) => (k in it ? it[k] : '');
     const cols = [['№', 5, C_AL, (n, it) => n], ['Строка ИКЖ', 7, C_AL, (n, it) => it.row],
@@ -3000,15 +3040,14 @@ const IKJX = (() => {
     const sh = {name: o.name, rows: new Map(), cols: o.cols.map((c, i) => [i + 1, i + 1, c[1], 1, 0]), fmt: {dh: 15, bw: 8},
                 page: {o: 'landscape', p: 9, fw: 1, fh: 0, fit: 1}, mar: [0.4, 0.4, 0.5, 0.5, 0.3, 0.3], view: {}, merges: []};
     const cell = (r, c, v, st) => { if (!sh.rows.has(r)) sh.rows.set(r, {h: null, cells: new Map()}); sh.rows.get(r).cells.set(c, {v: v === '' ? null : v, s: null, st}); };
-    cell(1, 1, o.title, {font: F12B});
-    let rr = 2;
-    for (const [k, v] of o.meta || []) { cell(rr, 1, k, {font: F9B}); cell(rr, 4, v, {font: F9}); rr++; }
+    let rr = 0;      /* 3.6.0: plain — the head of the table stands in the first row, as a base wants it */
+    if (!o.plain) { cell(1, 1, o.title, {font: F12B}); rr = 2; for (const [k, v] of o.meta || []) { cell(rr, 1, k, {font: F9B}); cell(rr, 4, v, {font: F9}); rr++; } }
     rr++; const hdr = rr;
-    o.cols.forEach((c, i) => cell(rr, i + 1, c[0], {font: F9B, al: C_AL, border: BORDER, fill: HF})); sh.rows.get(rr).h = 38;
+    o.cols.forEach((c, i) => cell(rr, i + 1, c[0], {font: F9B, al: C_AL, border: BORDER, fill: HF})); sh.rows.get(rr).h = o.plain ? 26 : 38;
     for (const row of o.rows) {
       rr++; let h = 1;
-      o.cols.forEach(([, w, al], i) => { const v = row[i]; cell(rr, i + 1, isNone(v) ? null : v, {font: F9, border: BORDER, al: al === 'l' ? L_AL : C_AL}); if (!isNone(v) && v !== '') h = Math.max(h, nLinesNL(String(v), w)); });
-      sh.rows.get(rr).h = Math.max(26, h * 12 + 4);
+      o.cols.forEach(([, w, al], i) => { const raw = row[i], ob = !!raw && typeof raw === 'object' && 'v' in raw, v = ob ? raw.v : raw; cell(rr, i + 1, isNone(v) ? null : v, Object.assign({font: F9, border: BORDER, al: al === 'l' ? L_AL : C_AL}, ob && raw.nf ? {nf: raw.nf} : {})); if (!isNone(v) && v !== '') h = Math.max(h, nLinesNL(String(v), w)); });
+      sh.rows.get(rr).h = Math.max(o.plain ? 15 : 26, h * 12 + 4);
     }
     rr++; for (const t of o.foot || []) { rr += 2; cell(rr, 1, t, {font: F9}); }
     sh.freeze = {col: 1, row: hdr + 1}; sh.titles = `${hdr}:${hdr}`;
@@ -3353,7 +3392,7 @@ function taskRow(t, {it, c, done}) {
   };
   const mats = (it.materials || []).map(m => `${esc(m.name || '')}${m.qty === undefined || m.qty === null || m.qty === '' ? '' : ' ' + esc(m.qty)}${m.unit ? ' ' + esc(m.unit) : ''}`).join(', ');
   return `<div class="card trow ${all ? 'closed' : ''}">
-    <div class="item-top"><button class="cbtn" data-act="openC" data-j="${esc(jid)}" data-m="${esc(it.mark)}">${noTag(c)}<span class="mark">${esc(it.mark)}</span></button>${all ? `<span class="chip closed">${T('Done')}</span>` : (rc.closed ? `<span class="chip closed">${T('✓ Handed over')}</span>` : '')}</div>
+    <div class="item-top"><button class="cbtn" data-act="openC" data-j="${esc(jid)}" data-m="${esc(it.mark)}">${noTag(c)}<span class="mark">${esc(it.mark)}</span></button>${all ? `<span class="chip closed">${T('Done')}</span>` : (rc.closed ? hoChip(jid, c, 1) : '')}</div>
     <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')}${it.drum ? ` · ${T('drum')} <b class="mono">${esc(it.drum)}</b>${it.drumLen ? ` (${esc(it.drumLen)} ${T('m')})` : ''}` : ''}</div>
     <div class="small ft"><span class="muted">${T('From')}</span> ${esc(tx(c, 'from'))} <span class="muted">${T('To')}</span> ${esc(tx(c, 'to'))}</div>
     ${partsBrief(c) ? `<div class="small ptsh">${esc(partsBrief(c))}</div>` : ''}
@@ -3375,7 +3414,7 @@ function opStrip(jid, c, rc) {
   const s = cableStats(rc);
   const state = op => {
     if (op === 'route') return s.total ? (s.checked === s.total ? 'done' : (s.checked ? 'wip' : '')) : (s.add ? 'done' : '');
-    if (op === 'done') return rc.closed ? 'done' : '';
+    if (op === 'done') return rc.closed ? (izKs0(jid, c) ? 'done hik' : 'done') : '';
     if (OP_LATER.has(op)) return 'later';
     return opSt(rc, op) || '';
   };
@@ -3692,7 +3731,7 @@ function xpRows(j, st, closed) {
     let head = '';
     if (many && c.section !== cur) { cur = c.section; const sc = secs.find(x => x.id === cur) || {}; head = `<div class="sec-h">${esc(cur || '')}${tx(sc, 'title') ? ' · ' + esc(tx(sc, 'title')) : ''}${sc.sheets ? ` <span class="muted">(${T('sheets')} ${esc(sc.sheets)})</span>` : ''}</div>`; }
     return head + `<label class="xprow ${on ? 'on' : ''}"><input type="checkbox" data-xp="1" data-m="${esc(c.mark)}" ${on ? 'checked' : ''}>
-    <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${closed.get(c.mark) ? ` <span class="chip closed">${T('handed over')}</span>` : ''}${c.act ? ` <span class="chip blue">${esc(c.act)}</span>` : ''}<br>
+    <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${closed.get(c.mark) ? ' ' + hoChip(j.id, c) : ''}${c.act ? ` <span class="chip blue">${esc(c.act)}</span>` : ''}<br>
     <span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span></span></label>`; }).join('');
 }
 function viewXPart(jid, src) {
@@ -4333,7 +4372,7 @@ function viewHome() {
   h += '<div id="hbody">';
   if (S.ui.resFiles.length) h += `<button class="card rescard" data-act="openR"><b>📄 ${T('Walk files: {n}', {n: S.ui.resFiles.length})}</b><div class="small muted">${T('IKJ to Excel and the summary from the files of electricians')}</div></button>`;
   if (ids.length || taskIds().length) h += tasksButton(null);
-  if (all.size) h += `<button class="btn xls cal" data-act="calAsk">📅 ${T('Calendar of laying…')}</button>`;
+  if (all.size) h += `<button class="btn xls cal" data-act="calAsk">📅 ${T('Calendar of laying…')}</button><button class="btn xls ase" data-act="aseAsk">🗄 ${T('In the form of the ASE base…')}</button>`;
   { const l = recents(); if (l.length) h += `<h3 class="hh">${fewJ() ? T('On this phone') : T('Recent')}</h3><div class="tiles g2">${l.map(recentCard).join('')}</div>`; }
   if (all.size) {
     const us = ['1', '2', '0'].filter(u => [...all.keys()].some(b => unitOf(b) === u));
@@ -4357,7 +4396,7 @@ function secRow(id) {
   if (!j) return `<li class="srow none"><div class="sm"><span class="sc">${esc(codeOf(id))}</span>${vkChip(id)}<span class="small muted">${name}${name ? ', ' : ''}${lines(n)}</span></div>
     <button class="dl" data-act="getJ" data-j="${esc(id)}" aria-label="${T('Load')} ${esc(codeOf(id))}" ${S.net.dl[id] ? 'disabled' : ''}>${S.net.dl[id] ? '…' : I.down}</button></li>`;
   const s = jstat(id), r = S.results[id], done = s.closed === n && n > 0, work = s.checked || s.ops.laid || s.laid || s.conn || s.touched;
-  const chip = S.next[id] ? `<span class="chip prog">${T('updated')}</span>` : (done ? `<span class="chip closed">${T('handed over')}</span>` : '');
+  const chip = S.next[id] ? `<span class="chip prog">${T('updated')}</span>` : (done ? `${s.done - s.ks0 ? `<span class="chip closed${s.key ? '' : ' own'}">${T('handed over')}</span>` : ''}${s.ks0 ? `<span class="chip hikj">${T('by IKJ {n}', {n: s.ks0})}</span>` : ''}` : '');
   return `<li class="srow"><button class="sm" data-act="openJ" data-j="${esc(id)}"><span class="sh"><span class="sc">${esc(codeOf(id))}</span>${chip}${vkChip(id)}</span><span class="small muted">${name}</span>
     <span class="tiny muted">${work ? T('laid {a}, connected {b} of {n}', {a: s.laid, b: s.conn, n}) : `${lines(n)}, ${T('not started')}`}${dfN(id) ? ` · ${dfN(id)}` : ''}${syOn() ? (waitN(id) ? ` · ${syN(id)}` : '') : r.unsent ? ` · <span class="red">${T('not sent {n}', {n: r.unsent})}</span>` : ''}</span></button><span class="cv">${I.chev}</span></li>`;
 }
@@ -4367,9 +4406,9 @@ function viewFolder(b) {
   setHeader({title: b || T('Other'), sub: bldName(b), back: '#/'});
   const have = ids.filter(id => S.journals[id]), miss = ids.length - have.length, n = ids.reduce((s, id) => s + (S.journals[id] ? S.journals[id].cables.length : metaOf(id).q || 0), 0);
   let h = nextIds().some(id => ids.includes(id)) && isWide() ? updBanner() : ''; h += `<div class="bhead"><p class="small muted">${plural(ids.length, 'journal')}, ${lines(n)}${miss ? `<br>${T('Loaded on this phone: {n}', {n: have.length})}` : ''}</p>${miss && hasBase() ? `<button class="btn sm" data-act="getAll" data-b="${esc(b)}">${I.down}${T('Load all')}</button>` : ''}</div>`;
-  if (isWide()) { view.innerHTML = h + folderTable(ids) + `<div class="wact2" style="margin-top:14px">${calBtn('b:' + b)}</div>` + ksCard(b, ids); return; }
+  if (isWide()) { view.innerHTML = h + folderTable(ids) + `<div class="wact2" style="margin-top:14px">${calBtn('b:' + b)}${aseBtn('b:' + b)}</div>` + ksCard(b, ids); return; }
   for (const [g, title] of SEC_GROUPS) { const l = ids.filter(id => groupOf(id) === g); if (l.length) h += `<h4>${T(title)}</h4><ul class="slist">${l.map(secRow).join('')}</ul>`; }
-  view.innerHTML = h + tasksButton(null) + calBtn('b:' + b) + ksCard(b, ids);
+  view.innerHTML = h + tasksButton(null) + calBtn('b:' + b) + aseBtn('b:' + b) + ksCard(b, ids);
 }
 
 /* one section: counters by the stages of the КС, parts, lines */
@@ -4383,10 +4422,10 @@ function viewJournal(jid) {
   view.innerHTML = `${nextBox(jid)}
     <div class="card jsum"><div class="tiny muted mono jline">${esc(j.id)}</div><b class="jt">${lines(s.cables)}, ${fmtLen(s.lenDesign).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${T('m')}</b>
       ${stageBar(T('Laid'), s.laid, s.cables, ksShort(ksList(jid, 'l')))}${stageBar(T('Connected'), s.conn, s.cables, ksShort(ksList(jid, 'c')))}
-      <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${s.changes ? ` · <span class="blue">${T('{n} changes', {n: s.changes})}</span>` : ''}</div>
+      <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${ks0Tail(s)}${s.changes ? ` · <span class="blue">${T('{n} changes', {n: s.changes})}</span>` : ''}</div>${docLine(jid)}
       <div class="small muted">${T('Length by design <b>{d} m</b> · confirmed <b>{c}/{n}</b> cables', {d: fmtLen(s.lenDesign), c: s.lenConf, n: s.cables})}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>
       ${revLine(jid)}${izSum(jid)}
-      <button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}</div>
+      <button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}${aseBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}</div>
     ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts ? `<h4>${T('Parts of the journal')}</h4>${partsOf(jid).map(p => partCard(jid, p)).join('')}
       <div class="grid2"><button class="btn" data-act="allLines" data-tab="cable">${T('All lines in a row')}</button><button class="btn" data-act="allLines" data-tab="tray">${T('By tray')}</button></div>` : listHtml(jid, tab, null)}
@@ -4400,7 +4439,8 @@ function partCard(jid, p) {
 }
 /* the list of lines: a filter, a search, «by cable / by tray» */
 const lineState = rc => (rc.closed ? 'done' : (hasWork(rc) ? 'wip' : 'new'));
-const FLT = [['all', 'All'], ['df', 'Discrepancies_'], ['new', 'Not started_'], ['lay', 'Laid_'], ['wip', 'In work'], ['done', 'Handed over_'], ['rv', 'Changed_']];
+const fltState = (jid, c, rc) => lineState(rc);      /* 3.6.0: a line handed over by ИКЖ is handed over; «key closed» and «by IKJ» are counted on top of «handed over» */
+const FLT = [['all', 'All'], ['df', 'Discrepancies_'], ['new', 'Not started_'], ['lay', 'Laid_'], ['wip', 'In work'], ['done', 'Handed over_'], ['key', 'Key closed_'], ['ks0', 'By IKJ_'], ['rv', 'Changed_']];
 function listHtml(jid, tab, part) {
   const q = S.ui.q[jid + ':' + tab] || '';
   return `${part && part !== '*' ? '' : `<div class="tabs" style="margin-top:10px"><button data-act="tab" data-tab="cable" class="${tab === 'cable' ? 'on' : ''}">${T('By cable')}</button><button data-act="tab" data-tab="tray" class="${tab === 'tray' ? 'on' : ''}">${T('By tray')}</button></div>`}
@@ -4414,12 +4454,12 @@ function listInit(jid, tab, part) {
 }
 const partLines = (jid, part) => { const cs = S.journals[jid].cables; return part && part !== '*' ? cs.filter(c => c.section === part) : cs; };
 const renderFilter = (jid, part) => filterRow($('#jflt'), jid, part);
-const fltOk = (jid, c, f) => { const rc = S.results[jid].cables[c.mark]; return f === 'all' || (f === 'rv' ? isRv(rc) : f === 'df' ? dfOn(jid, c) : f === 'lay' ? isLaid(rc) : lineState(rc) === f); };
+const fltOk = (jid, c, f) => { const rc = S.results[jid].cables[c.mark]; return f === 'all' || (f === 'rv' ? isRv(rc) : f === 'df' ? dfOn(jid, c) : f === 'lay' ? isLaid(rc) : f === 'ks0' ? izKs0(jid, c) : f === 'key' ? hoKind(jid, c, rc) === 'key' : fltState(jid, c, rc) === f); };
 function filterRow(box, jid, part) {
-  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, rv: 0, df: 0, lay: 0};
-  for (const c of cs) { const rc = R[c.mark]; n[lineState(rc)]++; if (isLaid(rc)) n.lay++; if (isRv(rc)) n.rv++; if (dfOn(jid, c)) n.df++; }
+  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, ks0: 0, key: 0, rv: 0, df: 0, lay: 0};
+  for (const c of cs) { const rc = R[c.mark]; n[fltState(jid, c, rc)]++; { const hk = hoKind(jid, c, rc); if (hk === 'ikj' || hk === 'f2i') n.ks0++; else if (hk === 'key') n.key++; } if (isLaid(rc)) n.lay++; if (isRv(rc)) n.rv++; if (dfOn(jid, c)) n.df++; }
   const cur = S.ui.flt[jid] || 'all'; if (cur !== 'all' && !n[cur]) S.ui.flt[jid] = 'all';
-  box.innerHTML = FLT.filter(([k]) => n[k] || !['rv', 'df', 'lay'].includes(k)).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
+  box.innerHTML = FLT.filter(([k]) => (k !== 'key' || n.key < n.done) && (n[k] || !['rv', 'df', 'lay', 'ks0', 'key'].includes(k))).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
 }
 function viewLines(jid, part) {
   if (isWide()) { viewSectionWide(jid, part); return; }
@@ -4431,7 +4471,7 @@ function viewLines(jid, part) {
 const twinOf = c => (c && c.tw && c.tw.j ? c.tw : null);
 function cableCard(jid, c) {
   const rc = S.results[jid].cables[c.mark], s = cableStats(rc), st = lineState(rc);
-  const chip = st === 'done' ? `<span class="chip closed">${T('✓ Handed over')}</span>` : (st === 'wip' ? `<span class="chip prog">${T('In progress')}</span>` : `<span class="chip">${T('Not started')}</span>`);
+  const chip = st === 'done' ? hoChip(jid, c, 1) : (st === 'wip' ? `<span class="chip prog">${T('In progress')}</span>` : `<span class="chip">${T('Not started')}</span>`);
   const info = [];
   const sh = ptShort(c);
   if (s.total ? s.checked || st !== 'new' : false) info.push(TN(c, '{a}/{b} trays checked', {a: s.checked, b: s.total})); else if (!s.total && !sh) info.push(c.routeNote ? T('Route in-situ') : T('No trays in design route'));
@@ -4439,7 +4479,7 @@ function cableCard(jid, c) {
   if (s.add) info.push(`<span class="blue">${T('+{n} added', {n: s.add})}</span>`); if (s.chg + s.no) info.push(`<span class="blue">${T('{n} changed', {n: s.chg + s.no})}</span>`);
   if (isLaid(rc)) { const x = layDate(jid, c.mark, rc); if (x.d || !rc.closed) info.push(`<span class="okc">${x.d ? T('laid {d}', {d: esc(fmtDate(x.d))}) : T('laid')}</span>`); } if (isConn(rc)) info.push(`<span class="okc">${T('connected')}</span>`);
   const w = twinOf(c);
-  return `<button class="card ln ${rc.closed ? 'closed' : ''}" data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">
+  return `<button class="card ln ${rc.closed ? (izKs0(jid, c) ? 'closed ks0' : 'closed') : ''}" data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">
     <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${chip}</div>
     <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${lenTag(c, rc)}${c.sheet ? T(' · sheet ') + esc(c.sheet) : ''}</div>
     <div class="small ft">${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div>
@@ -4496,7 +4536,7 @@ function renderGlobal(q) {
     const [id, sec] = k.split('\u0001'), R = S.results[id].cables;
     if (multi) h += `<div class="sec-h">${esc(placeOf(id))}${sec ? ', ' + esc(partShort(id, sec)) : (secNameOf(id) ? ', ' + esc(secNameOf(id)) : '')}</div>`;
     h += cs.map(c => { const rc = R[c.mark]; return `<button class="card g ${rc && rc.closed ? 'closed' : ''}" data-act="openGC" data-j="${esc(id)}" data-m="${esc(c.mark)}">
-      <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${rc && rc.closed ? `<span class="chip closed">${T('✓ Handed over')}</span>` : dfOn(id, c) ? `<b class="small warnc" title="${dfTip(id, c)}">${T('Discrepancy')}</b>` : ''}</div>
+      <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${rc && rc.closed ? hoChip(id, c, 1) : dfOn(id, c) ? `<b class="small warnc" title="${dfTip(id, c)}">${T('Discrepancy')}</b>` : ''}</div>
       <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len ?? '?')} ${T('m')}</div><div class="tiny muted ft">${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div></button>`; }).join('');
   }
   if (js.length) h = js.map(id => (S.journals[id] ? `<button class="card" data-act="openJ" data-j="${esc(id)}"><b class="mono">${esc(placeOf(id))}</b><div class="small muted">${esc([secNameOf(id), ksBase(id)].filter(Boolean).join(', '))}</div></button>`
@@ -4737,10 +4777,10 @@ function linesTable(jid, list, secs) {
   const R = S.results[jid].cables; let last = null;
   const nos = list.some(hasNo), row = c => {
     const rc = R[c.mark], s = cableStats(rc), st = lineState(rc), f = rc.factLength, w = twinOf(c), chips = [];
-    chips.push(st === 'done' ? `<span class="chip closed">${T('handed over')}</span>` : (st === 'wip' ? `<span class="chip prog">${T('in work')}</span>` : `<span class="muted">${T('not started')}</span>`));
+    chips.push(st === 'done' ? hoChip(jid, c) : (st === 'wip' ? `<span class="chip prog">${T('in work')}</span>` : `<span class="muted">${T('not started')}</span>`));
     if (isLaid(rc)) { const x = layDate(jid, c.mark, rc); if (x.d || !rc.closed) chips.push(`<span class="chip ok">${x.d ? T('laid {d}', {d: esc(fmtDate(x.d))}) : T('laid')}</span>`); }
     if (isConn(rc)) chips.push(`<span class="chip ok">${T('connected')}</span>`); else if (opSt(rc, 'conn') === 'wip') chips.push(`<span class="chip prog">${T('connected at one end')}</span>`); if (dfOn(jid, c)) chips.push(`<b class="warnc" title="${dfTip(jid, c)}">${T('discrepancy')}</b>`); if (isRv(rc)) chips.push(`<b class="warnc">${T('the design changed')}</b>`); if (w && !w.here) chips.push(`<b class="warnc">${T('hand over in {j}', {j: esc(placeOf(w.j))})}</b>`);
-    return `<tr data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}" class="${st}">${nos ? `<td class="no">${hasNo(c) ? esc(c.no) : ''}</td>` : ''}<td class="mk3"><button data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">${esc(c.mark)}</button><span class="mt">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></span></td><td class="ty">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></td>${endCell(tx(c, 'from'))}${endCell(tx(c, 'to'))}
+    return `<tr data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}" class="${st === 'done' && izKs0(jid, c) ? 'ks0' : st}">${nos ? `<td class="no">${hasNo(c) ? esc(c.no) : ''}</td>` : ''}<td class="mk3"><button data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">${esc(c.mark)}</button><span class="mt">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></span></td><td class="ty">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></td>${endCell(tx(c, 'from'))}${endCell(tx(c, 'to'))}
       <td class="r">${esc(c.len ?? '?')}</td><td class="r">${f === null || f === undefined ? '<span class="muted">—</span>' : (Number(f) === lenNum(c.len) ? `<b class="okc">${esc(fmtLen(Number(f)))}</b>` : `<b class="blue">${esc(fmtLen(Number(f)))}</b>`)}</td>
       <td class="r nw">${s.total ? `<span class="${s.checked === s.total ? 'okc' : ''}">${s.checked}/${s.total}</span>` : '<span class="muted">—</span>'}${s.changes ? ` <b class="blue" title="${T('{n} changes', {n: s.changes})}">±${s.changes}</b>` : ''}</td><td class="stc">${chips.join(' ')}</td></tr>`; };
   return `<table class="wt lines"><thead><tr>${nos ? `<th>${T('No.')}</th>` : ''}<th>${T('Mark')}</th><th class="ty">${T('Type, size')}</th><th>${T('From')}</th><th>${T('To')}</th><th class="r">${T('Design, m')}</th><th class="r">${T('Actual, m')}</th><th class="r">${T('Trays_')}</th><th>${T('State')}</th></tr></thead><tbody>${list.map(c => {
@@ -4753,9 +4793,9 @@ function viewSectionWide(jid, part) {
   setHeader({title: placeOf(jid), sub: [secNameOf(jid), ksBase(jid)].filter(Boolean).join(', '), back: backOf(jid), send: jid, onTitle: openJournalSwitcher});
   view.innerHTML = `${nextBox(jid)}
     <div class="card jsum wsum"><div><b class="jt">${lines(s.cables)}, ${fmtLen(s.lenDesign).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${T('m')}</b><div class="tiny muted mono jline">${esc(j.id)}</div>
-      <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>${revLine(jid)}${izSum(jid)}</div>
+      <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${ks0Tail(s)}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>${docLine(jid)}${revLine(jid)}${izSum(jid)}</div>
       <div>${stageBar(T('Laid'), s.laid, s.cables, ksShort(ksList(jid, 'l')))}${stageBar(T('Connected'), s.conn, s.cables, ksShort(ksList(jid, 'c')))}</div>
-      <div class="wact"><button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}</div></div>
+      <div class="wact"><button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}${aseBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}</div></div>
     ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts.length ? `<div class="wtabs" role="tablist">${[{id: '*'}, ...parts].map(x => `<button role="tab" aria-selected="${x.id === cur}" class="${x.id === cur ? 'on' : ''}" data-act="tabP" data-p="${esc(x.id)}">${x.id === '*' ? T('All lines') : esc(partName(jid, x))} <span>${partLines(jid, x.id).length}</span></button>`).join('')}</div>` : ''}
     <div class="wtools"><input class="search mono" type="search" id="jq" value="${esc(S.ui.q[jid + ':' + tab] || '')}" placeholder="${tab === 'cable' ? T('Cable No. or mark, e.g. 4.0012') : T('Find tray, e.g. 109')}" autocomplete="off" spellcheck="false">${tab === 'cable' ? '<div class="flt" id="jflt"></div>' : '<span></span>'}
@@ -4765,8 +4805,8 @@ function viewSectionWide(jid, part) {
 }
 function folderTable(ids) {
   return `<table class="wt ws"><thead><tr><th>${T('Section_')}</th><th>${T('What it is')}</th><th>${T('KS')}</th><th class="r">${T('Lines_')}</th><th class="r">${T('Laid')}</th><th class="r">${T('Connected')}</th><th class="r">${T('Handed over_')}</th><th class="r opt">${syOn() ? T('Waiting_') : T('Not sent')}</th><th></th></tr></thead><tbody>${SEC_GROUPS.map(([g, title]) => { const l = ids.filter(id => groupOf(id) === g); return !l.length ? '' : `<tr class="sec"><td colspan="9"><b>${T(title)}</b></td></tr>` + l.map(id => {
-    const j = S.journals[id], n = j ? j.cables.length : (metaOf(id).q || 0), s = j ? jstat(id) : null, r = S.results[id], v = x => (s ? (x ? `<b>${x}</b>` : '<span class="muted">0</span>') : '<span class="muted">—</span>');
-    return `<tr ${j ? `data-act="openJ" data-j="${esc(id)}"` : ''} class="${j ? '' : 'none'}"><td class="mk3">${j ? `<button data-act="openJ" data-j="${esc(id)}">${esc(codeOf(id))}</button>` : esc(codeOf(id))}</td><td>${esc(secNameOf(id))}${S.next[id] ? ` <span class="chip prog">${T('updated')}</span>` : ''}${vkChip(id)}${j && dfN(id) ? ` <span class="small">${dfN(id)}</span>` : ''}</td><td class="nw">${esc(ksBase(id))}</td><td class="r">${n}</td><td class="r">${v(s && s.laid)}</td><td class="r">${v(s && s.conn)}</td><td class="r">${v(s && s.closed)}</td><td class="r opt">${syOn() ? (r && waitN(id) ? `<b class="warnc">${waitN(id)}</b>` : '') : r && r.unsent ? `<b class="red">${r.unsent}</b>` : ''}</td>
+    const j = S.journals[id], n = j ? j.cables.length : (metaOf(id).q || 0), s = j ? jstat(id) : null, r = S.results[id], dn = j ? docStats(id) : {}, v = x => (s ? (x ? `<b>${x}</b>` : '<span class="muted">0</span>') : '<span class="muted">—</span>');
+    return `<tr ${j ? `data-act="openJ" data-j="${esc(id)}"` : ''} class="${j ? '' : 'none'}"><td class="mk3">${j ? `<button data-act="openJ" data-j="${esc(id)}">${esc(codeOf(id))}</button>` : esc(codeOf(id))}</td><td>${esc(secNameOf(id))}${S.next[id] ? ` <span class="chip prog">${T('updated')}</span>` : ''}${vkChip(id)}${j && dfN(id) ? ` <span class="small">${dfN(id)}</span>` : ''}</td><td class="nw">${esc(ksBase(id))}</td><td class="r">${n}</td><td class="r">${v(s && s.laid)}${dn.l ? `<br><span class="tiny warnc nw">${T('+{n} by the documents', {n: dn.l})}</span>` : ''}</td><td class="r">${v(s && s.conn)}</td><td class="r">${v(s && s.closed)}${s && s.key ? `<br><span class="tiny hok nw">${T('key closed: {n}', {n: s.key})}</span>` : ''}${s && s.ks0 ? `<br><span class="tiny hoi nw">${T('by IKJ: {n}', {n: s.ks0})}</span>` : ''}${s && s.own ? `<br><span class="tiny muted nw">${T('no document: {n}', {n: s.own})}</span>` : ''}${dn.f ? `<br><span class="tiny hof nw">${T('by F-2: {n}', {n: dn.f})}</span>` : ''}${dn.p ? `<br><span class="tiny hop nw">${T('for commissioning: {n}', {n: dn.p})}</span>` : ''}</td><td class="r opt">${syOn() ? (r && waitN(id) ? `<b class="warnc">${waitN(id)}</b>` : '') : r && r.unsent ? `<b class="red">${r.unsent}</b>` : ''}</td>
       <td class="r">${j ? `<span class="cv">${I.chev}</span>` : `<button class="btn sm" data-act="getJ" data-j="${esc(id)}" aria-label="${T('Load')}" ${S.net.dl[id] ? 'disabled' : ''}>${I.down}<span class="opt">${S.net.dl[id] ? '…' : T('Load')}</span></button>`}</td></tr>`; }).join(''); }).join('')}</tbody></table>`;
 }
 /* the first page on a computer: the tree stands on the left, here — what to do now */
@@ -4775,7 +4815,7 @@ function homeWide() {
   if (S.net.asks) h += askBanner();
   h += `<div class="wcols"><section><h3 class="hh">${T('Recent')}</h3>${rec.length ? `<div class="tiles g3">${rec.map(recentCard).join('')}</div>` : `<div class="card small muted">${ids.length || buildingsAll().size ? T('Choose a building on the left, then a section.') : T('Drag the journal files (.ikj.json) into this window or press «Open files».')}</div>`}
     <h3 class="hh">${T('IKJ from walk files')}</h3><div class="card"><p class="small" style="margin:0 0 10px">${T('Drag here the files that came from the phones (IKJ_….txt). The program puts them together and makes the IKJ and the summary.')}</p><div class="wact2"><button class="btn primary" data-act="loadJ">${T('Open files')}</button>${S.ui.resFiles.length ? `<button class="btn" data-act="openR">${T('Walk files: {n}', {n: S.ui.resFiles.length})}</button>` : ''}</div></div></section>
-    <aside>${tasksButton(null)}${buildingsAll().size ? `<button class="btn xls cal" data-act="calAsk">📅 ${T('Calendar of laying…')}</button>` : ''}${isAdmin() ? `<button class="btn" data-act="adm">${T('Administrator')}${S.net.asks ? ` <span class="chip prog">${S.net.asks}</span>` : ''}</button><button class="btn" data-act="who">${T('Who has updated')}</button>` : ''}<button class="btn" data-act="help">${T('How to use')}</button>
+    <aside>${tasksButton(null)}${buildingsAll().size ? `<button class="btn xls cal" data-act="calAsk">📅 ${T('Calendar of laying…')}</button><button class="btn xls ase" data-act="aseAsk">🗄 ${T('In the form of the ASE base…')}</button>` : ''}${isAdmin() ? `<button class="btn" data-act="adm">${T('Administrator')}${S.net.asks ? ` <span class="chip prog">${S.net.asks}</span>` : ''}</button><button class="btn" data-act="who">${T('Who has updated')}</button>` : ''}<button class="btn" data-act="help">${T('How to use')}</button>
       ${base ? `<p class="small muted">${S.net.busy ? T('Checking the base…') : (S.settings.base.at ? T('Base: checked {t}', {t: fmtTime(S.settings.base.at)}) : T('Base: not connected yet'))}${syOn() ? `<br><span data-sy="*" class="${waitAll() ? 'warnc' : 'okc'}">${syWord()}</span>` : ''}<br><button class="link" data-act="baseNow">${T('Check now')}</button></p>` : ''}
       <div class="keys small"><b>${T('Keys')}</b><span><kbd>/</kbd> ${T('search')}</span><span><kbd>↑</kbd><kbd>↓</kbd> ${T('choose a tray or a line')}</span><span><kbd>${T('Space')}</kbd> ${T('✓ cable is here')}</span><span><kbd>Del</kbd> ${T('✗ not here')}</span><span><kbd>F2</kbd> ${T('other tray, shelf, note')}</span><span><kbd>Ins</kbd> ${T('add a tray after')}</span><span><kbd>PgDn</kbd><kbd>PgUp</kbd> ${T('next line, line before')}</span><span><kbd>Esc</kbd> ${T('back')}</span></div></aside></div>`;
   view.innerHTML = h;
@@ -5053,16 +5093,16 @@ function viewCable(jid, mark) {
     }
   } else body += empty ? (noDesign && c.routeNote ? '' : `<div class="card small muted">${T('The design gives no tray route for this cable. If it runs on trays, add them.')}</div>`) : `<ol class="route">${rowsOf(rc.entries)}</ol>`;
   const stBlock = locked
-    ? `<div class="card stcard closed"><div class="lbl">${T('Cable status')}</div><div class="stval okc">✓ ${T('Handed over')}</div>
-        <div class="small muted" style="margin:2px 2px 0">${rc.iz && izDocJ(j, c) ? esc(izName(izDocJ(j, c))) : esc(fmtTime(rc.closedAt))} · ${T('changes in this journal are closed')}</div>
+    ? `<div class="card stcard closed ${izKs0(jid, c) ? 'ks0' : ''}"><div class="lbl">${T('Cable status')}</div><div class="stval ${izKs0(jid, c) ? 'hoic' : 'okc'}">${T(HO_B[hoKind(jid, c, rc) || 'own'])}</div>
+        <div class="small muted" style="margin:2px 2px 0">${hoDocTxt(jid, c, rc)} · ${T('changes in this journal are closed')}</div>
         <button class="btn" data-act="reopen" style="margin-top:10px">${T('Return to work…')}</button></div>`
     : `<div class="card stcard"><div class="lbl">${T('Cable status')}</div><div class="stval">${T('In work')}</div>
         <button class="btn primary big" data-act="close" style="margin-top:10px">${T('Cable handed over…')}</button></div>`;
   view.classList.toggle('locked', locked);
   view.innerHTML = `
     ${navRow(jid, mark)}${twinBox(jid, c)}${rvBox(jid, c, rc)}
-    <div class="cgrid"><div class="cA"><div class="card small ${locked ? 'closed' : ''}">
-      ${locked ? `<div class="closedbar">${izBar(jid, c, rc) || `✓ ${T('Handed over')} ${esc(fmtTime(rc.closedAt))} · ${T('changes are closed')}`}</div>` : ''}${izBox(jid, c, rc)}
+    <div class="cgrid"><div class="cA"><div class="card small ${locked ? (izKs0(jid, c) ? 'closed ks0' : 'closed') : ''}">
+      ${locked ? `<div class="closedbar ${izKs0(jid, c) ? 'ks0' : ''}">${izBar(jid, c, rc) || `✓ ${T('Handed over')} ${esc(fmtTime(rc.closedAt))} · ${T('changes are closed')}`}</div>` : ''}${izBox(jid, c, rc)}
       <div class="tiny muted mono jline">${esc(j.id)}${vkChip(jid)}</div>
       <div>${noTag(c)}<b class="mono">${esc(c.mark)}</b></div>
       <div style="margin-top:6px"><span class="muted">${T('Type')}</span> <b>${esc(tx(c, 'type'))} ${esc(c.size || '')}</b></div>${factRow(jid, c)}
@@ -5175,7 +5215,7 @@ function trayRow(jid, d) {
   else if (e.st === ST.CHG) { st = `<span class="small blue"><b>${T('actually on {c}', {c: esc(e.fact)})}</b></span>`; cls = 'chg'; }
   const a = `data-j="${esc(jid)}" data-m="${esc(d.mark)}" data-k="${d.k}"`;
   const closed = isClosed(jid, d.mark);
-  if (closed) st = `<span class="chip closed">${T('✓ Handed over')}</span> ` + st;
+  if (closed) st = hoChip(jid, c, 1) + ' ' + st;
   return `<div class="trow ${cls} ${closed ? 'closed' : ''}">
     <div class="item-top"><button class="cbtn" data-act="openC" data-j="${esc(jid)}" data-m="${esc(d.mark)}">${noTag(c)}<span class="mark">${esc(d.mark)}</span></button>${st}</div>
     <div class="tiny muted ft">${secTag(jid, c)}${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div>
@@ -5189,7 +5229,7 @@ function trayRow(jid, d) {
 function fieldRow(jid, f) {
   const c = S.idx[jid].byMark.get(f.mark);
   return `<div class="trow chg ${isClosed(jid, f.mark) ? 'closed' : ''}"><div class="item-top"><button class="cbtn" data-act="openC" data-j="${esc(jid)}" data-m="${esc(f.mark)}">${noTag(c)}<span class="mark">${esc(f.mark)}</span></button>
-    <span class="small blue">${isClosed(jid, f.mark) ? `<span class="chip closed">${T('✓ Handed over')}</span> ` : ''}${f.st === ST.ADD ? T('added here') : T('moved here from ') + '<s class="red">' + esc(f.from) + '</s>'}</span></div>
+    <span class="small blue">${isClosed(jid, f.mark) ? hoChip(jid, c, 1) + ' ' : ''}${f.st === ST.ADD ? T('added here') : T('moved here from ') + '<s class="red">' + esc(f.from) + '</s>'}</span></div>
     ${secName(jid, c) ? `<div class="tiny muted"><b>${esc(secName(jid, c))}</b></div>` : ''}
     <div class="tb" style="grid-template-columns:1fr"><button class="o" data-act="tOther" data-j="${esc(jid)}" data-m="${esc(f.mark)}" data-k="${f.k}">${T('Edit…')}</button></div></div>`;
 }
@@ -5263,6 +5303,8 @@ function viewHelp() {
   <p><b>6. Mistake?</b> Tap <b>Undo</b> in the message at the bottom, or tap the tray code → <b>Clear mark</b>.</p>
   <p><b>7. Marks go to the base by themselves.</b> Nothing has to be sent. At the top you see <b>in the base</b> or <b>waiting</b> and the number of lines: they are saved here and go as soon as there is internet. Marks of other people on the same journals come to you the same way. Two people have marked one line: the later mark stands, both are kept in the history of the base. Photos stay on your device.</p>
   <p><b>File instead of the base.</b> Without the login (or: tap <b>in the base</b> → <b>Save the marks to a file…</b>) the old way works: <b>Send</b> (top right) → Telegram/WhatsApp → your supervisor. Each journal is a separate file. No signal? Telegram sends it automatically when the signal is back. Each file contains <b>all</b> your work so far — always send the newest one.</p>
+  <p><b>The journal in the form of the ASE base (3.6.0).</b> In a journal, in a building and on the first screen (there — a unit or the whole base in one table): <b>🗄 In the form of the ASE base</b> — an Excel of 35 columns, one row for a cable, as ASE keeps its cable base: the length and the route by the design, the coordinates of the ends, the group, the class, the voltage and ТУ. What the design does not print stays empty; the sheet «Проверка» says what is missing and what was read only once.</p>
+  <p><b>What «handed over» stands on (3.6.0).</b> Every handed-over line says by what document. <b>Handed over, key closed</b> — green: the documents of the КС are handed over, that is laying and connection. <b>Handed over by IKJ</b> — the IKJ is signed, the key is not closed yet; the line is counted as handed over. <b>Handed over by F-2</b> — F-2 is signed in an act of РПК; the line stays open for the IKJ. <b>Handed over by F-2 and IKJ</b> — both. <b>Handed over for commissioning</b> — F-31A in an act of РПК. A line closed in the program without a document has an outlined mark. «Keys of the building» names first the keys that are not closed while their lines are handed over. The card of a cable for the forms shows what is known from the specification; what was read only once must be compared with the sheet and saved.</p>
   <p><b>Handed over for commissioning (3.5.1).</b> A line that stands in an F-31A of an accepted act of РПК is shown as «by the documents handed over for commissioning». It is not closed by that: the hand-over of the line is F-2. In the forms for commissioning such lines are not ticked by themselves.</p>
   <p><b>Forms for the hand-over (3.5.0).</b> In a journal: <b>🗂 Forms…</b> → tick the lines (the laid ones are ticked already) → <b>For commissioning</b> (F-31A and the IKJ) or <b>For the hand-over</b> (F-2, F-3, F-31A and the IKJ) → <b>Forms as Excel</b>. Under <b>Cables of these lines</b> write once the voltage, TU and category of a cable, and an agreed replacement (another cable laid, by which letter): the forms show the cable as laid, F-3 gets the row of the replacement. What the program does not know stays empty and is listed on the last sheet. In a task: <b>Check sheet for the walk</b> — every tray with a box, connected at «from» and at «to». The mark <b>Connected…</b> now asks at which end.</p>
   <p><b>Tasks from the base and the calendar of laying (3.4.0).</b> A task is issued by the administrator and by those he has allowed (his screen → a person → <b>Allow to issue tasks</b>). The task goes to the base by itself: the one it is issued to sees it under <b>📋 Tasks</b> without any file, the others see it under <b>All</b>. The task is still saved as Excel. <b>Cancel the task for everybody</b> takes it away from all devices, the marks of the cables stay. <b>📅 Calendar of laying</b> — Excel of what was laid and when: on the first screen by a unit, on the screen of a building and of a journal — by it.</p>
@@ -5313,6 +5355,8 @@ const HELP_RU = `<div class="card help">
   <p><b>6. Ошибка?</b> Нажмите <b>Отменить</b> в сообщении внизу или код полки → <b>Снять отметку</b>.</p>
   <p><b>7. Отметки уходят в базу сами.</b> Отправлять ничего не нужно. Вверху видно <b>в базе</b> или <b>ждут</b> и число линий: они сохранены здесь и уйдут, как только появится интернет. Отметки других людей в тех же журналах приходят к вам так же. Если одну линию отметили двое, остаётся более поздняя отметка, обе хранятся в истории базы. Фото остаются на вашем устройстве.</p>
   <p><b>Файлом, без базы.</b> Если входа нет (или так: нажмите <b>в базе</b> → <b>Сохранить отметки в файл…</b>), работает прежний способ: <b>Отправить</b> (вверху справа) → Telegram → руководителю. Каждый журнал — отдельный файл. Нет связи — Telegram отправит, когда связь появится. В каждом файле <b>вся</b> работа на момент отправки — отправляйте самый свежий.</p>
+  <p><b>Журнал в форме базы АСЭ (3.6.0).</b> В журнале, в здании и на первом экране (там — блок или вся база одной таблицей): <b>🗄 В форме базы АСЭ</b> — Excel в 35 граф, одна строка на кабель, как АСЭ ведёт кабельную базу: длина и трасса по проекту, координаты концов, группа, класс, напряжение и ТУ. Чего в рабочке нет, то пусто; на листе «Проверка» — чего не хватает и что прочитано с листа один раз.</p>
+  <p><b>На чём стоит «сдана» (3.6.0).</b> У каждой сданной линии видно, каким документом она сдана. <b>Сдана, ключ закрыт</b> — зелёная: ИД по КС сдана, это прокладка и подключение. <b>Сдана по ИКЖ</b> — ИКЖ подписан, ключ ещё не закрыт; линия считается сданной. <b>Сдана по F-2</b> — F-2 подписана в акте РПК; линия остаётся открытой для ИКЖ. <b>Сдана по F-2 и ИКЖ</b> — есть и то и другое. <b>Сдана под ПНР</b> — F-31A в акте РПК. Линия, закрытая в программе без документа, помечена контуром. В «Ключах здания» первыми названы ключи, которые не закрыты, а линии по ним сданы. В карточке кабеля для форм видно, что известно из спецификации; прочитанное один раз надо сверить с листом и сохранить.</p>
   <p><b>Сдана под ПНР (3.5.1).</b> Линия, которая стоит в F-31A принятого акта РПК, показана как «по документам сдана под ПНР». Линию это не закрывает: сдача линии — F-2. В формах «Под ПНР» такие линии сами не отмечаются.</p>
   <p><b>Формы под сдачу (3.5.0).</b> В журнале: <b>🗂 Формы…</b> → отметьте линии (проложенные уже отмечены) → <b>Под ПНР</b> (F-31A и ИКЖ) или <b>Под сдачу</b> (F-2, F-3, F-31A и ИКЖ) → <b>Формы в Excel</b>. В блоке <b>Кабели этих линий</b> один раз впишите напряжение, ТУ и категорию кабеля и согласованную замену (какой кабель проложен, каким письмом согласовано): в формах стоит кабель по факту, в F-3 — строка замены. Чего программа не знает, оставлено пустым и названо на последнем листе. В задании: <b>Лист проверки для обхода</b> — каждая полка с окошком, подключение «откуда» и «куда». Отметка <b>Подключён…</b> теперь спрашивает, с какой стороны.</p>
   <p><b>Задания из базы и календарь укладки (3.4.0).</b> Задание выдают администратор и те, кому он разрешил (его экран → человек → <b>Разрешить выдавать задания</b>). Задание само уходит в базу: тот, кому оно выдано, видит его в <b>📋 Задания</b> без всякого файла, остальные — во вкладке <b>Все</b>. В Excel задание выгружается по-прежнему. <b>Снять задание у всех</b> убирает его со всех устройств, отметки кабелей остаются. <b>📅 Календарь укладки</b> — Excel «что и когда проложено»: на главном экране по блоку, на экране здания и журнала — по нему.</p>
@@ -5339,7 +5383,7 @@ function openJournalSwitcher() {
     const s = jstat(id), r = S.results[id], b = bldOf(id);
     if (multiB && b !== lastB) { lastB = b; h += `<h3>${esc(b || T('Other'))}</h3>`; }
     h += `<button class="card" data-sact="pickJ" data-j="${esc(id)}"><div class="item-top"><span class="jid">${esc(placeOf(id))}</span></div>
-      <div class="tiny muted">${esc(secNameOf(id) || tx(S.journals[id], 'title'))}</div>${bar(s.checked, s.total)}<div class="tiny">${T('{a}/{b} trays · {c}/{d} handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${syOn() ? (waitN(id) ? ` · ${syN(id)}` : '') : r.unsent ? ` · <span class="red">${T('{n} not sent', {n: r.unsent})}</span>` : ''}</div></button>`;
+      <div class="tiny muted">${esc(secNameOf(id) || tx(S.journals[id], 'title'))}</div>${bar(s.checked, s.total)}<div class="tiny">${T('{a}/{b} trays · {c}/{d} handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${ks0Tail(s)}${syOn() ? (waitN(id) ? ` · ${syN(id)}` : '') : r.unsent ? ` · <span class="red">${T('{n} not sent', {n: r.unsent})}</span>` : ''}</div></button>`;
   }
   h += `<button class="btn" data-sact="home">${T('First screen (search all)')}</button><button class="btn ghost" data-sact="close">${T('Cancel')}</button>`;
   openSheet(h, (act, ds) => { if (act === 'pickJ') go(rJ(ds.j)); else if (act === 'home') go('#/'); });
@@ -5358,7 +5402,7 @@ function openCableSwitcher(jid, mark) {
       if (qs && !(squash(c.no).includes(qs) || squash(c.mark).includes(qs))) continue;
       if (secs && c.section !== last) { last = c.section; h += `<div class="sec-h">${esc(c.section || '')}</div>`; }
       const rc = S.results[jid].cables[c.mark], s = cableStats(rc);
-      const chip = rc.closed ? ` <span class="chip closed">${T('✓ Handed over')}</span>` : (s.checked || s.add ? ' <span class="chip prog">…</span>' : '');
+      const chip = rc.closed ? ' ' + hoChip(jid, c, 1) : (s.checked || s.add ? ' <span class="chip prog">…</span>' : '');
       h += `<button class="pos ${c.mark === mark ? 'cur' : ''}" data-sact="pickC" data-m="${esc(c.mark)}">${noTag(c)}<b class="mono">${esc(c.mark)}</b>${chip}</button>`;
     }
     $('#swl').innerHTML = h || `<div class="small muted" style="padding:6px 2px">${T('No match.')}</div>`;
@@ -5560,7 +5604,7 @@ function openCopy(jid, mark) {
         if (id === jid && c2.mark === mark) continue;
         const r2 = S.results[id].cables[c2.mark]; if (!r2 || !marked(r2)) continue;
         const ar = actualRoute(r2);
-        rows.push(`<button class="pos" data-sact="src" data-j="${esc(id)}" data-m="${esc(c2.mark)}">${noTag(c2)}<b class="mono">${esc(c2.mark)}</b>${r2.closed ? ` <span class="chip closed">${T('✓ Handed over')}</span>` : ''}<br><span class="small muted">${ar.length ? `${plural(ar.length, 'tray')}: ${esc(ar.slice(0, 3).join(', '))}${ar.length > 3 ? ' …' : ''}` : T('length / tags only')}</span></button>`);
+        rows.push(`<button class="pos" data-sact="src" data-j="${esc(id)}" data-m="${esc(c2.mark)}">${noTag(c2)}<b class="mono">${esc(c2.mark)}</b>${r2.closed ? ' ' + hoChip(id, c2, 1) : ''}<br><span class="small muted">${ar.length ? `${plural(ar.length, 'tray')}: ${esc(ar.slice(0, 3).join(', '))}${ar.length > 3 ? ' …' : ''}` : T('length / tags only')}</span></button>`);
       }
       if (rows.length) { if (ids.length > 1) h += `<div class="sec-h">${esc(shortId(id))}</div>`; h += rows.join(''); n += rows.length; }
     }
@@ -5591,7 +5635,7 @@ function openCopy(jid, mark) {
       : p.info.tagsSkip ? `<br><span class="red">${T('Cable tags are not copied: they differ by segment.')}</span>`
       : '<br>' + p.segs.map((x, i) => pre(i) + tagsLabel(x)).join('; ');
     const note = p.note ? '<br>' + T('Cable note: {t}', {t: `«${esc(p.note)}»`}) : '';
-    const h = `<div class="sh-title"><div class="big">${T('Copy from {c}?', {c: `<span style="white-space:nowrap">${noTag(sc)}${esc(sm)}</span>`})}</div><div class="small muted">${T('Cable line of {c}:', {c: esc(sc.no)})}${src.closed ? ` <span class="chip closed">${T('✓ Handed over')}</span>` : ''}</div></div>
+    const h = `<div class="sh-title"><div class="big">${T('Copy from {c}?', {c: `<span style="white-space:nowrap">${noTag(sc)}${esc(sm)}</span>`})}</div><div class="small muted">${T('Cable line of {c}:', {c: esc(sc.no)})}${src.closed ? ' ' + hoChip(sj, sc, 1) : ''}</div></div>
       <div class="card small mono cprev" style="max-height:30vh;overflow:auto">${rows || '—'}</div>
       <div class="card small ccopy">${T('To {c}:', {c: `<b>${esc(c.no)} ${esc(mark)}</b>`})}<br>${sum}${lens}${tags}${note}${p.rev ? `<br><span class="blue">${T('That cable is routed from the other end: its trays are taken in reverse order.')}</span>` : ''}${p.had ? `<br><span class="red">${T('The route marks of this cable will be replaced. Undo is possible.')}</span>` : ''}<br><span class="muted">${T('Photos and the status «handed over» are not copied. Check the result and correct what differs.')}</span></div>
       <button class="btn primary big" data-sact="do" data-j="${esc(sj)}" data-m="${esc(sm)}">${T('Copy')}</button>
@@ -5623,7 +5667,7 @@ async function openSend(jid) {
   }
   const j = S.journals[jid], r = S.results[jid], s = journalStats(jid);
   const html = `<div class="sh-title"><div class="big">${T('Send results')}</div><div class="small muted mono">${esc(j.id)}</div></div>
-    <div class="card small">${T('Trays checked: ')}<b>${s.checked}/${s.total}</b><br>${T('Cables handed over: ')}<b>${s.done}/${s.cables}</b><br>${T('Changes: ')}<b>${s.changes}</b><br>${T('Photos: ')}<b>${s.photos}</b><br>
+    <div class="card small">${T('Trays checked: ')}<b>${s.checked}/${s.total}</b><br>${T('Cables handed over: ')}<b>${s.done}/${s.cables}</b>${ks0Tail(s)}<br>${T('Changes: ')}<b>${s.changes}</b><br>${T('Photos: ')}<b>${s.photos}</b><br>
       ${s.ops.laid || s.ops.layWip || s.ops.tagsHung || s.ops.photos ? `${T('Laid: ')}<b>${s.ops.laid}</b> (${fmtLen(s.ops.laidM)} ${T('m')})${s.ops.layWip ? `, ${T('in work')} ${s.ops.layWip}` : ''} · ${T('tags on')} <b>${s.ops.tagsHung}</b><br>${T('Photos of operations: ')}<b>${s.ops.photos}</b> ${T('(a separate archive)')}<br>` : ''}
       ${T('Inspector: ')}<b>${esc(S.settings.inspector)}</b> <button class="link" data-sact="rename">${T('change')}</button>
       ${r.lastSent ? `<br><span class="muted">${T('Last sent ')}${fmtTime(r.lastSent)}</span>` : ''}</div>
@@ -5963,13 +6007,14 @@ const byLine = rc => (rc.by && rc.updated && !isIz(rc) ? `<div class="tiny muted
 /* ================================================================ 3.2.0: «Laid» — one button and the date, one line or many at once, no photo needed.
    It can be marked on a handed-over line as well: the date of laying is often known later. Dates known from the documents (F-31A, check-lists) come with
    the list of journals, S.cat.ld = {s: [documents], j: {journal: {mark: [date, document, metres, No., 1 — signed ИКЖ]}}}: they are shown where the person has given no date. */
+const DOC_F2 = /^сдана по F-2( условно)?:?\s*/;      /* 3.5.2: F-2 is signed in an act of РПК, the КС is not handed over */
 const DOC_PNR = /^сдано под ПНР:?\s*/;      /* 3.5.1: a document that says «handed over for commissioning» (F-31A in an act of РПК) starts with these words */
-const docOf = (jid, m) => { const L = S.cat && S.cat.ld, x = L && L.j && L.j[jid] && L.j[jid][m], s = x ? (L.s || [])[x[1]] || '' : ''; return x ? {d: x[0] || '', s, len: x[2] ?? null, p: DOC_PNR.test(s), ps: s.replace(DOC_PNR, '')} : null; };
+const docOf = (jid, m) => { const L = S.cat && S.cat.ld, x = L && L.j && L.j[jid] && L.j[jid][m], s = x ? (L.s || [])[x[1]] || '' : ''; return x ? {d: x[0] || '', s, len: x[2] ?? null, p: DOC_PNR.test(s), ps: s.replace(DOC_PNR, ''), f: DOC_F2.test(s) ? (/^сдана по F-2 условно/.test(s) ? 2 : 1) : 0, fs: s.replace(DOC_F2, '')} : null; };
 const layDate = (jid, m, rc) => { const l = opRec(rc, 'lay'); if (l && l.st === 'done' && l.date) return {d: l.date, s: ''}; const x = docOf(jid, m); return x && x.d ? {d: x.d, s: x.s} : {d: '', s: ''}; };
 const dayOk = d => (!/^\d{4}-\d\d-\d\d$/.test(d || '') ? T('Give the date of laying.') : d > todayStr() ? T('This date has not come yet: {d}. Check the date.', {d: fmtDate(d)}) : d < '2019-01-01' ? T('Check the year: {d}.', {d: fmtDate(d)}) : '');
 function laidRow(jid, c, rc) {
   const on = isLaid(rc), x = on ? layDate(jid, c.mark, rc) : null, lay = opRec(rc, 'lay') || {}, dc = docOf(jid, c.mark), len = lay.st === 'done' && lenNum(lay.laidM) !== null ? ` · ${esc(fmtLen(lenNum(lay.laidM)))} ${T('m')}` : '';
-  return `<div class="laidbox ${on ? 'on' : ''}"><div class="lt">${on ? `<b class="okc">✓ ${T('Cable laid')}${x.d ? ' ' + esc(fmtDate(x.d)) : ''}</b>${len}${x.d ? (x.s ? `<br><span class="small muted">${T('date by the document: {s}', {s: esc(x.s)})}</span>` : '') : `<br><span class="small warnc">${T('the date of laying is not given')}</span>`}${dc && dc.p ? `<br><span class="small muted">${T('by the documents handed over for commissioning: {s}', {s: esc(dc.ps)})}</span>` : ''}` : dc && dc.p ? `<b class="warnc">${T('By the documents handed over for commissioning')}</b><br><span class="small">${esc(dc.ps)} · ${dc.d ? T('the date of laying in it: {d}', {d: esc(fmtDate(dc.d))}) : T('no date of laying in it')}</span><br><span class="small muted">${T('No mark of laying in the program')}</span>` : `<b>${T('Not laid')}</b>${dc ? `<br><span class="small warnc">${T('by the document it is laid: {s}', {s: [dc.d ? esc(fmtDate(dc.d)) : '', esc(dc.s)].filter(Boolean).join(', ')})}</span>` : ''}`}${byLine(rc)}</div>
+  return `<div class="laidbox ${on ? 'on' : ''}"><div class="lt">${on ? `<b class="okc">✓ ${T('Cable laid')}${x.d ? ' ' + esc(fmtDate(x.d)) : ''}</b>${len}${x.d ? (x.s ? `<br><span class="small muted">${T('date by the document: {s}', {s: esc(x.s)})}</span>` : '') : `<br><span class="small warnc">${T('the date of laying is not given')}</span>`}${dc && dc.p ? `<br><span class="small muted">${T('by the documents handed over for commissioning: {s}', {s: esc(dc.ps)})}</span>` : dc && dc.f ? `<br><span class="small muted">${T('by the documents handed over by F-2: {s}', {s: esc(dc.fs)})}</span>` : ''}` : dc && (dc.p || dc.f) ? `<b class="warnc">${T(dc.p ? 'By the documents handed over for commissioning' : dc.f === 2 ? 'By the documents handed over by F-2, conditionally' : 'By the documents handed over by F-2')}</b><br><span class="small">${esc(dc.p ? dc.ps : dc.fs)} · ${dc.d ? T('the date of laying in it: {d}', {d: esc(fmtDate(dc.d))}) : T('no date of laying in it')}</span><br><span class="small muted">${T('No mark of laying in the program')}</span>` : `<b>${T('Not laid')}</b>${dc ? `<br><span class="small warnc">${T('by the document it is laid: {s}', {s: [dc.d ? esc(fmtDate(dc.d)) : '', esc(dc.s)].filter(Boolean).join(', ')})}</span>` : ''}`}${byLine(rc)}</div>
     <button class="btn sm ${on ? '' : 'primary'}" data-act="laid">${on ? (x.d ? T('Change…') : T('Give the date…')) : T('Laid…')}</button></div>`;
 }
 /* metres laid: measured, confirmed, by design */
@@ -6021,7 +6066,7 @@ function layRows(jid) {
   const st = layState(jid), L = layList(jid), R = S.results[jid].cables, many = st.p === '*' && usesParts(jid); let last = null; if (!L.length) return `<div class="small muted">${T('No lines here.')}</div>`;
   return L.map(c => { const rc = R[c.mark], on = st.sel.has(c.mark), laid = isLaid(rc), x = layDate(jid, c.mark, rc), dc = docOf(jid, c.mark); let h = '';
     if (many && c.section !== last) { last = c.section; const p = partsOf(jid).find(y => y.id === last); h = `<div class="sec-h">${esc(p ? partName(jid, p) : last || '')}</div>`; }
-    return h + `<label class="xprow ${on ? 'on' : ''}"><input type="checkbox" data-lay="1" data-m="${esc(c.mark)}" ${on ? 'checked' : ''}><span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${laid ? ` <span class="chip ok">${T('laid')}${x.d ? ' ' + esc(fmtDate(x.d)) : ''}</span>${x.d ? '' : ` <span class="chip prog">${T('no date')}</span>`}` : ''}${rc.closed ? ` <span class="chip closed">${T('handed over')}</span>` : ''}<br>
+    return h + `<label class="xprow ${on ? 'on' : ''}"><input type="checkbox" data-lay="1" data-m="${esc(c.mark)}" ${on ? 'checked' : ''}><span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${laid ? ` <span class="chip ok">${T('laid')}${x.d ? ' ' + esc(fmtDate(x.d)) : ''}</span>${x.d ? '' : ` <span class="chip prog">${T('no date')}</span>`}` : ''}${rc.closed ? ' ' + hoChip(jid, c) : ''}<br>
       <span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len ?? '?')} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span>${dc && (!laid || x.s) ? `<br><span class="tiny warnc">${T('by the document: {s}', {s: [dc.d ? esc(fmtDate(dc.d)) : T('no date'), esc(dc.s)].join(', ')})}</span>` : ''}</span></label>`; }).join('');
 }
 function viewLay(jid) {
@@ -6190,11 +6235,54 @@ IKJX.setRoute(ptIkz);
    shows the present status of every line, so that a laid cable is not issued again; the task goes out as a cable journal with
    the dates of laying — who issued it, when, to whom and by what date. The tasks still live on this device and in files:
    keeping them in the base is the next step (it needs new code of the base). */
+/* 3.5.2: the line stands in a signed ИКЖ, but the ИД of its КС is not handed over yet: closed, but not «handed over» */
+/* ================================================================ 3.6.0: every «handed over» says what it stands on
+   Mikhail, 26.12.2026, 20:49: «любая отметка либо подтверждена документом, либо нет… отмечай, чем она сдана: сдана по F-2, или сдана — подписан ИКЖ по ней…
+   сдана под ПНР, либо сдана под ИКЖ, либо сдана под F-2 и ИКЖ, либо сдана вообще зелёная в закрытом ключе. Причём в полном ключе закрытом: это значит сдано и подключение».
+   key — the КС is handed over (ИД по КС, ДСС): the green one; ikj — a signed ИКЖ, the key is not closed yet — the line IS handed over;
+   f2i — a signed ИКЖ and F-2 in an act of РПК; own — closed in the program by a person, the base has no document of the hand-over.
+   Lines that are not closed keep their own words: «by the documents handed over by F-2», «… for commissioning» (docOf). */
+const hoKind = (jid, c, rc) => {
+  if (!rc || !rc.closed) return '';
+  const D = c && c.iz && !c.iz.o ? izDocJ(S.journals[jid], c) : null;
+  if (!D || !(izKept(rc) || isIz(rc))) return 'own';          /* a line the person has handed over himself is his own «handed over» */
+  if (D.ok || D.nf) return 'key';
+  const dc = docOf(jid, c.mark); return dc && dc.f ? 'f2i' : 'ikj';
+};
+const hoOf = (jid, c) => { const r = S.results[jid]; return hoKind(jid, c, r && r.cables[c.mark]) || 'own'; };
+const izKs0 = (jid, c) => { const k = hoOf(jid, c); return k === 'ikj' || k === 'f2i'; };      /* a signed ИКЖ, the key is not closed */
+const HO_CLS = {key: 'closed', ikj: 'hikj', f2i: 'hikj', own: 'closed own'};
+const HO_W = {key: 'handed over, key closed', ikj: 'handed over by IKJ', f2i: 'handed over by F-2 and IKJ', own: 'handed over'};
+const HO_B = {key: '✓ Handed over, key closed', ikj: '✓ Handed over by IKJ', f2i: '✓ Handed over by F-2 and IKJ', own: '✓ Handed over'};
+const HO_L = {key: 'Line handed over, key closed', ikj: 'Line handed over by IKJ', f2i: 'Line handed over by F-2 and IKJ', own: 'Line handed over'};
+const hoChip = (jid, c, big) => { const k = hoOf(jid, c); return `<span class="chip ${HO_CLS[k]}">${T(big ? HO_B[k] : HO_W[k])}</span>`; };
+const stChipOf = s => (s.k === 'closed' ? HO_CLS[s.hk || 'own'] : s.k === 'doc' && s.p ? 'hpnr' : s.k === 'doc' && s.f2 ? 'hf2' : ST_CHIP[s.k]);
+/* the document under the status of a handed-over cable */
+const hoDocTxt = (jid, c, rc) => {
+  const k = hoKind(jid, c, rc), D = k && k !== 'own' ? izDocJ(S.journals[jid], c) : null, dc = k === 'f2i' ? docOf(jid, c.mark) : null;
+  return D ? esc(izName(D)) + (izKs(D) ? ' · ' + izKs(D) : '') + (dc ? ' · ' + esc(dc.fs) : '') : `${esc(fmtTime(rc.closedAt))} · ${T('a mark in the program, the base has no document')}`;
+};
+/* the keys that are not closed while their lines are handed over by a document: a signed ИКЖ or F-2 in an act of РПК */
+function ksWatch(ids) {
+  const out = [];
+  for (const id of ids) {
+    const j = S.journals[id], R = S.results[id] && S.results[id].cables; if (!j || !R) continue;
+    const by = new Map(); let f2 = 0;
+    for (const c of j.cables) {
+      const rc = R[c.mark], hk = hoKind(id, c, rc);
+      if (hk === 'ikj' || hk === 'f2i') { const k = c.iz.d; if (!by.has(k)) by.set(k, {D: izDocJ(j, c), n: 0}); by.get(k).n++; }
+      else if (!rc || !rc.closed) { const dc = docOf(id, c.mark); if (dc && dc.f) f2++; }
+    }
+    for (const {D, n} of by.values()) out.push({id, ks: D.ks || '', how: 'ikj', n, all: j.cables.length, doc: izName(D), docRu: `подписанный ИКЖ ${D.k || ''}${D.d ? ' от ' + fmtDate(D.d) : ''}`.replace(/\s+/g, ' ').trim(), out: D.out || ''});
+    if (f2) out.push({id, ks: ksOf(id).filter(x => !x.D).map(x => x.ks).join(', '), how: 'f2', n: f2, all: j.cables.length, doc: '', docRu: 'F-2 в акте РПК (документ у каждой линии — на листе «Сверка статусов»)', out: ''});
+  }
+  return out.sort((a, b) => b.n - a.n || strCmp(a.id, b.id));
+}
 function lineStatus(jid, c, rc) {
-  if (rc && rc.closed) return {k: 'closed', t: T('Line handed over'), d: ''};
-  const dc = docOf(jid, c.mark), pn = dc && dc.p ? 1 : 0;      /* 3.5.1: «handed over for commissioning» by the documents is said in the status; it does not close the line */
-  if (isLaid(rc)) { const x = layDate(jid, c.mark, rc); return {k: 'laid', p: pn, t: (x.d ? T('Laid {d}', {d: fmtDate(x.d)}) : T('Line laid, no date')) + (pn ? ' · ' + T('line: by the documents handed over for commissioning') : ''), d: x.d || ''}; }
-  if (dc) return {k: 'doc', p: pn, t: pn ? T('By the documents line handed over for commissioning') + (dc.d ? ', ' + T('line laid {d}', {d: fmtDate(dc.d)}) : '') : T('Laid by the documents') + (dc.d ? ' ' + fmtDate(dc.d) : ''), d: dc.d || ''};
+  if (rc && rc.closed) { const hk = hoKind(jid, c, rc); return {k: 'closed', hk, ks0: hk === 'ikj' || hk === 'f2i' ? 1 : 0, t: T(HO_L[hk]), d: ''}; }
+  const dc = docOf(jid, c.mark), pn = dc && dc.p ? 1 : 0, f2 = dc && dc.f ? dc.f : 0;      /* 3.5.1: «handed over for commissioning» by the documents is said in the status; it does not close the line */
+  if (isLaid(rc)) { const x = layDate(jid, c.mark, rc); return {k: 'laid', p: pn, f2, t: (x.d ? T('Laid {d}', {d: fmtDate(x.d)}) : T('Line laid, no date')) + (pn ? ' · ' + T('line: by the documents handed over for commissioning') : f2 ? ' · ' + T(f2 === 2 ? 'line: by the documents handed over by F-2, conditionally' : 'line: by the documents handed over by F-2') : ''), d: x.d || ''}; }
+  if (dc) return {k: 'doc', p: pn, f2, t: pn ? T('By the documents line handed over for commissioning') + (dc.d ? ', ' + T('line laid {d}', {d: fmtDate(dc.d)}) : '') : f2 ? T(f2 === 2 ? 'By the documents line handed over by F-2, conditionally' : 'By the documents line handed over by F-2') + (dc.d ? ', ' + T('line laid {d}', {d: fmtDate(dc.d)}) : '') : T('Laid by the documents') + (dc.d ? ' ' + fmtDate(dc.d) : ''), d: dc.d || ''};
   const t = openTaskFor(jid, c.mark, 'lay'); if (t) return {k: 'task', t: T('In a task till {d}', {d: fmtDate(t.due) || '…'}) + (t.assignee ? ', ' + t.assignee : ''), d: '', by: t.issuedBy && !sameWho(t.issuedBy, myName()) ? t.issuedBy : ''};
   return {k: 'new', t: T('Line not laid'), d: ''};
 }
@@ -6210,8 +6298,8 @@ function viewTaskNew() {
   if (!canIssue()) { view.innerHTML = `<div class="card small muted">${T('Tasks are issued by the administrator and by those he has allowed.')}</div>`; return; }      /* 3.4.0 */
   if (!ids.length) { view.innerHTML = `<div class="card small muted">${T('Load a journal first (.ikj.json) — the task is made from its cables.')}</div>`; return; }
   const st = newTaskState(S.ui.newTask && S.journals[S.ui.newTask.jid] ? S.ui.newTask.jid : (S.ui.lastJid && S.journals[S.ui.lastJid] ? S.ui.lastJid : ids[0])), j = S.journals[st.jid], r = S.results[st.jid], qs = squash(st.q);
-  const rows = j.cables.map(c => ({c, s: lineStatus(st.jid, c, r.cables[c.mark])})), cnt = {new: 0, task: 0, doc: 0, laid: 0, closed: 0, pnr: 0};
-  rows.forEach(x => { cnt[x.s.k]++; if (x.s.p && x.s.k === 'doc') cnt.pnr++; if (ntBusy(x.s)) delete st.sel[x.c.mark]; });          /* a laid line cannot stay in the task */
+  const rows = j.cables.map(c => ({c, s: lineStatus(st.jid, c, r.cables[c.mark])})), cnt = {new: 0, task: 0, doc: 0, laid: 0, closed: 0, pnr: 0, f2: 0, ks0: 0};
+  rows.forEach(x => { cnt[x.s.k]++; if (x.s.p && x.s.k === 'doc') cnt.pnr++; if (x.s.f2 && !x.s.p && x.s.k === 'doc') cnt.f2++; if (x.s.ks0) cnt.ks0++; if (ntBusy(x.s)) delete st.sel[x.c.mark]; });          /* a laid line cannot stay in the task */
   const list = rows.filter(x => (st.all || !ntBusy(x.s)) && (!qs || squash(x.c.no).includes(qs) || squash(x.c.mark).includes(qs) || squash(x.c.from + ' ' + x.c.to).includes(qs)));
   const nSel = Object.keys(st.sel).length;
   view.innerHTML = `<div class="card">
@@ -6224,13 +6312,13 @@ function viewTaskNew() {
       <div class="w2"><label>${T('Note for the task')}</label><input class="inp sm" id="ntNote" value="${esc(st.note)}"></div>
     </div></div>
     <div class="card"><div class="lbl">${T('Lines')} · <span id="ntN">${T('selected {n}', {n: nSel})}</span></div>
-    <div class="ntsum small"><span class="chip">${T('not laid')} ${cnt.new}</span>${cnt.task ? `<span class="chip blue">${T('in tasks')} ${cnt.task}</span>` : ''}${cnt.doc - cnt.pnr ? `<span class="chip prog">${T('laid by the documents')} ${cnt.doc - cnt.pnr}</span>` : ''}${cnt.pnr ? `<span class="chip prog">${T('handed over for commissioning by the documents')} ${cnt.pnr}</span>` : ''}<span class="chip ok">${T('laid lines')} ${cnt.laid}</span><span class="chip closed">${T('handed-over lines')} ${cnt.closed}</span>
+    <div class="ntsum small"><span class="chip">${T('not laid')} ${cnt.new}</span>${cnt.task ? `<span class="chip blue">${T('in tasks')} ${cnt.task}</span>` : ''}${cnt.doc - cnt.pnr - cnt.f2 ? `<span class="chip prog">${T('laid by the documents')} ${cnt.doc - cnt.pnr - cnt.f2}</span>` : ''}${cnt.pnr ? `<span class="chip hpnr">${T('handed over for commissioning by the documents')} ${cnt.pnr}</span>` : ''}${cnt.f2 ? `<span class="chip hf2">${T('handed over by F-2 by the documents')} ${cnt.f2}</span>` : ''}<span class="chip ok">${T('laid lines')} ${cnt.laid}</span><span class="chip closed">${T('handed-over lines')} ${cnt.closed}</span>${cnt.ks0 ? `<span class="chip hikj">${T('of them by IKJ ')}${cnt.ks0}</span>` : ''}
       <label class="chk inl" style="margin:0 0 0 6px"><input type="checkbox" id="ntAll" ${st.all ? 'checked' : ''}> ${T('show the laid and the handed-over')}</label></div>
     <input class="search mono" id="ntQ" value="${esc(st.q)}" placeholder="${T('Cable No. or mark, e.g. 4.0012')}" autocomplete="off">
     <div class="ntrow n5 small muted"><span></span><span>${T('line, cable, way of laying')}</span><span>${T('status now')}</span><span>${T('Drum No.')} · ${T('length on it, m')}</span><span>${T('Materials (comma-separated)')}</span></div>
     ${list.map(({c, s}) => { const x = st.sel[c.mark], busy = ntBusy(s), br = partsBrief(c) || (c.segs && c.segs.length ? T('{n} segments', {n: c.segs.length}) : ''); return `<div class="ntrow n5 ${x ? '' : 'off'} ${busy ? 'busy' : ''}" data-m="${esc(c.mark)}"><input type="checkbox" data-nt="sel" data-m="${esc(c.mark)}" ${x ? 'checked' : ''} ${busy ? `disabled title="${esc(s.t)}"` : ''}>
       <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')}</span>${br ? `<br><span class="tiny">${esc(br)}</span>` : ''}</span>
-      <span><span class="chip ${ST_CHIP[s.k]}">${esc(s.t)}</span>${s.k === 'doc' || s.k === 'task' ? `<br><span class="tiny warnc">${s.k === 'doc' ? T('check before issuing') : (s.by ? T('issued by another: {n}', {n: esc(s.by)}) : T('already issued'))}</span>` : ''}</span>
+      <span><span class="chip ${stChipOf(s)}">${esc(s.t)}</span>${s.k === 'doc' || s.k === 'task' ? `<br><span class="tiny warnc">${s.k === 'doc' ? T('check before issuing') : (s.by ? T('issued by another: {n}', {n: esc(s.by)}) : T('already issued'))}</span>` : ''}</span>
       <span style="display:flex;gap:4px"><input class="inp sm" data-nt="drum" data-m="${esc(c.mark)}" value="${esc(x ? x.drum : '')}" placeholder="№"><input class="inp sm" data-nt="drumLen" data-m="${esc(c.mark)}" value="${esc(x ? x.drumLen : '')}" placeholder="${T('m')}" style="max-width:80px"></span>
       <input class="inp sm" data-nt="mats" data-m="${esc(c.mark)}" value="${esc(x ? x.mats : '')}" placeholder="${T('tags 4 pcs, …')}"></div>`; }).join('')}
     ${list.length ? '' : `<div class="small muted" style="padding:10px 0">${T('No lines to show.')}</div>`}
@@ -6500,6 +6588,88 @@ function calAsk() {
 }
 const calBtn = (s, label) => `<button class="btn xls cal" data-act="cal" data-s="${esc(s)}">📅 ${label || T('Calendar of laying')}</button>`;
 
+/* ================================================================ 3.6.0: the cable journal in the form of the cable base of АСЭ
+   Mikhail, 25.12.2026: «a sample of the cable journal as АСЭ keeps it, the cable base. We shall have to make our journals in this form too»;
+   the list of the electrical department, 26.12.2026: «a button to export the journal in the form of ЭСКМ / АСЭ», «one cable base of all our journals».
+   35 columns of the sample of 22.12.2026, one row — one cable. His rules (25.12.2026): the length and the route are by the design; a part of the
+   route outside the trays, in a pipe or in a hose is «по месту»; no group or no coordinates printed in the design — the cell is empty;
+   ZRel, LAdd, SYS are data of ЭСКМ — 0 here. The coordinates, the group, the class and the redundancy stand in the journal of the base
+   (the field ase of a line: read from the sheets of the design), the voltage, ТУ, class and diameter — in its cable reference (cabref).
+   Nothing is invented: what the design does not print stays empty, and the second sheet says what was read only once. */
+const ASE_COLS = [['CABLE LOG', 27, 'l'], ['CABLE MARK', 22, 'l'], ['TYPE', 22, 'l'], ['CROSS-SECTION', 12, 'c'], ['VOLTAGE', 9, 'c'], ['TU', 21, 'l'], ['CLASS', 7, 'c'], ['CABLE NUMBER', 10, 'c'], ['GROUP', 7, 'c'], ['DIAMETER', 9, 'c'],
+  ['FROM KKS', 17, 'l'], ['FROM X', 9, 'c'], ['FROM Y', 9, 'c'], ['FROM Z', 8, 'c'], ['FROM ZRel', 8, 'c'], ['FROM LAdd', 8, 'c'], ['FROM SYS', 7, 'c'], ['FROM BUILDING', 10, 'c'], ['FROM ROOM', 14, 'l'], ['FROM NAME', 30, 'l'], ['FROM NAME ENG', 30, 'l'],
+  ['TO KKS', 17, 'l'], ['TO X', 9, 'c'], ['TO Y', 9, 'c'], ['TO Z', 8, 'c'], ['TO ZRel', 8, 'c'], ['TO LAdd', 8, 'c'], ['TO SYS', 7, 'c'], ['TO BUILDING', 10, 'c'], ['TO ROOM', 14, 'l'], ['TO NAME', 30, 'l'], ['TO NAME ENG', 30, 'l'], ['LENGTH', 8, 'c'], ['REDUNDANCY', 16, 'l'], ['ROUTE', 80, 'l']];
+const ASE_KKS = /^\d{2}[A-Z]{3}\d{2}[0-9A-Z.\-]*$/, ASE_CLASS = {QA1: 1, QA2: 2, QA3: 3, QA4: 4, QNC: 4};
+/* an end of a cable: [KKS, the name in Russian, the name in English] — the journal keeps «KKS name» */
+const aseEnd = (ru, en) => { const a = String(ru || '').trim(), b = String(en || '').trim(), k = a.split(/\s+/)[0] || ''; return ASE_KKS.test(k) ? [k, a.slice(k.length).trim(), b.startsWith(k) ? b.slice(k.length).trim() : b] : ['', a, b]; };
+/* the building of an end: the code printed in the cell of the room — «21URF10R007», «22URR», «11URF (кровля / roof)», «Здание 21URE»; no code printed — empty */
+const aseBld = room => (/(?:^|[^0-9A-Za-z])(\d{2}[A-Z]{3})(?=\d|[^A-Za-z]|$)/.exec(String(room || '').trim()) || [])[1] || '';
+/* a number as the design prints it: 7.0010 stays 7.0010, 0.955 stays 0.955 */
+const aseNum = (s, min) => { const t = String(s ?? '').trim().replace(',', '.').replace(/^[−–]/, '-'); if (!/^-?\d+(\.\d+)?$/.test(t)) return t; const d = Math.max(min || 0, (t.split('.')[1] || '').length); return d ? {v: Number(t), nf: '0.' + '0'.repeat(d)} : Number(t); };
+/* the route by the design: the codes in their order, «по месту» where the line leaves the trays; «;» at the end */
+function aseRoute(c) {
+  const out = [], situ = () => { if (out[out.length - 1] !== 'по месту') out.push('по месту'); };
+  if (c.segs && c.segs.length) { let i = 0; const R = c.route || []; for (const s of c.segs) { const n = Number(s.trays) || 0; if (n) out.push(...R.slice(i, i + n)); else situ(); i += n; if (n && s.prot) situ(); } if (i < R.length) out.push(...R.slice(i)); }
+  else for (const p of routeParts(c) || []) { if ((p.codes || []).length) out.push(...p.codes); else situ(); }
+  return out.length ? out.join(', ') + ';' : '';
+}
+/* one line: the 35 cells and what has to be said about them on the sheet «Проверка» */
+function aseRow(jid, c) {
+  const j = S.journals[jid], key = cabKey(c), ref = (j.cabref || {})[key] || {}, un = ref.un || {}, rec = cabRec(jid, key), p = rec ? rec.repl : {}, a = c.ase || {}, once = [], none = [];
+  const pick = (k, name) => { if (p[k]) return p[k]; if (ref[k]) return ref[k]; if (un[k]) { once.push(name); return un[k]; } none.push(name); return ''; };
+  const tr = String(c.typeRu || c.type || '').trim(), mv = /-(0[.,]\d+|1(?:[.,]0+)?)$/.exec(tr), type = mv ? tr.slice(0, mv.index) : tr;
+  let kv = p.kv || ref.kv || ''; if (!kv && mv) kv = mv[1].replace(',', '.').replace(/\.0+$/, '') + ' kV'; if (!kv && un.kv) { kv = un.kv; once.push('напряжение'); } if (!kv) none.push('напряжение');
+  kv = / V$/.test(kv) ? String(Number(kv.replace(/ V$/, '')) / 1000) : kv.replace(/ kV$/, '');
+  let tu = pick('tu', 'ТУ'); if (tu && /^\d/.test(tu)) tu = 'ТУ ' + tu;
+  let cls = a.cl || ''; if (!cls) { const q = pick('qa', 'класс'); cls = q in ASE_CLASS ? ASE_CLASS[q] : q; } else if (/^\d$/.test(cls)) cls = Number(cls);
+  const dia = un.dia ? (once.push('диаметр'), aseNum(un.dia, 1)) : (none.push('диаметр'), '');
+  const grp = c.group || a.g || ''; if (!grp) none.push('группа');
+  const f = a.f || ['', '', ''], t = a.t || ['', '', '']; if (!a.f) none.push('координаты «откуда»'); if (!a.t) none.push('координаты «куда»'); if ((a.f || a.t) && a.v !== 2) once.push('координаты');
+  const [fk, fn, fe] = aseEnd(c.fromRu || c.from, c.from || c.fromRu), [tk, tn, te] = aseEnd(c.toRu || c.to, c.to || c.toRu), odd = /not in the app format/i.test(String(c.routeNote || '')) ? 'в рабочке часть кодов трассы напечатана не по форме — в графу ROUTE они не вошли, см. рабочку' : '';
+  const z = v => (v === '' ? '' : aseNum(v, 2)), len = lenNum(c.len);
+  return {cells: [jid, c.mark, type, c.size || '', kv === '' ? '' : kv, tu, cls, hasNo(c) ? aseNum(c.no) : '', /^\d+$/.test(grp) ? Number(grp) : grp, dia, fk, z(f[0]), z(f[1]), z(f[2]), a.f ? {v: 0, nf: '0.00'} : '', a.f ? {v: 0, nf: '0.0'} : '', a.f ? '0' : '', aseBld(c.fromRoom), c.fromRoom || '', fn, fe,
+    tk, z(t[0]), z(t[1]), z(t[2]), a.t ? {v: 0, nf: '0.00'} : '', a.t ? {v: 0, nf: '0.0'} : '', a.t ? '0' : '', aseBld(c.toRoom), c.toRoom || '', tn, te, len ?? '', a.rd || '', aseRoute(c)], once, none, odd};
+}
+/* the whole base — «one cable base of all our journals»: unit 1, unit 2, the station buildings, then whatever has no unit */
+function aseAll() {
+  const all = buildingsAll(), U = ['1', '2', '0'], ids = [];
+  for (const u of U) for (const [b, l] of all) if (unitOf(b) === u) ids.push(...l);
+  for (const [b, l] of all) if (!U.includes(unitOf(b))) ids.push(...l);
+  return {k: 'a', ids, name: 'вся_база', title: 'вся база (все журналы)', grp: null};
+}
+async function saveAse(s, el) {
+  const sc = s === 'a:' ? aseAll() : calScope(s); if (!sc.ids.length) { toast(T('No journals here.')); return; }
+  if (el) el.disabled = true;
+  try {
+    const miss = sc.ids.filter(id => !S.journals[id]); if (miss.length && hasBase() && !(navigator.onLine === false && !window.__ikjBase)) { try { await getJournals(miss); } catch (e) { console.warn(e); } }
+    const have = sc.ids.filter(id => S.journals[id]), left = sc.ids.filter(id => !S.journals[id]); if (!have.length) { toast(T('The journals are not loaded to this device.')); return; }
+    const rows = [], chk = [], n = {all: 0, xyz: 0, once: 0, kv: 0, tu: 0, cls: 0, grp: 0, noAse: 0};
+    for (const id of have) { const j = S.journals[id]; let any = false;
+      for (const c of j.cables) { const r = aseRow(id, c); rows.push(r.cells); n.all++; if (c.ase) any = true; if (c.ase && c.ase.f && c.ase.t && [c.ase.f[0], c.ase.f[1], c.ase.t[0], c.ase.t[1]].every(v => String(v ?? '').trim() !== '')) n.xyz++; if (r.cells[4] !== '') n.kv++; if (r.cells[5]) n.tu++; if (r.cells[6] !== '') n.cls++; if (r.cells[8] !== '') n.grp++;
+        if (r.once.length || r.none.length || r.odd) { chk.push([xlsStem(id), hasNo(c) ? c.no : '', c.mark, r.none.join(', '), r.once.join(', '), r.odd]); if (r.once.length) n.once++; } }
+      if (!any) n.noAse++; }
+    const meta = [['Объём / Scope', sc.title], ['Журналов / Journals', `${have.length}${left.length ? `; не загружены на устройство и в файл не вошли: ${left.map(xlsStem).join(', ')}` : ''}`], ['Линий / Lines', String(n.all)],
+      ['Заполнено / Filled', `координаты X и Y обоих концов — ${n.xyz}; группа — ${n.grp}; напряжение — ${n.kv}; ТУ — ${n.tu}; класс — ${n.cls}`], ['Составил / Made by', [myName(), fmtTime(nowIso())].filter(Boolean).join(', ')]];
+    const rules = [['Форма', 'образец кабельной базы АСЭ от 22.12.2026: 35 граф, одна строка — один кабель'], ['CABLE LOG', 'шифр комплекта без номера журнала'], ['LENGTH, ROUTE', 'по проекту (рабочей документации), не по факту. Участок вне полок, в трубе или в металлорукаве — «по месту»'],
+      ['FROM / TO X, Y, Z', 'координаты концов, как напечатаны на листе журнала рабочки. В рабочке клетка пустая — здесь пусто'], ['ZRel, LAdd, SYS', 'данные ЭСКМ; у нас 0'], ['GROUP', 'графа «Группа» журнала рабочки; графы нет — пусто'],
+      ['VOLTAGE, TU, DIAMETER', 'по спецификации комплекта. В образце АСЭ напряжение записано «0.66/-»; что стоит после косой черты, нам не известно — здесь только число, кВ'],
+      ['CLASS', 'класс безопасности: графа журнала, если она есть; иначе по спецификации (категория QA2 — 2, QA3 — 3, QNC — 4)'], ['REDUNDANCY', 'графа «Индекс взаиморезервирования» или пометка «Рез. с п.» журнала рабочки, как напечатано'],
+      ['Пустая клетка', 'в рабочке этого нет или оно ещё не перенесено в базу; ничего не додумано'], ['Лист «Проверка»', 'по каждой линии: чего нет и что прочитано с листа один раз, без второй сверки'], ['Программа', `IKJ Field ${APP_VERSION}`]];
+    const sheets = [{plain: 1, name: 'Cable base', title: '', fileTitle: 'КЖ в форме базы АСЭ ' + sc.title, cols: ASE_COLS, rows},
+      {name: 'Проверка', title: 'ЧЕГО НЕТ И ЧТО ПРОЧИТАНО ОДИН РАЗ — ' + sc.title, meta, cols: [['Журнал', 24, 'l'], ['№ по КЖ', 9, 'c'], ['Монтажная марка', 24, 'l'], ['Нет данных', 40, 'l'], ['Прочитано один раз, не сверено', 34, 'l'], ['Замечание', 46, 'l']], rows: chk, foot: []},
+      {name: 'Пояснения', title: 'КАК ЗАПОЛНЕНЫ ГРАФЫ', meta: [], cols: [['Графа', 24, 'l'], ['Как заполнена', 110, 'l']], rows: rules, foot: []}];
+    const {blob} = await IKJX.tableXlsx(sheets); downloadBlob(blob, `IKJ_КЖ_форма_АСЭ_${sc.name.replace(/[\\/:*?"<>|\s]+/g, '_')}_${todayStr()}.xlsx`);
+    toast(T('The journal in the form of the ASE base is saved to Downloads: {n}.', {n: lines(n.all)}) + (left.length ? ' ' + T('Journals not loaded: {n}.', {n: left.length}) : ''));
+  } catch (e) { console.error(e); toast(T('Could not make the Excel: {e}', {e: esc((e && e.message) || String(e))})); }
+  finally { if (el) el.disabled = false; }
+}
+function aseAsk() {
+  const us = calUnits(); if (!us.length) { toast(T('No journals here.')); return; }
+  openSheet(`<div class="sh-title"><div class="big">${T('Journal in the form of the ASE base')}</div><div class="small muted">${T('All the lines of a unit, or of the whole base, as one table of 35 columns, as ASE keeps its cable base. By a building or a journal — the button stands on the screen of the building and of the journal.')}</div></div>
+    <button class="btn xls" data-sact="u" data-u="*">🗄 ${T('The whole base — all the journals')}</button>${us.map(u => `<button class="btn xls" data-sact="u" data-u="${u}">🗄 ${T(UNITS[u])}</button>`).join('')}<button class="btn ghost" data-sact="close">${T('Cancel')}</button>`, async (act, ds) => { if (act !== 'u') return; closeSheet(); toast(T('Loading the journals and making the table…')); await saveAse(ds.u === '*' ? 'a:' : 'u:' + ds.u); });
+}
+const aseBtn = (s, label) => `<button class="btn xls ase" data-act="ase" data-s="${esc(s)}">🗄 ${label || T('In the form of the ASE base')}</button>`;
+
 /* ---------------------------------------------------------------- a line without trays: a duct or a steel structure along the routes
    The codes of such a line are routes, not trays (Mikhail, 26.12.2026): the card says «route». */
 const noTray = c => { const ps = c && !(c.segs && c.segs.length) ? routeParts(c) : null; return !!ps && ps.some(p => (p.codes || []).length) && !ps.some(p => p.k === 't' && !p.noTier); };
@@ -6571,10 +6741,11 @@ function cabInfoRow(t) {
   return {to: '', due: '', by: t.issuedBy || '', at: t.issuedAt || '', n: ls.length, m: Math.round(m * 100) / 100, marks: ls.slice(0, 120).map(c => (hasNo(c) ? c.no + ' ' : '') + c.mark).join(', '), ops: r.to ? 'замена кабеля' : 'сведения о кабеле', note};
 }
 function openCab(jid, key) {
-  const j = S.journals[jid], c0 = j.cables.find(c => cabKey(c) === key); if (!c0) return; const rec = cabRec(jid, key), r = rec ? rec.repl : {}, to = r.to || null, can = canIssue(), ro = can ? '' : 'disabled';
+  const j = S.journals[jid], c0 = j.cables.find(c => cabKey(c) === key); if (!c0) return; const rec = cabRec(jid, key), r = rec ? rec.repl : {}, to = r.to || null, can = canIssue(), ro = can ? '' : 'disabled', ref = (j.cabref || {})[key] || {}, un = ref.un || {}, pre = k => r[k] || ref[k] || un[k] || '', sug = [['kv', 'Voltage'], ['tu', 'TU'], ['qa', 'Category (QA)'], ['item', 'Item of the specification']].filter(([k]) => !r[k] && !ref[k] && un[k]);
   const inp = (id, label, v, ph, w2) => `<div class="${w2 ? 'w2' : ''}"><label for="${id}">${label}</label><input class="inp sm" id="${id}" value="${esc(v || '')}" placeholder="${esc(ph || '')}" autocomplete="off" ${ro}></div>`;
   openSheet(`<div class="sh-title"><div class="small muted">${T('Cable by the design')}</div><div class="big">${esc(tx(c0, 'type'))} ${esc(c0.size || '')}</div></div>
-    <div class="fgrid">${inp('cbKv', T('Voltage'), r.kv, '0.66 kV')}${inp('cbQa', T('Category (QA)'), r.qa, 'QA3')}${inp('cbTu', T('TU'), r.tu, '16.К71-310-2001', true)}${inp('cbItem', T('Item of the specification'), r.item, T('e.g. 1 — or the whole text'), true)}</div>
+    <div class="fgrid">${inp('cbKv', T('Voltage'), pre('kv'), '0.66 kV')}${inp('cbQa', T('Category (QA)'), pre('qa'), 'QA3')}${inp('cbTu', T('TU'), pre('tu'), '16.К71-310-2001', true)}${inp('cbItem', T('Item of the specification'), pre('item'), T('e.g. 1 — or the whole text'), true)}</div>
+    ${ref.src || sug.length ? `<div class="small ${sug.length ? 'warnc' : 'muted'}" id="cbRef" style="margin:6px 2px 0">${ref.src ? T('According to: {s}.', {s: esc(ref.src)}) : ''}${sug.length ? ' ' + T('Read once, not checked: {f}. Compare with the sheet of the specification and save.', {f: sug.map(x => T(x[1])).join(', ')}) : ''}</div>` : ''}
     <label class="chk" style="margin:10px 0 6px"><input type="checkbox" id="cbOn" ${to ? 'checked' : ''} ${ro}> <b>${T('A replacement is agreed: another cable is laid')}</b></label>
     <div id="cbTo" class="${to ? '' : 'hidden'}"><div class="fgrid">${inp('cbTy', T('Laid cable: type (Russian)'), to ? to.typeRu || to.type : c0.typeRu || c0.type)}${inp('cbTe', T('Laid cable: type (English)'), to ? to.type : c0.type || c0.typeRu)}${inp('cbSz', T('Size'), to ? to.size : c0.size)}${inp('cbKv2', T('Voltage'), to && to.kv, '250 V')}
       ${inp('cbTu2', T('TU'), to && to.tu, '', true)}${inp('cbQa2', T('Category (QA)'), to && to.qa)}${inp('cbMk', T('Only these lines (cable Nos.), empty — all with this cable'), to && (r.marks || []).length ? r.marks.map(m => { const c = S.idx[jid].byMark.get(m); return c && hasNo(c) ? c.no : m; }).join(', ') : '', '7.0001, 7.0002')}
@@ -6598,7 +6769,8 @@ function factRow(jid, c) {
 }
 
 /* ---- the screen «Forms» */
-const fmAuto = (jid, c, rc, set) => { if (!rc || rc.closed) return false; const dc = docOf(jid, c.mark); return !(set === 'pnr' && dc && dc.p) && (isLaid(rc) || !!dc); };
+const fmHint = (jid, f) => { const u = ((S.journals[jid].cabref || {})[f.key] || {}).un || {}; return !f.to && ['kv', 'tu', 'qa'].some(k => !f[k] && u[k]); };      /* 3.5.2 */
+const fmAuto = (jid, c, rc, set) => { if (!rc || rc.closed) return false; const dc = docOf(jid, c.mark); return !(set === 'pnr' && dc && (dc.p || dc.f)) && (isLaid(rc) || !!dc); };
 function fmState(jid) {
   if (!S.ui.fm || S.ui.fm.jid !== jid) {
     const m = (S.settings.fm || {})[jid] || {}, d = todayStr(), j = S.journals[jid], R = S.results[jid].cables, sel = {};
@@ -6621,14 +6793,14 @@ function viewForms(jid) {
       <label class="chk"><input type="radio" name="fmSet" value="full" ${st.set === 'full' ? 'checked' : ''}> <b>${T('For the hand-over')}</b>: F-2, F-3, F-31A ${T('and the IKJ')}</label></div>
     <div class="card"><div class="lbl">${T('Lines')} · <span id="fmN">${T('selected {n}', {n: L.length})}, ${fmtLen(tot)} ${T('m')}</span></div>
       <div class="ntsum small"><button class="btn sm" data-act="fmPick" data-p="laid">${T('All laid, not handed over')}</button><button class="btn sm" data-act="fmPick" data-p="none">${T('Untick all')}</button>${tasks.length ? `<select class="inp sm" id="fmTask" style="max-width:260px"><option value="">${T('the lines of a task…')}</option>${tasks.map(t => `<option value="${esc(t.id)}">${esc(fmtDate(t.due))} · ${esc(t.assignee || '')} · ${t.items.length}</option>`).join('')}</select>` : ''}
-        <label class="chk inl" style="margin:0 0 0 6px"><input type="checkbox" id="fmAll" ${st.all ? 'checked' : ''}> ${T('show all the lines')}</label></div>${(k => k ? `<div class="small muted" id="fmPnr" style="margin:0 2px 8px">${T('Not ticked by themselves: {n} — by the documents they are already handed over for commissioning.', {n: lines(k)})}</div>` : '')(st.set === 'pnr' ? j.cables.filter(c => { const dc = docOf(jid, c.mark); return dc && dc.p && !R[c.mark].closed && !st.sel[c.mark]; }).length : 0)}
+        <label class="chk inl" style="margin:0 0 0 6px"><input type="checkbox" id="fmAll" ${st.all ? 'checked' : ''}> ${T('show all the lines')}</label></div>${(k => k ? `<div class="small muted" id="fmPnr" style="margin:0 2px 8px">${T('Not ticked by themselves: {n} — by the documents they are already handed over for commissioning or by F-2.', {n: lines(k)})}</div>` : '')(st.set === 'pnr' ? j.cables.filter(c => { const dc = docOf(jid, c.mark); return dc && (dc.p || dc.f) && !R[c.mark].closed && !st.sel[c.mark]; }).length : 0)}
       <input class="search mono" id="fmQ" value="${esc(st.q)}" placeholder="${T('Cable No. or mark, e.g. 4.0012')}" autocomplete="off">
       ${list.map(({c, s}) => { const f = factOf(jid, c); return `<div class="ntrow n3 ${st.sel[c.mark] ? '' : 'off'}"><input type="checkbox" data-fm="sel" data-m="${esc(c.mark)}" ${st.sel[c.mark] ? 'checked' : ''}>
         <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')}</span>${f.to ? `<br><span class="tiny blue">${T('As laid')}: ${esc(f.ru)} ${esc(f.size)}${f.kv ? ', ' + esc(kvRu(f.kv)) : ''}</span>` : ''}</span>
-        <span><span class="chip ${ST_CHIP[s.k]}">${esc(s.t)}</span></span></div>`; }).join('')}${list.length ? '' : `<div class="small muted" style="padding:10px 0">${T('No lines to show.')}</div>`}</div>
+        <span><span class="chip ${stChipOf(s)}">${esc(s.t)}</span></span></div>`; }).join('')}${list.length ? '' : `<div class="small muted" style="padding:10px 0">${T('No lines to show.')}</div>`}</div>
     <div class="card"><div class="lbl">${T('Cables of these lines')}</div><div class="small muted" style="margin:0 2px 8px">${T('Voltage, TU and category go into F-2 and F-31A; an agreed replacement — into F-3. Filled in once for a cable of the journal.')}</div>
       ${G.map(g => `<button class="prow" data-act="fmCab" data-k="${esc(g.f.key)}"><span><b>${esc(tx(g.c, 'type'))} ${esc(g.c.size || '')}</b>${g.f.to ? ` <span class="chip blue">${T('replaced')}</span>` : ''}<br><span class="small muted">${lines(g.n)}, ${fmtLen(Math.round(g.len * 100) / 100)} ${T('m')}</span></span>
-        <span class="small ${g.f.kv && g.f.tu && g.f.qa ? 'muted' : 'warnc'}">${g.f.to ? `${T('As laid')}: ${esc(g.f.ru)} ${esc(g.f.size)}<br>` : ''}${[g.f.kv ? kvRu(g.f.kv) : '', g.f.tu ? 'ТУ ' + esc(g.f.tu) : '', esc(g.f.qa)].filter(Boolean).join(', ') || T('voltage, TU, category are not filled in')}</span></button>`).join('') || `<div class="small muted">${T('Choose the lines.')}</div>`}</div>
+        <span class="small ${g.f.kv && g.f.tu && g.f.qa ? 'muted' : 'warnc'}">${g.f.to ? `${T('As laid')}: ${esc(g.f.ru)} ${esc(g.f.size)}<br>` : ''}${[g.f.kv ? kvRu(g.f.kv) : '', g.f.tu ? 'ТУ ' + esc(g.f.tu) : '', esc(g.f.qa)].filter(Boolean).join(', ') || T('voltage, TU, category are not filled in')}${fmHint(jid, g.f) ? `<br>${T('there is a hint from the specification — open, check and save')}` : ''}</span></button>`).join('') || `<div class="small muted">${T('Choose the lines.')}</div>`}</div>
     <div class="card"><div class="lbl">${T('The head of the forms')}</div><div class="fgrid">${inp('fmStage', T('Stage'), st.stage, 'ST01')}${inp('fmDate', T('Date of the act'), st.date)}
       ${inp('fmWEn', T('The works, as in the key (English)'), st.wEn, '', true)}${inp('fmWRu', T('The works, as in the key (Russian)'), st.wRu, '', true)}${inp('fmPpr', T('Work execution plan (ППР), number'), st.ppr, 'RPR.0503.…', true)}
       ${inp('fmREn', T('Responsible for laying (English)'), st.rEn, 'Zyuskin A.N.')}${inp('fmRRu', T('Responsible for laying (Russian)'), st.rRu, 'Зюськин А.Н.')}</div>
@@ -6773,8 +6945,9 @@ async function saveTaskChk(id) {
    and the keys of the building with what the documents in the base say about them. Nothing is counted that is not in the data. */
 const lineSrc = (jid, c, rc) => {
   const j = S.journals[jid], D = izDocJ(j, c), l = opRec(rc, 'lay'), dc = docOf(jid, c.mark), by = (rc && rc.by) || (l && l.by) || '', lby = (l && l.by) || (rc && rc.by) || '';      /* who has marked the laying, not who touched the line last */
-  if (rc.closed && (izKept(rc) || isIz(rc)) && D) return ['сдана', 'документ: ' + (D.nf ? `${D.ks || 'КС'} сдан, ИКЖ в базе нет` : `подписанный ИКЖ ${D.k || ''}${D.d ? ' от ' + fmtDate(D.d) : ''}`) + (D.ks && !D.nf ? `, ${D.ks}` : '') + (D.reg ? `, рег. № ${D.reg}` : ''), 'документ'];
-  if (rc.closed) return ['сдана', 'отметка в программе' + (by ? ': ' + by : '') + (rc.closedAt ? ', ' + fmtDate(localDay(rc.closedAt)) : ''), 'отметка'];
+  if (rc.closed && (izKept(rc) || isIz(rc)) && D) return [!D.ok && !D.nf ? (dc && dc.f ? 'сдана по F-2 и ИКЖ' : 'сдана по ИКЖ') : 'сдана, ключ закрыт', 'документ: ' + (D.nf ? `${D.ks || 'КС'} сдан, ИКЖ в базе нет` : `подписанный ИКЖ ${D.k || ''}${D.d ? ' от ' + fmtDate(D.d) : ''}`) + (D.ks && !D.nf ? `, ${D.ks}${D.ok ? ' сдана' : ' не сдана — ключ не закрыт'}` : !D.ks && !D.nf ? ', КС не указана' : '') + (D.reg ? `, рег. № ${D.reg}` : '') + (D.out ? `, письмо ${D.out}` : '') + (!D.ok && !D.nf && dc && dc.f ? '; ' + dc.fs : ''), 'документ'];
+  if (rc.closed) return ['сдана, документа нет', 'отметка в программе' + (by ? ': ' + by : '') + (rc.closedAt ? ', ' + fmtDate(localDay(rc.closedAt)) : '') + '; документа о сдаче в базе нет', 'отметка'];
+  if (dc && dc.f) return [dc.f === 2 ? 'сдана по F-2, условно' : 'сдана по F-2', 'документ: ' + dc.fs + (isLaid(rc) ? '; прокладка отмечена в программе' + (lby ? ': ' + lby : '') : '; отметки о прокладке в программе нет'), 'документ'];
   if (dc && dc.p) return ['сдана под ПНР', 'документ: ' + dc.ps + (isLaid(rc) ? '; прокладка отмечена в программе' + (lby ? ': ' + lby : '') : '; отметки о прокладке в программе нет'), 'документ'];
   if (isLaid(rc)) return ['проложена', 'отметка в программе' + (lby ? ': ' + lby : '') + (dc && dc.s ? '; в документах: ' + dc.s : ''), 'отметка'];
   if (dc) return ['проложена', 'документ: ' + (dc.s || ''), 'документ'];
@@ -6787,24 +6960,27 @@ async function saveStatusCheck(b, el) {
     const miss = ids.filter(id => !S.journals[id]); if (miss.length && hasBase() && !(navigator.onLine === false && !window.__ikjBase)) { try { await getJournals(miss); } catch (e) { console.warn(e); } }
     const have = ids.filter(id => S.journals[id]), left = ids.filter(id => !S.journals[id]), rows = [], sum = [];
     for (const id of have) {
-      const j = S.journals[id], R = S.results[id].cables, n = {all: 0, dd: 0, dm: 0, pd: 0, lm: 0, ld: 0, no: 0};
+      const j = S.journals[id], R = S.results[id].cables, n = {all: 0, dd: 0, dm: 0, k0: 0, fi: 0, fd: 0, pd: 0, lm: 0, ld: 0, no: 0};
       for (const c of j.cables) {
         const rc = R[c.mark], [st, src, kind] = lineSrc(id, c, rc), cn = opRec(rc, 'conn'), f = factOf(id, c);
-        n.all++; n[st === 'сдана под ПНР' ? 'pd' : st === 'сдана' ? (kind === 'документ' ? 'dd' : 'dm') : st === 'проложена' ? (kind === 'документ' ? 'ld' : 'lm') : 'no']++;
+        n.all++; n[st === 'сдана под ПНР' ? 'pd' : st === 'сдана по F-2 и ИКЖ' ? 'fi' : st.startsWith('сдана по F-2') ? 'fd' : st === 'сдана по ИКЖ' ? 'k0' : st === 'сдана, ключ закрыт' ? 'dd' : st === 'сдана, документа нет' ? 'dm' : st === 'проложена' ? (kind === 'документ' ? 'ld' : 'lm') : 'no']++;
         rows.push([b, xlsStem(id), hasNo(c) ? c.no : '', c.mark, `${c.typeRu || c.type || ''} ${c.size || ''}`.trim() + (f.to ? `\nпо факту: ${f.ru} ${f.size}` : ''), lenNum(c.len) ?? '', st, src, fmtDate(layDate(id, c.mark, rc).d || (docOf(id, c.mark) || {}).d || ''),
                    cn ? (cn.st === 'done' ? 'да' : cn.sd === 'a' ? 'только «откуда»' : cn.sd === 'b' ? 'только «куда»' : 'частично') + (cn.date ? ', ' + fmtDate(cn.date) : '') : '', '', '']);
       }
-      sum.push([xlsStem(id), secNameOf(id), ksBase(id), n.all, n.dd, n.dm, n.pd, n.lm, n.ld, n.no]);
+      sum.push([xlsStem(id), secNameOf(id), ksBase(id), n.all, n.dd, n.k0, n.fi, n.fd, n.pd, n.dm, n.lm, n.ld, n.no]);
     }
     const T0 = (k) => sum.reduce((s, r) => s + r[k], 0), meta = [['Здание / Building', `${b}${bldName(b) ? ' — ' + bldName(b) : ''}`], ['Журналов / Journals', `${have.length}${left.length ? `; не загружены на устройство и в сверку не вошли: ${left.map(xlsStem).join(', ')}` : ''}`],
-      ['Откуда статусы / Source', 'из документов: подписанные ИКЖ и сданные КС (внесены в базу 24.12.2026), F-31A и чек-лист ЭМО (25.12.2026), «сдана под ПНР» — F-31A в актах РПК по нашей базе от 17.11.2026 (внесены 26.12.2026); остальное — отметки людей в программе'],
+      ['Откуда статусы / Source', 'из документов: подписанные ИКЖ и сданные КС (внесены в базу 24.12.2026), F-31A и чек-лист ЭМО (25.12.2026), «сдана под ПНР» — F-31A в актах РПК, «сдана по F-2» — F-2 в актах РПК при несданной КС (по нашей базе от 17.11.2026, внесены 26.12.2026); «сдана, ключ закрыт» — ИД по КС сдана (ДСС); «сдана по ИКЖ» — линия в подписанном ИКЖ, ключ ещё не закрыт; «сдана, документа нет» и остальное — отметки людей в программе'],
       ['Что сделать / To do', 'Статусы «из документов» людьми ещё не сверены. Сверьте линию с бумагой и впишите в графу «Сверено»: да — или нет и что не так. Файл верните тому, кто ведёт базу.'], ['Составил / Made by', [myName(), fmtTime(nowIso())].filter(Boolean).join(', ')]];
     const sheets = [{name: 'Сверка статусов', title: 'СВЕРКА СТАТУСОВ ЛИНИЙ / CHECK OF THE LINE STATUSES — ' + b, fileTitle: 'Сверка статусов ' + b, meta,
       cols: [['Здание\nBuilding', 9, 'c'], ['Журнал\nJournal', 24, 'l'], ['№ по КЖ\nCable No.', 9, 'c'], ['Монтажная марка\nMark', 22, 'l'], ['Кабель\nCable', 26, 'l'], ['Длина по РД, м\nDesign length, m', 9, 'c'], ['Статус в программе\nStatus', 14, 'c'],
              ['Откуда статус\nSource of the status', 52, 'l'], ['Дата прокладки\nDate of laying', 12, 'c'], ['Подключена\nConnected', 16, 'c'], ['Сверено: да / нет\nChecked', 12, 'c'], ['Замечание\nRemark', 30, 'l']], rows, foot: [`IKJ Field ${APP_VERSION}`]},
       {name: 'Итог', title: 'ИТОГ ПО ЖУРНАЛАМ / TOTALS — ' + b, meta: [['Важно / Note', 'числа — на момент выгрузки, по журналам, загруженным на это устройство']],
-       cols: [['Журнал\nJournal', 24, 'l'], ['Раздел\nSection', 30, 'l'], ['КС\nKS', 16, 'l'], ['Линий\nLines', 8, 'c'], ['Сдана: документ\nHanded over: document', 12, 'c'], ['Сдана: отметка\nHanded over: mark', 12, 'c'], ['Сдана под ПНР: документ\nHanded over for commissioning: document', 14, 'c'], ['Проложена: отметка\nLaid: mark', 12, 'c'], ['Проложена: документ\nLaid: document', 12, 'c'], ['Не проложена\nNot laid', 10, 'c']],
-       rows: sum.concat([['ИТОГО', '', '', T0(3), T0(4), T0(5), T0(6), T0(7), T0(8), T0(9)]]), foot: []}];
+       cols: [['Журнал\nJournal', 24, 'l'], ['Раздел\nSection', 30, 'l'], ['КС\nKS', 16, 'l'], ['Линий\nLines', 8, 'c'], ['Сдана, ключ закрыт\nHanded over, key closed', 12, 'c'], ['Сдана по ИКЖ\nHanded over by IKJ', 12, 'c'], ['Сдана по F-2 и ИКЖ\nHanded over by F-2 and IKJ', 12, 'c'], ['Сдана по F-2\nHanded over by F-2', 12, 'c'], ['Сдана под ПНР\nHanded over for commissioning', 12, 'c'], ['Сдана, документа нет\nHanded over, no document', 12, 'c'], ['Проложена: отметка\nLaid: mark', 12, 'c'], ['Проложена: документ\nLaid: document', 12, 'c'], ['Не проложена\nNot laid', 10, 'c']],
+       rows: sum.concat([['ИТОГО', '', '', T0(3), T0(4), T0(5), T0(6), T0(7), T0(8), T0(9), T0(10), T0(11), T0(12)]]), foot: []},
+      {name: 'Ключи', title: 'КЛЮЧ НЕ ЗАКРЫТ, А ЛИНИИ СДАНЫ / KEY NOT CLOSED, LINES HANDED OVER — ' + b, meta: [['Что это / What', 'ключи (КС), по которым линии сданы документом — подписанным ИКЖ или F-2 в акте РПК, — а ИД по самому ключу не сдана. Смотреть: входной контроль, подключение, новая ревизия рабочки'], ['Важно / Note', 'по журналам, загруженным на это устройство; у линий по F-2 названы несданные ключи журнала']],
+       cols: [['Журнал\nJournal', 24, 'l'], ['КС\nKS', 18, 'l'], ['Чем сданы линии\nHanded over by', 16, 'c'], ['Линий сдано\nLines handed over', 10, 'c'], ['Линий в журнале\nLines in the journal', 10, 'c'], ['Документ\nDocument', 44, 'l'], ['Письмо\nLetter', 14, 'c']],
+       rows: ksWatch(have).map(w => [xlsStem(w.id), w.ks || 'не указана', w.how === 'ikj' ? 'по ИКЖ' : 'по F-2', w.n, w.all, w.docRu, w.out]), foot: []}];
     const {blob} = await IKJX.tableXlsx(sheets); downloadBlob(blob, `IKJ_Сверка_статусов_${(b || 'прочее').replace(/[\\/:*?"<>|\s]+/g, '_')}_${todayStr()}.xlsx`);
     toast(T('The check of the statuses is saved to Downloads: {n}.', {n: lines(rows.length)}) + (left.length ? ' ' + T('Journals not loaded: {n}.', {n: left.length}) : ''));
   } catch (e) { console.error(e); toast(T('Could not make the Excel: {e}', {e: esc((e && e.message) || String(e))})); }
@@ -6814,12 +6990,13 @@ async function saveStatusCheck(b, el) {
 const ksOf = jid => { const j = S.journals[jid]; return (metaOf(jid).ks || []).map(([ks, kind]) => ({ks, kind, D: j ? (j.iz || []).find(d => d.ks === ks && d.ok) || null : null, known: !!j})); };
 function ksCard(b, ids) {
   const all = ids.flatMap(id => ksOf(id).map(x => Object.assign(x, {id}))); if (!all.length) return '';
-  const done = all.filter(x => x.D).length, unk = all.filter(x => !x.known).length;
+  const done = all.filter(x => x.D).length, unk = all.filter(x => !x.known).length, W = ksWatch(ids);
   const row = id => { const L = ksOf(id); if (!L.length) return ''; const j = S.journals[id], s = j ? jstat(id) : null; let laidM = 0, allM = 0; if (j) for (const c of j.cables) { const n = lenNum(c.len) || 0, rc = S.results[id].cables[c.mark]; allM += n; if (isLaid(rc) || docOf(id, c.mark)) laidM += n; }
     return `<tr><td class="mk3">${esc(codeOf(id))}</td><td>${L.map(x => `<span class="chip ${x.D ? 'closed' : x.known ? '' : 'off'}" title="${esc(x.D ? `${T('handed over')}${x.D.reg ? ', ' + T('reg. No.') + ' ' + x.D.reg : ''}${x.D.d ? ', ' + fmtDate(x.D.d) : ''}` : x.known ? T('no document of the hand-over in the base') : T('journal not loaded'))}">${esc(x.ks)}${x.kind === 'l' ? ' · ' + T('laying_') : x.kind === 'c' ? ' · ' + T('connection_') : ''}${x.D ? ' ✓' : ''}</span>`).join(' ')}</td>
       <td class="r nw" data-l="${T('Laid in all, m')}">${j ? `${fmtLen(Math.round(laidM))} / ${fmtLen(Math.round(allM))} ${T('m')}${allM ? ` · ${Math.round(laidM / allM * 100)}%` : ''}` : '—'}</td><td class="r nw" data-l="${T('Connected')}">${s ? `${s.conn} / ${s.cables}` : '—'}</td></tr>`; };
   return `<div class="card kscard"><div class="lbl">${T('Keys of the building')} · <span class="chip prog">${T('trial')}</span></div>
     <div class="small" style="margin:0 2px 8px"><b>${T('{n} keys', {n: all.length})}</b> · ${T('handed over by the documents: {n}', {n: done})}${unk ? ` · ${T('journal not loaded: {n}', {n: unk})}` : ''}</div>
+    ${W.length ? `<div class="warnbox kswatch small"><b>${T('Key not closed, lines handed over: {n}', {n: W.length})}</b>${W.map(w => `<div><b>${esc(w.ks || T('KS not named'))}</b> · ${esc(codeOf(w.id))} — ${T(w.how === 'ikj' ? 'by IKJ {a} of {b}' : 'by F-2 {a} of {b}', {a: w.n, b: w.all})}${w.doc ? ` · <span class="muted">${esc(w.doc)}${w.out ? ', ' + T('letter {o}', {o: esc(w.out)}) : ''}</span>` : ''}</div>`).join('')}</div>` : ''}
     <div class="kswrap"><table class="kst"><thead><tr><th>${T('Section_')}</th><th>${T('KS')}</th><th class="r">${T('Laid in all, m')}</th><th class="r">${T('Connected')}</th></tr></thead><tbody>${ids.map(row).join('')}</tbody></table></div>
     <div class="tiny muted" style="margin-top:8px">${T('«✓» — the key is handed over by the signed IKJ and the handed-over КС that are in the base. One copy or five copies — no data. The metres and the connections are by the marks and the documents of laying.')}</div>
     <button class="btn xls" data-act="stChk" data-b="${esc(b)}" style="margin-top:10px">📋 ${T('Check of the statuses (Excel)')}</button></div>`;
@@ -7208,7 +7385,9 @@ const onAct = async ev => {
     case 'fmIkj': el.disabled = true; await saveFormsIkj(); el.disabled = false; break;
     case 'taskChk': await saveTaskChk(el.dataset.id); break;
     case 'stChk': await saveStatusCheck(el.dataset.b, el); break;
-    case 'calAsk': calAsk(); break;      /* 3.3.0: the task goes out as a small cable journal */
+    case 'calAsk': calAsk(); break;
+    case 'aseAsk': aseAsk(); break;
+    case 'ase': await saveAse(el.dataset.s, el); break;      /* 3.3.0: the task goes out as a small cable journal */
     case 'taskXls': await saveTaskXls(el.dataset.id); break;
     case 'taskFile': saveTaskFile(el.dataset.id); break;
     case 'delTask': {
