@@ -418,7 +418,7 @@ textarea.inp{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.7.0';
+const APP_VERSION = '3.7.1';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -874,6 +874,14 @@ Object.assign(RU, {
   "In a task till {d}": "В задании до {d}", "{n} segments": "участков: {n}",
   "The task is saved as Excel to Downloads.": "Задание сохранено в «Загрузки» как Excel.", "Could not make the Excel: {e}": "Excel не получился: {e}",
   "Task as Excel (cable journal)": "Задание в Excel (мини-КЖ)", "Task file for a phone": "Файл задания для телефона"
+});
+/* 3.7.1: часть журнала в форме базы АСЭ */
+Object.assign(RU, {
+  "Full table": "Полная", "Partial table": "Частичная", "lin.": "лин.", "choose lines": "выбрать линии", "ticked now: {n}": "сейчас отмечено: {n}",
+  "Full — every line of the journal. Partial — you tick the lines on the next screen, and only they go into the table. The ticks are the same as for the partial IKJ. The file is saved to Downloads.": "Полная — все линии журнала. Частичная — отметите линии на следующем экране, и в таблицу пойдут только они. Галочки те же, что у частичного ИКЖ. Файл сохранится в «Загрузки».",
+  "Part of the journal in the ASE form": "Часть журнала в форме базы АСЭ",
+  "Tick the lines for the table. Only they go into the file in the form of the ASE base, in the order of the journal. The ticks are kept on this device and are the same as for the partial IKJ.": "Отметьте линии для таблицы. В файл в форме базы АСЭ пойдут только они, в порядке журнала. Галочки хранятся на этом устройстве и те же, что у частичного ИКЖ.",
+  "In the form of the ASE base — {n}": "В форме базы АСЭ — {n}", "No lines are ticked.": "Линии не отмечены."
 });
 /* 3.7.0: заявка с паролем, вход по фамилии и имени, ссылка доступа, инженер, входной контроль */
 Object.assign(RU, {
@@ -3795,20 +3803,20 @@ function xpRows(j, st, closed) {
     <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${closed.get(c.mark) ? ' ' + hoChip(j.id, c) : ''}${c.act ? ` <span class="chip blue">${esc(c.act)}</span>` : ''}<br>
     <span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span></span></label>`; }).join('');
 }
-function viewXPart(jid, src) {
-  const j = S.journals[jid], st = xpState(jid, src), closed = xpClosed(jid, src);
-  setHeader({title: T('Partial IKJ'), sub: jid, back: src === null ? rJ(jid) : '#/r'});
+function viewXPart(jid, src, ase) {      /* 3.7.1: ase — the same screen and the same ticks for a part of the journal in the form of the ASE base */
+  const j = S.journals[jid], st = xpState(jid, src), closed = xpClosed(jid, src); st.ase = !!ase && src === null;
+  setHeader({title: st.ase ? T('Part of the journal in the ASE form') : T('Partial IKJ'), sub: jid, back: src === null ? rJ(jid) : '#/r'});
   const fl = xpFilters(j, closed);
   if (!fl.some(x => x[0] === st.f)) st.f = 'all';
   view.innerHTML = `<div class="card">
-    <div class="small muted" style="margin:0 2px 10px">${T('Tick the cables for this IKJ. Only they go into the file: rows one after another, ИТОГО over them. The ticks are kept on this device. File: {f}', {f: `<b class="mono" id="xpFile">${esc(xlsStem(jid))}_ИКЖ_part${xpNextN(jid)}_…xlsx</b>`})}</div>
+    <div class="small muted" style="margin:0 2px 10px">${st.ase ? T('Tick the lines for the table. Only they go into the file in the form of the ASE base, in the order of the journal. The ticks are kept on this device and are the same as for the partial IKJ.') : T('Tick the cables for this IKJ. Only they go into the file: rows one after another, ИТОГО over them. The ticks are kept on this device. File: {f}', {f: `<b class="mono" id="xpFile">${esc(xlsStem(jid))}_ИКЖ_part${xpNextN(jid)}_…xlsx</b>`})}</div>
     <select class="inp sm" id="xpF">${fl.map(([k, l, n]) => `<option value="${esc(k)}" ${k === st.f ? 'selected' : ''}>${esc(l)} (${n})</option>`).join('')}</select>
     <input class="search mono" id="xpQ" value="${esc(st.q)}" placeholder="${T('Cable No. or mark, e.g. 4.0012')}" autocomplete="off">
     <div class="grid3"><button class="btn" data-act="xpAdd">${T('Tick shown')}</button><button class="btn" data-act="xpDel">${T('Untick shown')}</button><button class="btn" data-act="xpClr">${T('Untick all')}</button></div>
-    ${walkBox()}<div id="xpCk"></div>
+    ${st.ase ? '' : walkBox() + '<div id="xpCk"></div>'}
   </div>
   <div class="card"><div class="lbl" id="xpSum"></div><div id="xpList">${xpRows(j, st, closed)}</div></div>
-  <div class="xpbar"><button class="btn primary big" data-act="xpGo" id="xpGo"></button></div>`;
+  <div class="xpbar">${st.ase ? '<button class="btn primary big" data-act="xpAse" id="xpAse"></button>' : '<button class="btn primary big" data-act="xpGo" id="xpGo"></button>'}</div>`;
   xpUpd();
   $('#xpQ').oninput = e => { st.q = e.target.value; $('#xpList').innerHTML = xpRows(j, st, closed); };
   $('#xpF').onchange = e => { st.f = e.target.value; $('#xpList').innerHTML = xpRows(j, st, closed); };
@@ -3818,6 +3826,7 @@ function xpUpd() {
   const j = S.journals[st.jid], cs = j.cables.filter(c => st.sel.has(c.mark)), L = cs.reduce((a, c) => a + (lenNum(c.len) || 0), 0);
   const sm = $('#xpSum'); if (sm) sm.textContent = T('selected {n} of {m} · {l} m', {n: cs.length, m: j.cables.length, l: fmtLen(L)});
   const b = $('#xpGo'); if (b) { b.disabled = !cs.length; b.textContent = T('Make IKJ part{k} — {n}', {k: xpNextN(st.jid), n: plural(cs.length, 'cable')}); }
+  const a = $('#xpAse'); if (a) { a.disabled = !cs.length; a.textContent = '🗄 ' + T('In the form of the ASE base — {n}', {n: lines(cs.length)}); }      /* 3.7.1 */
   const k = $('#xpCk'); if (k) k.innerHTML = cs.length ? checkBlock(st.jid, st.src, st.sel) : '';
   const f = $('#xpFile'); if (f) f.textContent = `${xlsStem(st.jid)}_ИКЖ_part${xpNextN(st.jid)}_…xlsx`;
 }
@@ -4317,7 +4326,7 @@ function parseRoute() {
   if (p[0] === 'icb' && p[1]) return {v: 'icb', b: p[1] === '-' ? '' : p[1]};
   if (p[0] === 'in') return {v: 'login', id: p[1] || ''};
   if (p[0] === 'l' && p[1]) return {v: 'lay', jid: p[1]};
-  if (p[0] === 'x' && p[1]) return {v: 'xpart', jid: p[1], src: p[2] === 'r' && p[3] !== undefined && /^\d+$/.test(p[3]) ? +p[3] : null};
+  if (p[0] === 'x' && p[1]) return {v: 'xpart', jid: p[1], src: p[2] === 'r' && p[3] !== undefined && /^\d+$/.test(p[3]) ? +p[3] : null, ase: p[2] === 'a'};      /* 3.7.1: …/a — for the ASE form */
   if (p[0] === 'f' && p[1]) return {v: 'forms', jid: p[1]};
   if (p[0] === 'task') return p[1] === 'new' ? {v: 'tasknew'} : (p[1] ? {v: 'task', id: p.slice(1).join('/')} : {v: 'tasks'});
   return {v: 'home'};
@@ -4353,7 +4362,7 @@ function render() {
     else if (r.v === 'help') viewHelp();
     else if (r.v === 'folder') viewFolder(r.b);
     else if (r.v === 'res') viewResFiles();
-    else if (r.v === 'xpart' && S.journals[r.jid] && (r.src === null || S.ui.resFiles[r.src])) viewXPart(r.jid, r.src);
+    else if (r.v === 'xpart' && S.journals[r.jid] && (r.src === null || S.ui.resFiles[r.src])) viewXPart(r.jid, r.src, r.ase);
     else if (r.v === 'lay' && S.journals[r.jid]) { if (isViewer()) { go(rJ(r.jid), {replace: true}); return; } S.ui.lastJid = r.jid; viewLay(r.jid); }
     else if (r.v === 'forms' && S.journals[r.jid]) { S.ui.lastJid = r.jid; viewForms(r.jid); }
     else if (r.v === 'tasks') viewTasks();
@@ -5368,6 +5377,7 @@ function viewHelp() {
   <p><b>6. Mistake?</b> Tap <b>Undo</b> in the message at the bottom, or tap the tray code → <b>Clear mark</b>.</p>
   <p><b>7. Marks go to the base by themselves.</b> Nothing has to be sent. At the top you see <b>in the base</b> or <b>waiting</b> and the number of lines: they are saved here and go as soon as there is internet. Marks of other people on the same journals come to you the same way. Two people have marked one line: the later mark stands, both are kept in the history of the base. Photos stay on your device.</p>
   <p><b>File instead of the base.</b> Without the login (or: tap <b>in the base</b> → <b>Save the marks to a file…</b>) the old way works: <b>Send</b> (top right) → Telegram/WhatsApp → your supervisor. Each journal is a separate file. No signal? Telegram sends it automatically when the signal is back. Each file contains <b>all</b> your work so far — always send the newest one.</p>
+  <p><b>A part of a journal in the form of the ASE base (3.7.1).</b> At a journal the button <b>🗄 In the form of the ASE base</b> now asks: <b>Full table</b> — every line of the journal, or <b>Partial table</b> — you tick the lines on the next screen and only they go into the table. The ticks are the same as for the partial IKJ, so the same lines are not ticked twice. By a building, a unit and the whole base the table is full, as before.</p>
   <p><b>Access, the engineer, the incoming inspection (3.7.0).</b> The program knows its base by itself: no link is needed to log in. If it says «Not connected» — <b>⚙ → Paste the access link</b>. A new person opens the program, taps <b>First time: request access</b>, writes the surname, the name and the mail and makes up a password at once; the administrator taps <b>Allow</b> and chooses what the person does: <b>marks the laying</b> or <b>engineer</b>. After that the person logs in with the mail or with the surname and the name (in any order) and the password. The administrator sends the link with <b>🔗 Give access…</b>. An <b>engineer</b> sees all journals, lines, tasks and marks, saves IKJ, forms and tables to Excel, but cannot mark the laying or issue tasks. <b>🧾 Incoming inspection (F-K1)</b> — in a journal and in a building: how much cable the journal needs and how much has passed the inspection for this set by the F-K1 register, the acts, the couplings, and at every line — the drum, the F-K1 and how they agree. The data come from the office; the scans of the acts are not read yet.</p>
   <p><b>The journal in the form of the ASE base (3.6.0).</b> In a journal, in a building and on the first screen (there — a unit or the whole base in one table): <b>🗄 In the form of the ASE base</b> — an Excel of 35 columns, one row for a cable, as ASE keeps its cable base: the length and the route by the design, the coordinates of the ends, the group, the class, the voltage and ТУ. What the design does not print stays empty; the sheet «Проверка» says what is missing and what was read only once.</p>
   <p><b>What «handed over» stands on (3.6.0).</b> Every handed-over line says by what document. <b>Handed over, key closed</b> — green: the documents of the КС are handed over, that is laying and connection. <b>Handed over by IKJ</b> — the IKJ is signed, the key is not closed yet; the line is counted as handed over. <b>Handed over by F-2</b> — F-2 is signed in an act of РПК; the line stays open for the IKJ. <b>Handed over by F-2 and IKJ</b> — both. <b>Handed over for commissioning</b> — F-31A in an act of РПК. A line closed in the program without a document has an outlined mark. «Keys of the building» names first the keys that are not closed while their lines are handed over. The card of a cable for the forms shows what is known from the specification; what was read only once must be compared with the sheet and saved.</p>
@@ -5421,6 +5431,7 @@ const HELP_RU = `<div class="card help">
   <p><b>6. Ошибка?</b> Нажмите <b>Отменить</b> в сообщении внизу или код полки → <b>Снять отметку</b>.</p>
   <p><b>7. Отметки уходят в базу сами.</b> Отправлять ничего не нужно. Вверху видно <b>в базе</b> или <b>ждут</b> и число линий: они сохранены здесь и уйдут, как только появится интернет. Отметки других людей в тех же журналах приходят к вам так же. Если одну линию отметили двое, остаётся более поздняя отметка, обе хранятся в истории базы. Фото остаются на вашем устройстве.</p>
   <p><b>Файлом, без базы.</b> Если входа нет (или так: нажмите <b>в базе</b> → <b>Сохранить отметки в файл…</b>), работает прежний способ: <b>Отправить</b> (вверху справа) → Telegram → руководителю. Каждый журнал — отдельный файл. Нет связи — Telegram отправит, когда связь появится. В каждом файле <b>вся</b> работа на момент отправки — отправляйте самый свежий.</p>
+  <p><b>Часть журнала в форме базы АСЭ (3.7.1).</b> В журнале кнопка <b>🗄 В форме базы АСЭ</b> теперь спрашивает: <b>Полная</b> — все линии журнала, или <b>Частичная</b> — на следующем экране отмечаете линии, и в таблицу идут только они. Галочки те же, что у частичного ИКЖ: одни и те же линии дважды отмечать не надо. По зданию, блоку и всей базе таблица полная, как раньше.</p>
   <p><b>Вход, инженер, входной контроль (3.7.0).</b> Программа сама знает свою базу: ссылка для входа не нужна. Если написано «Не подключено» — <b>⚙ → Вставить ссылку доступа</b>. Новый человек открывает программу, нажимает <b>Первый раз: запросить доступ</b>, пишет фамилию, имя, почту и сразу придумывает пароль; администратор нажимает <b>Разрешить</b> и выбирает, что человек делает: <b>отмечает прокладку</b> или <b>инженер</b>. После этого человек входит по почте или по фамилии и имени (в любом порядке) и паролю. Ссылку человеку администратор отправляет кнопкой <b>🔗 Предоставить доступ…</b>. <b>Инженер</b> видит все журналы, линии, задания и отметки, выгружает ИКЖ, формы и таблицы в Excel, но отметить прокладку и выдать задание не может. <b>🧾 Входной контроль (F-K1)</b> — в журнале и в здании: сколько кабеля нужно по журналу и сколько прошло ВК на этот комплект по журналу учёта F-K1, акты, муфты, а у каждой линии — барабан, F-K1 и итог сверки. Данные готовит офис; сканы актов пока не читались.</p>
   <p><b>Журнал в форме базы АСЭ (3.6.0).</b> В журнале, в здании и на первом экране (там — блок или вся база одной таблицей): <b>🗄 В форме базы АСЭ</b> — Excel в 35 граф, одна строка на кабель, как АСЭ ведёт кабельную базу: длина и трасса по проекту, координаты концов, группа, класс, напряжение и ТУ. Чего в рабочке нет, то пусто; на листе «Проверка» — чего не хватает и что прочитано с листа один раз.</p>
   <p><b>На чём стоит «сдана» (3.6.0).</b> У каждой сданной линии видно, каким документом она сдана. <b>Сдана, ключ закрыт</b> — зелёная: ИД по КС сдана, это прокладка и подключение. <b>Сдана по ИКЖ</b> — ИКЖ подписан, ключ ещё не закрыт; линия считается сданной. <b>Сдана по F-2</b> — F-2 подписана в акте РПК; линия остаётся открытой для ИКЖ. <b>Сдана по F-2 и ИКЖ</b> — есть и то и другое. <b>Сдана под ПНР</b> — F-31A в акте РПК. Линия, закрытая в программе без документа, помечена контуром. В «Ключах здания» первыми названы ключи, которые не закрыты, а линии по ним сданы. В карточке кабеля для форм видно, что известно из спецификации; прочитанное один раз надо сверить с листом и сохранить.</p>
@@ -6705,17 +6716,19 @@ function aseAll() {
   for (const [b, l] of all) if (!U.includes(unitOf(b))) ids.push(...l);
   return {k: 'a', ids, name: 'вся_база', title: 'вся база (все журналы)', grp: null};
 }
-async function saveAse(s, el) {
+async function saveAse(s, el, marks) {      /* 3.7.1: marks — a part of one journal: only these lines, in the order of the journal */
   const sc = s === 'a:' ? aseAll() : calScope(s); if (!sc.ids.length) { toast(T('No journals here.')); return; }
+  const only = marks && sc.k === 'j' ? new Set(marks) : null;
   if (el) el.disabled = true;
   try {
     const miss = sc.ids.filter(id => !S.journals[id]); if (miss.length && hasBase() && !(navigator.onLine === false && !window.__ikjBase)) { try { await getJournals(miss); } catch (e) { console.warn(e); } }
     const have = sc.ids.filter(id => S.journals[id]), left = sc.ids.filter(id => !S.journals[id]); if (!have.length) { toast(T('The journals are not loaded to this device.')); return; }
     const rows = [], chk = [], n = {all: 0, xyz: 0, once: 0, kv: 0, tu: 0, cls: 0, grp: 0, noAse: 0};
     for (const id of have) { const j = S.journals[id]; let any = false;
-      for (const c of j.cables) { const r = aseRow(id, c); rows.push(r.cells); n.all++; if (c.ase) any = true; if (c.ase && c.ase.f && c.ase.t && [c.ase.f[0], c.ase.f[1], c.ase.t[0], c.ase.t[1]].every(v => String(v ?? '').trim() !== '')) n.xyz++; if (r.cells[4] !== '') n.kv++; if (r.cells[5]) n.tu++; if (r.cells[6] !== '') n.cls++; if (r.cells[8] !== '') n.grp++;
+      for (const c of j.cables) { if (only && !only.has(c.mark)) continue; const r = aseRow(id, c); rows.push(r.cells); n.all++; if (c.ase) any = true; if (c.ase && c.ase.f && c.ase.t && [c.ase.f[0], c.ase.f[1], c.ase.t[0], c.ase.t[1]].every(v => String(v ?? '').trim() !== '')) n.xyz++; if (r.cells[4] !== '') n.kv++; if (r.cells[5]) n.tu++; if (r.cells[6] !== '') n.cls++; if (r.cells[8] !== '') n.grp++;
         if (r.once.length || r.none.length || r.odd) { chk.push([xlsStem(id), hasNo(c) ? c.no : '', c.mark, r.none.join(', '), r.once.join(', '), r.odd]); if (r.once.length) n.once++; } }
       if (!any) n.noAse++; }
+    if (only) { if (!n.all) { toast(T('No lines are ticked.')); return; } sc.title += `, часть: линий ${n.all} из ${S.journals[have[0]].cables.length}`; sc.name += `_часть_${n.all}_лин`; }
     const meta = [['Объём / Scope', sc.title], ['Журналов / Journals', `${have.length}${left.length ? `; не загружены на устройство и в файл не вошли: ${left.map(xlsStem).join(', ')}` : ''}`], ['Линий / Lines', String(n.all)],
       ['Заполнено / Filled', `координаты X и Y обоих концов — ${n.xyz}; группа — ${n.grp}; напряжение — ${n.kv}; ТУ — ${n.tu}; класс — ${n.cls}`], ['Составил / Made by', [myName(), fmtTime(nowIso())].filter(Boolean).join(', ')]];
     const rules = [['Форма', 'образец кабельной базы АСЭ от 22.12.2026: 35 граф, одна строка — один кабель'], ['CABLE LOG', 'шифр комплекта без номера журнала'], ['LENGTH, ROUTE', 'по проекту (рабочей документации), не по факту. Участок вне полок, в трубе или в металлорукаве — «по месту»'],
@@ -6735,6 +6748,31 @@ function aseAsk() {
   const us = calUnits(); if (!us.length) { toast(T('No journals here.')); return; }
   openSheet(`<div class="sh-title"><div class="big">${T('Journal in the form of the ASE base')}</div><div class="small muted">${T('All the lines of a unit, or of the whole base, as one table of 35 columns, as ASE keeps its cable base. By a building or a journal — the button stands on the screen of the building and of the journal.')}</div></div>
     <button class="btn xls" data-sact="u" data-u="*">🗄 ${T('The whole base — all the journals')}</button>${us.map(u => `<button class="btn xls" data-sact="u" data-u="${u}">🗄 ${T(UNITS[u])}</button>`).join('')}<button class="btn ghost" data-sact="close">${T('Cancel')}</button>`, async (act, ds) => { if (act !== 'u') return; closeSheet(); toast(T('Loading the journals and making the table…')); await saveAse(ds.u === '*' ? 'a:' : 'u:' + ds.u); });
+}
+/* ================================================================ 3.7.1: a part of a journal in the form of the ASE base
+   Mikhail, 29.12.2026: «the IKJ to Excel can be made full or partial, and the form of the ASE base is made only full — the partial one is needed too».
+   As with the IKJ: the button of a journal asks — the whole journal or the ticked lines. The lines are ticked on the screen of the partial IKJ,
+   and the ticks are the same (S.settings.xpSel): one choice of lines serves both files. By a building, a unit, the whole base — full, as before. */
+const rXA = jid => `#/x/${enc(jid)}/a`;
+function aseJAsk(jid) {
+  const j = S.journals[jid]; if (!j) return;
+  const have = new Set(j.cables.map(c => c.mark)), k = ((S.settings.xpSel || {})[jid] || []).filter(m => have.has(m)).length;
+  openSheet(`<div class="sh-title"><div class="big">${T('Journal in the form of the ASE base')}</div><div class="small muted mono">${esc(j.id)}</div></div>
+    <div class="grid2 xmain">
+      <button class="btn primary" data-sact="af">${T('Full table')}<br><b>${j.cables.length}</b> ${T('lin.')} · ${T('whole journal')}</button>
+      <button class="btn" data-sact="ap">${T('Partial table')}<br>${k ? T('ticked now: {n}', {n: k}) : T('choose lines')}</button>
+    </div>
+    <p class="small muted" style="margin:10px 2px 12px">${T('Full — every line of the journal. Partial — you tick the lines on the next screen, and only they go into the table. The ticks are the same as for the partial IKJ. The file is saved to Downloads.')}</p>
+    <button class="btn ghost" data-sact="close">${T('Cancel')}</button>`, async act => {
+    if (act === 'ap') { go(rXA(jid)); return; }
+    if (act !== 'af') return;
+    closeSheet(); await saveAse('j:' + jid);
+  });
+}
+async function xpAseGo(el) {
+  const st = S.ui.xp; if (!st || !S.journals[st.jid]) return;
+  const marks = S.journals[st.jid].cables.filter(c => st.sel.has(c.mark)).map(c => c.mark); if (!marks.length) return;
+  await saveAse('j:' + st.jid, el, marks); xpUpd();
 }
 const aseBtn = (s, label) => `<button class="btn xls ase" data-act="ase" data-s="${esc(s)}">🗄 ${label || T('In the form of the ASE base')}</button>`;
 
@@ -7260,7 +7298,7 @@ setInterval(() => { if (document.visibilityState === 'visible' && !lgBusy && bas
 const isViewer = () => hasBase() && S.settings.base.role === 'eng';
 const VIEW_ACTS = new Set(['openJ', 'openB', 'openR', 'openU', 'doU', 'later', 'openHome', 'gqClr', 'openP', 'dfShow', 'allLines', 'flt', 'unit', 'getJ', 'getAll', 'baseNow', 'login', 'logOut',
   'lg', 'lgAcc', 'lgOther', 'lgAgain', 'lgCode', 'lgAsk', 'lgNoCode', 'lgState', 'lgSet', 'lgIn', 'lgSend', 'who', 'openK', 'ckF', 'adm', 'tabP', 'backList', 'xls', 'resX', 'resDel', 'resPart',
-  'xpAdd', 'xpDel', 'xpClr', 'xpGo', 'loadJ', 'help', 'install', 'tab', 'openC', 'openGC', 'openT', 'openGT', 'navC', 'delJ', 'photo', 'lang', 'openTasks', 'ttab', 'openTask', 'tkNow', 'cal',
+  'xpAdd', 'xpDel', 'xpClr', 'xpGo', 'xpAse', 'loadJ', 'help', 'install', 'tab', 'openC', 'openGC', 'openT', 'openGT', 'navC', 'delJ', 'photo', 'lang', 'openTasks', 'ttab', 'openTask', 'tkNow', 'cal',
   'forms', 'fmPick', 'fmCab', 'fmGo', 'fmIkj', 'taskChk', 'stChk', 'calAsk', 'aseAsk', 'ase', 'taskXls', 'taskFile', 'delTask', 'sumX', 'backup', 'useLink', 'share', 'ic', 'icb', 'icF']);
 const viewerBar = () => (isViewer() ? `<div class="vwbar">${T('You are logged in as an engineer: you see everything, the marks are put by the electrical installation department.')}</div>` : '');
 /* the surname and the name in any order, in any letters, «ё» as «е» → one string to compare. The base has the same function. */
@@ -7633,7 +7671,8 @@ const onAct = async ev => {
     case 'stChk': await saveStatusCheck(el.dataset.b, el); break;
     case 'calAsk': calAsk(); break;
     case 'aseAsk': aseAsk(); break;
-    case 'ase': await saveAse(el.dataset.s, el); break;      /* 3.3.0: the task goes out as a small cable journal */
+    case 'ase': { const q = el.dataset.s || ''; if (q.startsWith('j:') && S.journals[q.slice(2)]) aseJAsk(q.slice(2)); else await saveAse(q, el); break; }      /* 3.7.1: a journal — full or partial */
+    case 'xpAse': await xpAseGo(el); break;      /* 3.3.0: the task goes out as a small cable journal */
     case 'taskXls': await saveTaskXls(el.dataset.id); break;
     case 'taskFile': saveTaskFile(el.dataset.id); break;
     case 'delTask': {
