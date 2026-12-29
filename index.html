@@ -82,6 +82,18 @@ h3{font-size:15px;margin:16px 2px 8px;color:var(--muted);text-transform:uppercas
 .warnbox{background:var(--warn-bg);border:1px solid #f0c36d;color:#5c3900;border-radius:12px;padding:12px;margin:0 0 10px;font-size:15px}
 .errbox{background:var(--red-bg);border:1px solid #f1a9a9;color:#7a0b0b;border-radius:12px;padding:12px;margin:0 0 10px;font-size:15px;font-weight:600}
 .info{background:#eef4fb;border:1px dashed var(--blue);color:#0b3a66;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+/* 3.7.0: the engineer only looks; the incoming inspection */
+.vwbar{background:#eef4fb;border:1px solid #b9d3ee;color:#0b3a66;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;font-weight:600}
+body.viewer [data-act=layMany],body.viewer [data-act=laid],body.viewer [data-act=conn],body.viewer [data-act=connClr],body.viewer [data-act=close],body.viewer [data-act=reopen],body.viewer [data-act=restore],body.viewer [data-act=rvOk],body.viewer [data-act=why],body.viewer [data-act=whyAll],body.viewer [data-act=gone],body.viewer [data-act=newTask],body.viewer [data-act=cancelTask],body.viewer [data-act=taskUp],body.viewer [data-act=addStart],body.viewer [data-act=addEnd],body.viewer [data-act=addSeg],body.viewer [data-act=copyRoute],body.viewer [data-act=addPhoto],body.viewer [data-act=restOk],body.viewer [data-act=tAdd],body.viewer [data-act=entryB],body.viewer [data-act=lenOk],body.viewer [data-act=lenOther],body.viewer [data-act=tagYes],body.viewer [data-act=tagNo],body.viewer [data-act=tagAdd],body.viewer [data-act=mat],body.viewer .kbh{display:none!important}
+body.viewer [data-act=tick],body.viewer [data-act=rowNo],body.viewer [data-act=entry],body.viewer [data-act=tYes],body.viewer [data-act=tNo],body.viewer [data-act=tOther],body.viewer [data-act=op],body.viewer [data-act=opc]{pointer-events:none}
+.shlink{word-break:break-all;user-select:all;-webkit-user-select:all}
+.btn.icb{text-align:left;line-height:1.35;height:auto;padding-top:10px;padding-bottom:10px;white-space:normal}.btn.icb .small{font-weight:400}
+.icline{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.5}
+.chip.icv{white-space:normal;margin-left:0}.chip.icok{background:#e3f4e8;color:#1b7a3d}.chip.icchk{background:#eef4fb;color:#0b4f8a}.chip.icno,.chip.icpart{background:var(--warn-bg);color:var(--warn)}.chip.icbad{background:#fde8e6;color:#b3261e}.chip.ica1{margin:0 6px 4px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+.iccard{padding:4px 12px}.icr{padding:9px 0;border-bottom:1px solid var(--line)}.icr:last-child{border-bottom:0}.icr.ann{opacity:.7}.ich{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}.ich b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.icacts{margin-top:5px}
+.icl{display:grid;grid-template-columns:1fr;gap:3px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;font:inherit;color:inherit}.icls .icl:last-child{border-bottom:0}button.icl{cursor:pointer}.icm{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.icl .chip{justify-self:start}
+.card.icj{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.card.icj .small{display:block;margin-top:4px}
+@media(min-width:900px){.icl{grid-template-columns:minmax(220px,1.1fr) 2fr auto;align-items:center;gap:12px}}
 .sec-h{font-size:13px;font-weight:800;color:var(--hdr);margin:14px 0 8px;padding:6px 10px;background:#dfe7ef;border-radius:10px}
 .jchip{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;background:#e9edf1;color:var(--muted);white-space:nowrap}
 .navrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
@@ -406,7 +418,7 @@ textarea.inp{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.6.0';
+const APP_VERSION = '3.7.0';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -862,6 +874,53 @@ Object.assign(RU, {
   "In a task till {d}": "В задании до {d}", "{n} segments": "участков: {n}",
   "The task is saved as Excel to Downloads.": "Задание сохранено в «Загрузки» как Excel.", "Could not make the Excel: {e}": "Excel не получился: {e}",
   "Task as Excel (cable journal)": "Задание в Excel (мини-КЖ)", "Task file for a phone": "Файл задания для телефона"
+});
+/* 3.7.0: заявка с паролем, вход по фамилии и имени, ссылка доступа, инженер, входной контроль */
+Object.assign(RU, {
+  "You are logged in as an engineer: you see everything, the marks are put by the electrical installation department.": "Вы вошли как инженер: видите всё, отметки ставит электромонтажный отдел.",
+  "An engineer only looks: the marks are put by the electrical installation department.": "Инженер только смотрит: отметки ставит электромонтажный отдел.",
+  "Give access to the program": "Дать доступ в программу", "Give access…": "Предоставить доступ…",
+  "Send this link to the person. He opens it, writes the surname, the name and the mail and makes up a password. The request comes to you: «Allow» — and he works.": "Отправьте человеку эту ссылку. Он откроет её, напишет фамилию, имя, почту и придумает пароль. Заявка придёт вам: нажмёте «Разрешить» — и он работает.",
+  "Send the link…": "Отправить ссылку…", "Copy the link": "Скопировать ссылку", "The link is copied": "Ссылка скопирована", "Copy the selected link": "Скопируйте выделенную ссылку",
+  "IKJ Field, the program of the cable journals. Open the link and request access.": "IKJ Field — программа кабельных журналов. Откройте ссылку и запросите доступ.",
+  "This is not an access link. Ask the administrator for the link.": "Это не ссылка доступа. Попросите ссылку у администратора.",
+  "Paste the access link": "Вставить ссылку доступа", "Connect": "Подключить", "If the program says «Not connected», paste here the link that the administrator has sent.": "Если программа пишет «Не подключено», вставьте сюда ссылку, которую прислал администратор.",
+  "Allow the access: {n}": "Разрешить доступ: {n}", "What will the person do in the program?": "Что человек будет делать в программе?",
+  "Marks the laying (electrical installation)": "Отмечает прокладку (электромонтаж)", "Engineer: sees everything, cannot mark or issue tasks": "Инженер: видит всё, отмечать и выдавать задания не может",
+  "Allowed as an engineer: {n}": "Разрешено, инженер: {n}", "engineer": "инженер", "Make an engineer: only looks": "Сделать инженером: только смотрит", "Not an engineer any more: marks the laying": "Больше не инженер: отмечает прокладку",
+  "the password is already made up: after «Allow» the person logs in at once": "пароль уже придуман: после «Разрешить» человек сразу входит",
+  "<b>{n}</b> asks for a new password. Make sure it is this person: with the new password one logs in under his name.": "<b>{n}</b> просит новый пароль. Убедитесь, что это он: с новым паролем входят под его именем.",
+  "Mail or surname and name": "Почта или фамилия и имя", "Enter the mail or the surname and the name.": "Введите почту или фамилию и имя.", "Write the surname and the name, or the mail.": "Напишите фамилию и имя или почту.",
+  "The mail (or the surname and the name) or the password is not right.": "Почта (или фамилия и имя) или пароль не подходят.",
+  "Make up a password right away. The administrator will allow the access, and you will log in with this mail or with the surname and the name, and this password.": "Придумайте пароль сразу. Администратор разрешит доступ — и вы входите с этой почтой или с фамилией и именем и этим паролем.",
+  "Write the mail you have the access with and make up a new password. The administrator will confirm it, and the new password will work.": "Напишите почту, с которой у вас доступ, и придумайте новый пароль. Администратор подтвердит — и новый пароль начнёт действовать.",
+  "The administrator will allow the access, and the program will open. You may close it: the request will not be lost. Then log in with your password.": "Администратор разрешит доступ — и программа откроется. Её можно закрыть: заявка не потеряется. Потом войдите со своим паролем.",
+  "The access is open. Log in with your password.": "Доступ открыт. Войдите со своим паролем.",
+  /* входной контроль */
+  "Incoming inspection": "Входной контроль", "Incoming inspection (F-K1)": "Входной контроль (F-K1)", "Incoming inspection by the building": "Входной контроль по зданию",
+  "By the F-K1 register and the «General cable journal» as of {d}. The scans of the acts have not been read: a drum is checked only where the register itself names it.": "По журналу учёта F-K1 и «Общему КЖ» на {d}. Сканы актов не читались: барабан сверен только там, где его называет сам журнал.",
+  "cable: inspected {a} of {b} m · F-K1 at {c} of {n} lines": "кабель: ВК на {a} из {b} м · F-K1 записан у {c} из {n} линий", "couplings: F-K1 at {a} of {b} lines": "муфты: F-K1 у {a} из {b} линий", "to sort out: {n}": "разобраться: {n}",
+  "no data for this journal": "по этому журналу данных нет", "Incoming inspection: the line is not in the «General cable journal».": "Входной контроль: линии нет в «Общем КЖ».",
+  "the drum is not written": "барабан не записан", "F-K1 is not written": "F-K1 не записан", "Couplings": "Муфты", "pcs": "шт",
+  "To sort out_": "Разобраться", "No F-K1_": "Нет F-K1", "Drum by the scan_": "Барабан — по скану", "Agrees_": "Сходится",
+  "The data of the incoming inspection have not come yet. They need internet once.": "Данные входного контроля ещё не пришли. Нужен интернет один раз.",
+  "There are no data of the incoming inspection for this journal.": "По этому журналу данных входного контроля нет.",
+  "no F-K1 for this set": "F-K1 на комплект нет", "short by {n} m": "не хватает {n} м", "enough": "хватает",
+  "needed {a} m, lines: {n} · inspected {b} m": "нужно {a} м, линий: {n} · прошло ВК {b} м",
+  "In some acts the metres of this cable cannot be told from the register: they are not counted.": "В части актов метры этого кабеля по журналу не определить: в сумму они не вошли.",
+  "The acts name this cable in another way: matched by the size only.": "В актах кабель назван иначе: сопоставлен только по сечению.",
+  "F-K1 at {a} of {b} lines": "F-K1 у {a} из {b} линий", "needed: {n} pcs": "нужно: {n} шт", "annulled": "аннулирован", "signed": "подписан",
+  "the line is not in the «General cable journal»": "линии нет в «Общем КЖ»", "Cable: inspected {a} of {b} m": "Кабель: ВК на {a} из {b} м",
+  "Lines: {n} · in the «General cable journal»: {k} · with a drum: {d} · with F-K1: {f}": "Линий: {n} · есть в «Общем КЖ»: {k} · с барабаном: {d} · с F-K1: {f}",
+  "Couplings: needed at {b} lines ({q} pcs) · F-K1 written at {a} · acts for the set: {k}": "Муфты: нужны на {b} линиях ({q} шт) · F-K1 записан у {a} · актов на комплект: {k}",
+  "Couplings: the «General cable journal» names none for this set.": "Муфты: в «Общем КЖ» на этот комплект не записаны.", "Acts for the set: {k}": "Актов на комплект: {k}",
+  "Cable by the journal and by the acts": "Кабель: по журналу и по актам", "No lines.": "Линий нет.",
+  "Inspected for this set, but there is no such cable in the journal": "ВК на этот комплект пройден, а такого кабеля в журнале нет", "Couplings by the «General cable journal»": "Муфты по «Общему КЖ»",
+  "F-K1 acts for this set: {n}": "Акты F-K1 на этот комплект: {n}", "The register has no F-K1 act of cable or couplings for this set.": "В журнале учёта нет актов F-K1 на кабель или муфты по этому комплекту.",
+  "Lines: {n} · with F-K1: {f}": "Линий: {n} · с F-K1: {f}",
+  "A cable counts when the act is for this set and names the same mark and size.": "В зачёт идёт кабель той же марки и сечения из актов на этот комплект.",
+  "enough, a part under another mark": "хватает, часть — под другой маркой", "under another mark: {x} m": "под другой маркой: {x} м", "and {x} m more under another mark": "и ещё {x} м — под другой маркой",
+  "also in the list of annulled": "есть и в аннулированных"
 });
 /* 3.6.0: кабельный журнал в форме базы АСЭ */
 Object.assign(RU, {
@@ -1590,15 +1649,17 @@ async function saveSettings() { try { await Store.set('settings', S.settings); }
 let undo = null;
 /* a handed-over cable (rc.closed) is locked: every change of a cable starts with snapshotCable(), which refuses */
 const isClosed = (jid, mark) => { const r = S.results[jid], rc = r && r.cables[mark]; return !!(rc && rc.closed); };
-function lockedToast() { toast(T('This cable is handed over — changes are closed. To change it: «Return to work…» at the bottom of the cable card.')); }
+function lockedToast() { toast(isViewer() ? T('An engineer only looks: the marks are put by the electrical installation department.') : T('This cable is handed over — changes are closed. To change it: «Return to work…» at the bottom of the cable card.')); }
 class LockedError extends Error {}
 window.addEventListener('unhandledrejection', ev => { if (ev.reason instanceof LockedError) { ev.preventDefault(); lockedToast(); } });
 window.addEventListener('error', ev => { if (ev.error instanceof LockedError) { ev.preventDefault(); lockedToast(); } });
 function snapshotCable(jid, mark) {
+  if (isViewer()) throw new LockedError('viewer');      /* 3.7.0 */
   if (isClosed(jid, mark)) throw new LockedError('cable handed over');
   return {jid, mark, data: JSON.parse(JSON.stringify(S.results[jid].cables[mark]))};
 }
 function commit(jid, mark, msg, snap) {
+  if (isViewer()) throw new LockedError('viewer');      /* 3.7.0: whatever has slipped through is not kept */
   const r = S.results[jid]; r.unsent = (r.unsent || 0) + 1; r.updated = nowIso();
   if (mark) { r.cables[mark].updated = nowIso(); if (S.settings.inspector) r.cables[mark].by = S.settings.inspector; }
   saveResult(jid);
@@ -4252,6 +4313,8 @@ function parseRoute() {
   if (p[0] === 'who') return {v: 'who'};
   if (p[0] === 'k' && p[1]) { const f = p[2] === 'r' && /^\d+$/.test(p[3] || ''); return {v: 'check', jid: p[1], src: f ? +p[3] : null, part: p[f ? 4 : 2] === 'p'}; }
   if (p[0] === 'adm') return {v: 'adm'};
+  if (p[0] === 'ic' && p[1]) return {v: 'ic', jid: p[1]};      /* 3.7.0 */
+  if (p[0] === 'icb' && p[1]) return {v: 'icb', b: p[1] === '-' ? '' : p[1]};
   if (p[0] === 'in') return {v: 'login', id: p[1] || ''};
   if (p[0] === 'l' && p[1]) return {v: 'lay', jid: p[1]};
   if (p[0] === 'x' && p[1]) return {v: 'xpart', jid: p[1], src: p[2] === 'r' && p[3] !== undefined && /^\d+$/.test(p[3]) ? +p[3] : null};
@@ -4264,7 +4327,7 @@ const rC = (jid, mark) => `#/j/${enc(jid)}/c/${enc(mark)}`;
 const rT = code => '#/t/' + enc(code);
 
 function render() {
-  view.classList.remove('locked'); NOTRAY = false;
+  view.classList.remove('locked'); NOTRAY = false; document.body.classList.toggle('viewer', isViewer());      /* 3.7.0 */
   const key = location.hash || '#/';
   if (S.ui.route && S.ui.route !== key) S.ui.scroll[S.ui.route] = window.scrollY;
   const isNew = S.ui.route !== key; S.ui.route = key;
@@ -4281,6 +4344,8 @@ function render() {
     else if (r.v === 'check' && S.journals[r.jid] && (r.src === null || S.ui.resFiles[r.src])) viewCheck(r.jid, r.src, r.part);
     else if (r.v === 'who') viewWho();
     else if (r.v === 'adm') viewAdm();
+    else if (r.v === 'ic') viewIc(r.jid);
+    else if (r.v === 'icb') viewIcB(r.b);
     else if (r.v === 'login') viewHome();
     else if (r.v === 'cable' && S.journals[r.jid] && S.idx[r.jid].byMark.has(r.mark)) { S.ui.lastJid = r.jid; viewCable(r.jid, r.mark); }
     else if (r.v === 'tray') { if (r.jid && S.journals[r.jid]) S.ui.lastJid = r.jid; viewTray(r.code); }
@@ -4289,11 +4354,11 @@ function render() {
     else if (r.v === 'folder') viewFolder(r.b);
     else if (r.v === 'res') viewResFiles();
     else if (r.v === 'xpart' && S.journals[r.jid] && (r.src === null || S.ui.resFiles[r.src])) viewXPart(r.jid, r.src);
-    else if (r.v === 'lay' && S.journals[r.jid]) { S.ui.lastJid = r.jid; viewLay(r.jid); }
+    else if (r.v === 'lay' && S.journals[r.jid]) { if (isViewer()) { go(rJ(r.jid), {replace: true}); return; } S.ui.lastJid = r.jid; viewLay(r.jid); }
     else if (r.v === 'forms' && S.journals[r.jid]) { S.ui.lastJid = r.jid; viewForms(r.jid); }
     else if (r.v === 'tasks') viewTasks();
     else if (r.v === 'task') viewTask(r.id);
-    else if (r.v === 'tasknew') viewTaskNew();
+    else if (r.v === 'tasknew') { if (isViewer()) { go('#/task', {replace: true}); return; } viewTaskNew(); }
     else { S.ui.lastJid = null; viewHome(); }
   } catch (e) { console.error(e); view.innerHTML = `<div class="errbox">${T('Something went wrong: ')}${esc(e.message)}</div><button class="btn" onclick="location.hash='#/'">${T('Home')}</button>`; }
   renderSide(); kbPaint();
@@ -4365,7 +4430,7 @@ function viewHome() {
   if (S.installEvt && !isStandalone()) h += `<button class="btn primary big" data-act="install">${T('Install app on this phone')}</button>`;
   if (baseId() && !base) h += `<section class="updbox"><div class="ut"><b>${T('Log in to the program')}</b><span class="small">${T('The journals and the new design will come by themselves. Your marks stay.')}</span></div><button class="btn primary sm" data-act="login">${T('Log in')}</button></section>`;
   if (S.net.asks) h += askBanner();
-  h += updBanner();
+  h += viewerBar() + updBanner();
   if (!all.size) h += `<div class="card"><p style="margin-top:0"><b>${T('No journal on this phone yet.')}</b></p>
      <p class="small">${base ? T('The list of journals comes from the base. It needs internet once.') : T('Load a journal file: the name ends with <b>.ikj.json</b>. In Telegram tap <b>⋮</b> on the file → <b>Save to Downloads</b>, then <b>Load journal files</b> below.')}</p></div>`;
   else h += `<label class="sbox"><span class="si">${I.find}</span><input class="search mono" type="search" id="gq" value="${esc(S.ui.gq)}" placeholder="${T('Line, system, tray, code')}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button class="sx${S.ui.gq ? '' : ' hidden'}" data-act="gqClr" aria-label="${T('Clear')}">✕</button></label><div id="glist"></div>`;
@@ -4381,7 +4446,7 @@ function viewHome() {
     h += `<div class="units">${unitHtml(cur, all)}</div>`;
   }
   if (base) h += `<div class="small muted basel">${S.net.busy ? T('Checking the base…') : (S.settings.base.at ? T('Base: checked {t}', {t: fmtTime(S.settings.base.at)}) : T('Base: not connected yet'))}${syOn() ? `, <span data-sy="*" class="${waitAll() ? 'warnc' : 'okc'}">${syWord()}</span>` : ''} <button class="link" data-act="baseNow">${T('Check now')}</button></div>`;
-  if (isAdmin()) h += `<div class="grid2"><button class="btn" data-act="adm">${T('Administrator')}</button><button class="btn" data-act="who">${T('Who has updated')}</button></div>`;
+  if (isAdmin()) h += `<button class="btn" data-act="share">🔗 ${T('Give access…')}</button><div class="grid2"><button class="btn" data-act="adm">${T('Administrator')}</button><button class="btn" data-act="who">${T('Who has updated')}</button></div>`;
   h += `<button class="btn ${base || ids.length ? '' : 'primary big'}" data-act="loadJ">${isDesktop() ? T('Open journals or walk files') : T('Load journal files')}</button>`;
   if (isDesktop()) h += `<div class="small muted dhint">${T('On a computer: drag journal files (.ikj.json) or walk files (IKJ_….txt) into this window.')}</div>`;
   h += `<button class="btn" data-act="help">${T('How to use')}</button>${langRow()}</div>`;
@@ -4406,9 +4471,9 @@ function viewFolder(b) {
   setHeader({title: b || T('Other'), sub: bldName(b), back: '#/'});
   const have = ids.filter(id => S.journals[id]), miss = ids.length - have.length, n = ids.reduce((s, id) => s + (S.journals[id] ? S.journals[id].cables.length : metaOf(id).q || 0), 0);
   let h = nextIds().some(id => ids.includes(id)) && isWide() ? updBanner() : ''; h += `<div class="bhead"><p class="small muted">${plural(ids.length, 'journal')}, ${lines(n)}${miss ? `<br>${T('Loaded on this phone: {n}', {n: have.length})}` : ''}</p>${miss && hasBase() ? `<button class="btn sm" data-act="getAll" data-b="${esc(b)}">${I.down}${T('Load all')}</button>` : ''}</div>`;
-  if (isWide()) { view.innerHTML = h + folderTable(ids) + `<div class="wact2" style="margin-top:14px">${calBtn('b:' + b)}${aseBtn('b:' + b)}</div>` + ksCard(b, ids); return; }
+  if (isWide()) { view.innerHTML = h + folderTable(ids) + `<div class="wact2" style="margin-top:14px">${calBtn('b:' + b)}${aseBtn('b:' + b)}${icBBtn(b)}</div>` + ksCard(b, ids); return; }
   for (const [g, title] of SEC_GROUPS) { const l = ids.filter(id => groupOf(id) === g); if (l.length) h += `<h4>${T(title)}</h4><ul class="slist">${l.map(secRow).join('')}</ul>`; }
-  view.innerHTML = h + tasksButton(null) + calBtn('b:' + b) + aseBtn('b:' + b) + ksCard(b, ids);
+  view.innerHTML = h + tasksButton(null) + calBtn('b:' + b) + aseBtn('b:' + b) + icBBtn(b) + ksCard(b, ids);
 }
 
 /* one section: counters by the stages of the КС, parts, lines */
@@ -4419,13 +4484,13 @@ function viewJournal(jid) {
   const j = S.journals[jid], tab = S.ui.tab[jid] || 'cable', parts = usesParts(jid), s = jstat(jid), gone = Object.keys(S.results[jid].orphans || {});
   touchRecent(jid);
   setHeader({title: placeOf(jid), sub: [secNameOf(jid), ksBase(jid)].filter(Boolean).join(', '), back: backOf(jid), send: jid, onTitle: openJournalSwitcher});
-  view.innerHTML = `${nextBox(jid)}
+  view.innerHTML = `${nextBox(jid)}${viewerBar()}
     <div class="card jsum"><div class="tiny muted mono jline">${esc(j.id)}</div><b class="jt">${lines(s.cables)}, ${fmtLen(s.lenDesign).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${T('m')}</b>
       ${stageBar(T('Laid'), s.laid, s.cables, ksShort(ksList(jid, 'l')))}${stageBar(T('Connected'), s.conn, s.cables, ksShort(ksList(jid, 'c')))}
       <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${ks0Tail(s)}${s.changes ? ` · <span class="blue">${T('{n} changes', {n: s.changes})}</span>` : ''}</div>${docLine(jid)}
       <div class="small muted">${T('Length by design <b>{d} m</b> · confirmed <b>{c}/{n}</b> cables', {d: fmtLen(s.lenDesign), c: s.lenConf, n: s.cables})}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>
       ${revLine(jid)}${izSum(jid)}
-      <button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}${aseBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}</div>
+      <button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}${aseBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}${icBtn(jid)}</div>
     ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts ? `<h4>${T('Parts of the journal')}</h4>${partsOf(jid).map(p => partCard(jid, p)).join('')}
       <div class="grid2"><button class="btn" data-act="allLines" data-tab="cable">${T('All lines in a row')}</button><button class="btn" data-act="allLines" data-tab="tray">${T('By tray')}</button></div>` : listHtml(jid, tab, null)}
@@ -4791,11 +4856,11 @@ function viewSectionWide(jid, part) {
   const j = S.journals[jid], s = jstat(jid), parts = usesParts(jid) ? partsOf(jid) : [], p = parts.find(x => x.id === part), cur = p ? p.id : '*', tab = S.ui.tab[jid] || 'cable', gone = Object.keys(S.results[jid].orphans || {});
   touchRecent(jid); S.ui.list[jid] = cur;
   setHeader({title: placeOf(jid), sub: [secNameOf(jid), ksBase(jid)].filter(Boolean).join(', '), back: backOf(jid), send: jid, onTitle: openJournalSwitcher});
-  view.innerHTML = `${nextBox(jid)}
+  view.innerHTML = `${nextBox(jid)}${viewerBar()}
     <div class="card jsum wsum"><div><b class="jt">${lines(s.cables)}, ${fmtLen(s.lenDesign).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${T('m')}</b><div class="tiny muted mono jline">${esc(j.id)}</div>
       <div class="small muted">${T('{a}/{b} trays checked · {c}/{d} cables handed over', {a: s.checked, b: s.total, c: s.done, d: s.cables})}${ks0Tail(s)}${s.lenConf ? T(' · actual <b>{f} m</b>', {f: fmtLen(s.lenFact)}) : ''}</div>${docLine(jid)}${revLine(jid)}${izSum(jid)}</div>
       <div>${stageBar(T('Laid'), s.laid, s.cables, ksShort(ksList(jid, 'l')))}${stageBar(T('Connected'), s.conn, s.cables, ksShort(ksList(jid, 'c')))}</div>
-      <div class="wact"><button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}${aseBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}</div></div>
+      <div class="wact"><button class="btn lay" data-act="layMany">✓ ${T('Mark the laid lines…')}</button><button class="btn xls" data-act="xls">📊 ${T('IKJ to Excel')}</button>${calBtn('j:' + jid)}${aseBtn('j:' + jid)}<button class="btn cal" data-act="forms">🗂 ${T('Forms…')}</button>${tasksButton(jid)}${icBtn(jid)}</div></div>
     ${dfBtn(jid)}${gone.length ? `<button class="btn gone" data-act="gone" data-j="${esc(jid)}">${T('Removed from the design, your marks are kept: {n}', {n: gone.length})}</button>` : ''}
     ${parts.length ? `<div class="wtabs" role="tablist">${[{id: '*'}, ...parts].map(x => `<button role="tab" aria-selected="${x.id === cur}" class="${x.id === cur ? 'on' : ''}" data-act="tabP" data-p="${esc(x.id)}">${x.id === '*' ? T('All lines') : esc(partName(jid, x))} <span>${partLines(jid, x.id).length}</span></button>`).join('')}</div>` : ''}
     <div class="wtools"><input class="search mono" type="search" id="jq" value="${esc(S.ui.q[jid + ':' + tab] || '')}" placeholder="${tab === 'cable' ? T('Cable No. or mark, e.g. 4.0012') : T('Find tray, e.g. 109')}" autocomplete="off" spellcheck="false">${tab === 'cable' ? '<div class="flt" id="jflt"></div>' : '<span></span>'}
@@ -4861,7 +4926,7 @@ async function kbKey(e) {
   if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); stepLine(jid, mark, e.key === 'PageDown' ? 1 : -1); return; }
   const isKey = e.key === ' ' || e.key === 'Delete' || e.key === 'F2' || e.key === 'Insert'; if (!isKey) return;
   e.preventDefault(); if (!cur) { const f = L.find(x => !/\b(ok|no|chg|add)\b/.test(x.className)) || L[0]; if (f) { S.ui.kb = {key: location.hash, id: kbId(f)}; kbPaint(true); } return; }
-  if (isClosed(jid, mark)) { lockedToast(); return; }
+  if (isViewer() || isClosed(jid, mark)) { lockedToast(); return; }
   const k = cur.dataset.k, x = getEntry(jid, mark, k).e; if (!x) return;
   if (e.key === 'F2') { openEntrySheet(jid, mark, k); return; }
   if (e.key === 'Insert') { const c = await pickCode({title: T('Add a tray after {c}', {c: x.fact || x.seg}), sub: esc(mark)}); if (c) { insertAt(jid, mark, k, c); render(); } return; }
@@ -5071,7 +5136,7 @@ function navRow(jid, mark) {
   return `<div class="navrow">${b(p, -1)}${b(n, 1)}</div>`;
 }
 function viewCable(jid, mark) {
-  const j = S.journals[jid], c = S.idx[jid].byMark.get(mark), rc = S.results[jid].cables[mark], s = cableStats(rc), locked = !!rc.closed;
+  const j = S.journals[jid], c = S.idx[jid].byMark.get(mark), rc = S.results[jid].cables[mark], s = cableStats(rc), closed = !!rc.closed, locked = closed || isViewer();      /* 3.7.0: locked — nothing can be changed; closed — handed over */
   setHeader({title: mark, sub: [hasNo(c) ? `${T('No.')} ${c.no}` : '', c.section || '', c.sheet ? T('sh.') + ' ' + c.sheet : ''].filter(Boolean).join(' · '),
              back: usesParts(jid) ? rL(jid, S.ui.list[jid] === '*' ? '*' : c.section) : rJ(jid), send: jid, onTitle: () => openCableSwitcher(jid, mark)});
   touchRecent(jid);
@@ -5092,7 +5157,7 @@ function viewCable(jid, mark) {
       if (sg.i < sd.length - 1 && !locked) body += `<button class="btn add seg" data-act="addSeg" data-i="${sg.i}">${T('＋ Add a tray to segment {n}', {n: sg.n})}</button>`;
     }
   } else body += empty ? (noDesign && c.routeNote ? '' : `<div class="card small muted">${T('The design gives no tray route for this cable. If it runs on trays, add them.')}</div>`) : `<ol class="route">${rowsOf(rc.entries)}</ol>`;
-  const stBlock = locked
+  const stBlock = closed
     ? `<div class="card stcard closed ${izKs0(jid, c) ? 'ks0' : ''}"><div class="lbl">${T('Cable status')}</div><div class="stval ${izKs0(jid, c) ? 'hoic' : 'okc'}">${T(HO_B[hoKind(jid, c, rc) || 'own'])}</div>
         <div class="small muted" style="margin:2px 2px 0">${hoDocTxt(jid, c, rc)} · ${T('changes in this journal are closed')}</div>
         <button class="btn" data-act="reopen" style="margin-top:10px">${T('Return to work…')}</button></div>`
@@ -5100,16 +5165,16 @@ function viewCable(jid, mark) {
         <button class="btn primary big" data-act="close" style="margin-top:10px">${T('Cable handed over…')}</button></div>`;
   view.classList.toggle('locked', locked);
   view.innerHTML = `
-    ${navRow(jid, mark)}${twinBox(jid, c)}${rvBox(jid, c, rc)}
-    <div class="cgrid"><div class="cA"><div class="card small ${locked ? (izKs0(jid, c) ? 'closed ks0' : 'closed') : ''}">
-      ${locked ? `<div class="closedbar ${izKs0(jid, c) ? 'ks0' : ''}">${izBar(jid, c, rc) || `✓ ${T('Handed over')} ${esc(fmtTime(rc.closedAt))} · ${T('changes are closed')}`}</div>` : ''}${izBox(jid, c, rc)}
+    ${navRow(jid, mark)}${viewerBar()}${twinBox(jid, c)}${rvBox(jid, c, rc)}
+    <div class="cgrid"><div class="cA"><div class="card small ${closed ? (izKs0(jid, c) ? 'closed ks0' : 'closed') : ''}">
+      ${closed ? `<div class="closedbar ${izKs0(jid, c) ? 'ks0' : ''}">${izBar(jid, c, rc) || `✓ ${T('Handed over')} ${esc(fmtTime(rc.closedAt))} · ${T('changes are closed')}`}</div>` : ''}${izBox(jid, c, rc)}
       <div class="tiny muted mono jline">${esc(j.id)}${vkChip(jid)}</div>
       <div>${noTag(c)}<b class="mono">${esc(c.mark)}</b></div>
       <div style="margin-top:6px"><span class="muted">${T('Type')}</span> <b>${esc(tx(c, 'type'))} ${esc(c.size || '')}</b></div>${factRow(jid, c)}
       <div style="margin-top:4px"><span class="muted">${T('From')}</span> ${esc(tx(c, 'from'))}${c.fromRoom ? ` <span class="muted">(${esc(c.fromRoom)})</span>` : ''}</div>
       <div style="margin-top:2px"><span class="muted">${T('To')}</span> ${esc(tx(c, 'to'))}${c.toRoom ? ` <span class="muted">(${esc(c.toRoom)})</span>` : ''}</div>
       ${c.protection && !pb ? `<div style="margin-top:2px"><span class="muted">${T('Protection')}</span> ${esc(trProt(c.protection))}</div>` : ''}
-      ${laidRow(jid, c, rc)}${opStrip(jid, c, rc)}${opLine(jid, c, rc)}
+      ${icRow(jid, c)}${laidRow(jid, c, rc)}${opStrip(jid, c, rc)}${opLine(jid, c, rc)}
       ${sd ? totalLenBox(c, rc) : lenBox(c, rc, {i: 0, len: c.len}, true)}
       ${s.total ? bar(s.checked, s.total) + `<div class="muted">${T('{a}/{b} trays checked', {a: s.checked, b: s.total})}${s.changes ? ` · <span class="blue">${plural(s.changes, 'change')}</span>` : ''}</div>` : ''}
     </div>
@@ -5133,8 +5198,8 @@ function viewCable(jid, mark) {
     ${connBlock(jid, c, rc)}</div></div>
     ${isWide() ? '' : navRow(jid, mark)}`;
   const fNote = $('#fNote'); let noteTimer = null;
-  fNote.oninput = () => { if (rc.closed) { fNote.value = rc.note || ''; return; } rc.note = fNote.value; clearTimeout(noteTimer); noteTimer = setTimeout(() => saveResult(jid), 500); };
-  fNote.onchange = () => { if (rc.closed) return; rc.note = fNote.value; commit(jid, mark, T('Note saved')); };
+  fNote.oninput = () => { if (rc.closed || isViewer()) { fNote.value = rc.note || ''; return; } rc.note = fNote.value; clearTimeout(noteTimer); noteTimer = setTimeout(() => saveResult(jid), 500); };
+  fNote.onchange = () => { if (rc.closed || isViewer()) return; rc.note = fNote.value; commit(jid, mark, T('Note saved')); };
   if (locked) fNote.onfocus = () => lockedToast();
   renderPhotos(jid, mark);
 }
@@ -5258,9 +5323,9 @@ function viewSettings() {
   view.innerHTML = `
     <div class="card"><div class="lbl">${T('Language')} / Language</div>
       <div class="tabs" style="margin:0"><button data-act="lang" data-l="en" class="${LANG === 'en' ? 'on' : ''}">English</button><button data-act="lang" data-l="ru" class="${LANG === 'ru' ? 'on' : ''}">Русский</button></div></div>
-    ${hasBase() ? `<div class="card"><div class="lbl">${T('You are logged in')}</div><b>${esc(S.settings.base.who || '')}</b>${isAdmin() ? ` <span class="chip blue">${T('administrator')}</span>` : ''}<div class="small muted">${esc(S.settings.base.mail || '')}${S.cat && S.cat.d ? `<br>${T('Compared with the design on {d}', {d: esc(fmtDate(S.cat.d))})}` : ''}</div><button class="btn" data-act="logOut" style="margin:10px 0 0">${T('Log out…')}</button></div>`
+    ${hasBase() ? `<div class="card"><div class="lbl">${T('You are logged in')}</div><b>${esc(S.settings.base.who || '')}</b>${isAdmin() ? ` <span class="chip blue">${T('administrator')}</span>` : ''}${isViewer() ? ` <span class="chip">${T('engineer')}</span>` : ''}<div class="small muted">${esc(S.settings.base.mail || '')}${S.cat && S.cat.d ? `<br>${T('Compared with the design on {d}', {d: esc(fmtDate(S.cat.d))})}` : ''}</div><button class="btn" data-act="logOut" style="margin:10px 0 0">${T('Log out…')}</button></div>`
       : `<div class="card"><label class="lbl" for="sName">${T('Your name (goes into the results file)')}</label>
-      <input class="inp" id="sName" value="${esc(S.settings.inspector || '')}" placeholder="${T('Name and surname')}" autocomplete="name">${baseId() ? `<button class="btn primary" data-act="login" style="margin:10px 0 0">${T('Log in')}</button>` : `<div class="small muted">${T('Not connected. New revisions come only as files.')}</div>`}</div>`}
+      <input class="inp" id="sName" value="${esc(S.settings.inspector || '')}" placeholder="${T('Name and surname')}" autocomplete="name">${baseId() ? `<button class="btn primary" data-act="login" style="margin:10px 0 0">${T('Log in')}</button>` : `<div class="small muted">${T('Not connected. New revisions come only as files.')}</div><label class="lbl" for="sLink" style="margin-top:14px">${T('Paste the access link')}</label><input class="inp" id="sLink" placeholder="https://…/#/in/…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary" data-act="useLink" style="margin:10px 0 6px">${T('Connect')}</button><div class="small muted">${T('If the program says «Not connected», paste here the link that the administrator has sent.')}</div>`}</div>`}
     <div class="card small">${T('Storage: ')}${st}</div>
     <button class="btn" data-act="backup">${T('Backup all data to a file')}</button>
     <button class="btn" data-act="restore">${T('Restore from a backup file')}</button>
@@ -5303,6 +5368,7 @@ function viewHelp() {
   <p><b>6. Mistake?</b> Tap <b>Undo</b> in the message at the bottom, or tap the tray code → <b>Clear mark</b>.</p>
   <p><b>7. Marks go to the base by themselves.</b> Nothing has to be sent. At the top you see <b>in the base</b> or <b>waiting</b> and the number of lines: they are saved here and go as soon as there is internet. Marks of other people on the same journals come to you the same way. Two people have marked one line: the later mark stands, both are kept in the history of the base. Photos stay on your device.</p>
   <p><b>File instead of the base.</b> Without the login (or: tap <b>in the base</b> → <b>Save the marks to a file…</b>) the old way works: <b>Send</b> (top right) → Telegram/WhatsApp → your supervisor. Each journal is a separate file. No signal? Telegram sends it automatically when the signal is back. Each file contains <b>all</b> your work so far — always send the newest one.</p>
+  <p><b>Access, the engineer, the incoming inspection (3.7.0).</b> The program knows its base by itself: no link is needed to log in. If it says «Not connected» — <b>⚙ → Paste the access link</b>. A new person opens the program, taps <b>First time: request access</b>, writes the surname, the name and the mail and makes up a password at once; the administrator taps <b>Allow</b> and chooses what the person does: <b>marks the laying</b> or <b>engineer</b>. After that the person logs in with the mail or with the surname and the name (in any order) and the password. The administrator sends the link with <b>🔗 Give access…</b>. An <b>engineer</b> sees all journals, lines, tasks and marks, saves IKJ, forms and tables to Excel, but cannot mark the laying or issue tasks. <b>🧾 Incoming inspection (F-K1)</b> — in a journal and in a building: how much cable the journal needs and how much has passed the inspection for this set by the F-K1 register, the acts, the couplings, and at every line — the drum, the F-K1 and how they agree. The data come from the office; the scans of the acts are not read yet.</p>
   <p><b>The journal in the form of the ASE base (3.6.0).</b> In a journal, in a building and on the first screen (there — a unit or the whole base in one table): <b>🗄 In the form of the ASE base</b> — an Excel of 35 columns, one row for a cable, as ASE keeps its cable base: the length and the route by the design, the coordinates of the ends, the group, the class, the voltage and ТУ. What the design does not print stays empty; the sheet «Проверка» says what is missing and what was read only once.</p>
   <p><b>What «handed over» stands on (3.6.0).</b> Every handed-over line says by what document. <b>Handed over, key closed</b> — green: the documents of the КС are handed over, that is laying and connection. <b>Handed over by IKJ</b> — the IKJ is signed, the key is not closed yet; the line is counted as handed over. <b>Handed over by F-2</b> — F-2 is signed in an act of РПК; the line stays open for the IKJ. <b>Handed over by F-2 and IKJ</b> — both. <b>Handed over for commissioning</b> — F-31A in an act of РПК. A line closed in the program without a document has an outlined mark. «Keys of the building» names first the keys that are not closed while their lines are handed over. The card of a cable for the forms shows what is known from the specification; what was read only once must be compared with the sheet and saved.</p>
   <p><b>Handed over for commissioning (3.5.1).</b> A line that stands in an F-31A of an accepted act of РПК is shown as «by the documents handed over for commissioning». It is not closed by that: the hand-over of the line is F-2. In the forms for commissioning such lines are not ticked by themselves.</p>
@@ -5355,6 +5421,7 @@ const HELP_RU = `<div class="card help">
   <p><b>6. Ошибка?</b> Нажмите <b>Отменить</b> в сообщении внизу или код полки → <b>Снять отметку</b>.</p>
   <p><b>7. Отметки уходят в базу сами.</b> Отправлять ничего не нужно. Вверху видно <b>в базе</b> или <b>ждут</b> и число линий: они сохранены здесь и уйдут, как только появится интернет. Отметки других людей в тех же журналах приходят к вам так же. Если одну линию отметили двое, остаётся более поздняя отметка, обе хранятся в истории базы. Фото остаются на вашем устройстве.</p>
   <p><b>Файлом, без базы.</b> Если входа нет (или так: нажмите <b>в базе</b> → <b>Сохранить отметки в файл…</b>), работает прежний способ: <b>Отправить</b> (вверху справа) → Telegram → руководителю. Каждый журнал — отдельный файл. Нет связи — Telegram отправит, когда связь появится. В каждом файле <b>вся</b> работа на момент отправки — отправляйте самый свежий.</p>
+  <p><b>Вход, инженер, входной контроль (3.7.0).</b> Программа сама знает свою базу: ссылка для входа не нужна. Если написано «Не подключено» — <b>⚙ → Вставить ссылку доступа</b>. Новый человек открывает программу, нажимает <b>Первый раз: запросить доступ</b>, пишет фамилию, имя, почту и сразу придумывает пароль; администратор нажимает <b>Разрешить</b> и выбирает, что человек делает: <b>отмечает прокладку</b> или <b>инженер</b>. После этого человек входит по почте или по фамилии и имени (в любом порядке) и паролю. Ссылку человеку администратор отправляет кнопкой <b>🔗 Предоставить доступ…</b>. <b>Инженер</b> видит все журналы, линии, задания и отметки, выгружает ИКЖ, формы и таблицы в Excel, но отметить прокладку и выдать задание не может. <b>🧾 Входной контроль (F-K1)</b> — в журнале и в здании: сколько кабеля нужно по журналу и сколько прошло ВК на этот комплект по журналу учёта F-K1, акты, муфты, а у каждой линии — барабан, F-K1 и итог сверки. Данные готовит офис; сканы актов пока не читались.</p>
   <p><b>Журнал в форме базы АСЭ (3.6.0).</b> В журнале, в здании и на первом экране (там — блок или вся база одной таблицей): <b>🗄 В форме базы АСЭ</b> — Excel в 35 граф, одна строка на кабель, как АСЭ ведёт кабельную базу: длина и трасса по проекту, координаты концов, группа, класс, напряжение и ТУ. Чего в рабочке нет, то пусто; на листе «Проверка» — чего не хватает и что прочитано с листа один раз.</p>
   <p><b>На чём стоит «сдана» (3.6.0).</b> У каждой сданной линии видно, каким документом она сдана. <b>Сдана, ключ закрыт</b> — зелёная: ИД по КС сдана, это прокладка и подключение. <b>Сдана по ИКЖ</b> — ИКЖ подписан, ключ ещё не закрыт; линия считается сданной. <b>Сдана по F-2</b> — F-2 подписана в акте РПК; линия остаётся открытой для ИКЖ. <b>Сдана по F-2 и ИКЖ</b> — есть и то и другое. <b>Сдана под ПНР</b> — F-31A в акте РПК. Линия, закрытая в программе без документа, помечена контуром. В «Ключах здания» первыми названы ключи, которые не закрыты, а линии по ним сданы. В карточке кабеля для форм видно, что известно из спецификации; прочитанное один раз надо сверить с листом и сохранить.</p>
   <p><b>Сдана под ПНР (3.5.1).</b> Линия, которая стоит в F-31A принятого акта РПК, показана как «по документам сдана под ПНР». Линию это не закрывает: сдача линии — F-2. В формах «Под ПНР» такие линии сами не отмечаются.</p>
@@ -5749,7 +5816,7 @@ function baseErrText(e) {
 }
 const fpOf = j => (j && j.fp) || '';
 /* the screens that may be redrawn by themselves: nobody is typing and no sheet is open */
-const calmView = () => !sheetOpen() && ['home', 'folder', 'journal', 'upd', 'settings', 'who', 'adm', 'lines', 'cable', 'tasks', 'task'].includes(parseRoute().v) && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+const calmView = () => !sheetOpen() && ['home', 'folder', 'journal', 'upd', 'settings', 'who', 'adm', 'lines', 'cable', 'tasks', 'task', 'ic', 'icb'].includes(parseRoute().v) && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
 const calmRender = () => { if (calmView()) { const y = window.scrollY; render(); window.scrollTo(0, y); } };
 async function saveCat(cat) { S.cat = cat; statCache.clear(); await Store.set('catalog', cat); }
 async function baseCheck(force) {
@@ -5761,6 +5828,7 @@ async function baseCheck(force) {
     if (o.cat) await saveCat(o.cat);
     Object.assign(b, {at: nowIso(), who: o.who || b.who || '', role: o.role || '', tk: !!o.tk}); S.net.asks = o.asks || 0; if (o.tk) { TK.tn = o.tn; TK.tep = o.tep || ''; }      /* 3.4.0: the base keeps the tasks */
     if (o.who) S.settings.inspector = o.who;
+    if (o.vk && (!S.vk || S.vk.ver !== o.vk)) icGet();      /* 3.7.0: the incoming inspection has changed in the base */
     { const on = o.mn !== undefined; syClock(o.t); SY.mn = o.mn; SY.ep = o.ep || ''; if (on !== !!b.mk) { b.mk = on; if (on) journalIds().forEach(syScan); } }      /* 3.2.0: the base takes marks; the number of the last change there */
     S.net.err = ''; await saveSettings();
     for (const id of journalIds()) {
@@ -5892,7 +5960,7 @@ function syItem(jid, m, h) {
 }
 
 /* ---- the exchange: first what waits here, then what is new there; in portions, until there is nothing left */
-const syGoes = id => { const w = syRec(S.results[id]).w, b = SY.bad[id] || {}; return [...(SY.d[id] || [])].filter(([m, h]) => !w[m] && b[m] !== h); };      /* a line whose newer copy waits for a quiet screen goes after it; a line the base has refused waits for a change */
+const syGoes = id => { if (isViewer()) return []; const w = syRec(S.results[id]).w, b = SY.bad[id] || {}; return [...(SY.d[id] || [])].filter(([m, h]) => !w[m] && b[m] !== h); };      /* a line whose newer copy waits for a quiet screen goes after it; a line the base has refused waits for a change */
 async function syGo() {
   clearTimeout(SY.tm); if (!syOn() || SY.busy || (navigator.onLine === false && !window.__ikjBase)) return false;
   SY.busy = true; let ok = false, idle = 0; const key = S.settings.base.k;
@@ -7038,7 +7106,8 @@ async function pwKeys(mail, pw) {
 const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a))), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function keepAcc(o, ak) {      /* so that the same person can come in again without internet */
   const iv = crypto.getRandomValues(new Uint8Array(12)), box = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, ak, new TextEncoder().encode(o.k));
-  S.settings.accs = [{mail: o.mail, who: o.who, role: o.role || '', iv: b64(iv), box: b64(box)}, ...accs().filter(a => a.mail !== o.mail)].slice(0, 12);
+  const was = accs().find(a => a.mail === o.mail);      /* 3.7.0: nk — the login by the surname and the name is set up in the base for this name */
+  S.settings.accs = [Object.assign({mail: o.mail, who: o.who, role: o.role || '', iv: b64(iv), box: b64(box)}, was && was.nk ? {nk: was.nk} : {}), ...accs().filter(a => a.mail !== o.mail)].slice(0, 12);
 }
 async function openAcc(mail, ak) {
   const a = accs().find(x => x.mail === mail); if (!a) return null;
@@ -7062,27 +7131,30 @@ function openLogOut() {
     if (act === 'out' || act === 'forget') { closeSheet(); logOut(act === 'forget'); } });
 }
 const LG_ERR = {mail: 'Check the mail address.', name: 'Write the surname and the name in letters.', wait: 'The code has just been sent. Wait a minute.', many: 'Too many attempts. Try again in an hour.', quota: 'The base has sent all letters for today. Send the request without a code.', send: 'The letter did not go. Try again.',
-  code: 'The code is not right.', old: 'The code is out of date. Ask for a new one.', bad: 'The mail or the password is not right.', slow: 'Too many attempts. Try again in 15 minutes.', off: 'The administrator has closed the access.', req: 'The request is not found. Send a new one.', done: 'The password for this request is already set. Log in.', pw: 'The password did not go. Try again.', base: 'The base answered with an error. Tell the office.'};
+  code: 'The code is not right.', old: 'The code is out of date. Ask for a new one.', bad: 'The mail (or the surname and the name) or the password is not right.', slow: 'Too many attempts. Try again in 15 minutes.', off: 'The administrator has closed the access.', req: 'The request is not found. Send a new one.', done: 'The password for this request is already set. Log in.', pw: 'The password did not go. Try again.', base: 'The base answered with an error. Tell the office.'};
 const lgErr = e => (e && e.base ? T(LG_ERR[e.base] || LG_ERR.base) : T('No connection with the base. Try again when there is internet.'));
 let lgBusy = false, lgMsg = '';
 async function lgTo(step, more) { S.settings.login = Object.assign(LG(), {step}, more || {}); lgMsg = ''; await saveSettings(); if (location.hash.startsWith('#/in')) render(); else go('#/in'); }
 const lgIn = (id, label, val, attrs) => `<label class="lf"><span>${label}</span><input class="inp" id="${id}" value="${esc(val || '')}" ${attrs || ''}></label>`;
 const MAIL_IN = 'type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="name@mail.com"';
+const WHO_IN = 'type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@mail.com"';      /* 3.7.0: the mail or the surname and the name */
 function viewLogin(g) {
   const b = S.settings.base, L = LG(), st = g === 'off' ? 'off' : (L.step || 'in'); let h = '';
   setHeader({title: 'IKJ Field', sub: T('Cable route check — as-built journal')});
   const msg = `<div id="lgMsg" class="${lgMsg ? 'errbox' : 'hidden'}" role="alert">${esc(lgMsg)}</div>`, back = `<button class="link" data-act="lg" data-s="in">${T('Back to login')}</button>`;
   if (st === 'off') h = `<h2>${T('The access is closed')}</h2><p>${T('The administrator has closed the access of {n}. Journals and marks on this device are kept.', {n: `<b>${esc(b.who || b.mail || '')}</b>`})}</p>
     <button class="btn primary big" data-act="lgAgain">${T('Check again')}</button><button class="btn" data-act="lgOther">${T('Another person')}</button>`;
-  else if (st === 'new' || st === 'pw') h = `<h2>${st === 'new' ? T('Request access') : T('New password')}</h2><p class="small muted">${st === 'new' ? T('A code will come to your mail, then the administrator will allow the access.') : T('A code will come to your mail. The administrator will confirm, and you will make up a new password.')}</p>${msg}
-    ${st === 'new' ? lgIn('lgF', T('Surname'), L.fam, 'autocomplete="family-name"') + lgIn('lgN', T('Name'), L.name, 'autocomplete="given-name"') : ''}${lgIn('lgM', T('Mail, any'), L.mail, MAIL_IN)}
-    <button class="btn primary big" data-act="lgCode">${T('Get the code')}</button>${st === 'new' ? `<button class="btn" data-act="lg" data-s="in">${T('I have a password: log in')}</button>` : back}`;
+  else if (st === 'new' || st === 'pw') h = `<h2>${st === 'new' ? T('Request access') : T('New password')}</h2><p class="small muted">${st === 'new' ? T('Make up a password right away. The administrator will allow the access, and you will log in with this mail or with the surname and the name, and this password.') : T('Write the mail you have the access with and make up a new password. The administrator will confirm it, and the new password will work.')}</p>${msg}
+    ${st === 'new' ? lgIn('lgF', T('Surname'), L.fam, 'autocomplete="family-name"') + lgIn('lgN', T('Name'), L.name, 'autocomplete="given-name"') : ''}${lgIn('lgM', T('Mail, any'), (L.mail || '').includes('@') ? L.mail : '', MAIL_IN)}
+    <label class="lf"><span>${st === 'new' ? T('Password') : T('New password')}</span><input class="inp" id="lgP" type="password" autocomplete="new-password"></label><label class="lf"><span>${T('Once more')}</span><input class="inp" id="lgP2" type="password" autocomplete="new-password"></label>
+    <label class="lshow"><input type="checkbox" id="lgShow"> ${T('Show the password')}</label>
+    <button class="btn primary big" data-act="lgSend">${T('Send the request')}</button>${st === 'new' ? `<button class="btn" data-act="lg" data-s="in">${T('I have a password: log in')}</button>` : back}`;      /* 3.7.0: the password is made up with the request; the code from a letter is not asked */
   else if (st === 'code') h = `<h2>${T('Code from the letter')}</h2><p class="small muted">${T('The letter has gone to {m}. Look into «Spam» as well.', {m: `<b>${esc(L.mail)}</b>`})}</p>${msg}
     <label class="lf"><span>${T('6 digits')}</span><input class="inp code6" id="lgC" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
     <button class="btn primary big" data-act="lgAsk">${T('Send the request')}</button>
     <button class="btn" data-act="lgCode">${T('Send the code again')}</button><button class="btn" data-act="lgNoCode">${T('No letter: request without a code')}</button>${back}`;
-  else if (st === 'wait') h = `<h2>${T('The request has gone')}</h2><p>${T('The administrator will allow the access, and a window for your password will open here. You may close the program: the request will not be lost.')}</p>${msg}
-    <p class="small muted">${esc([L.fam, L.name].filter(Boolean).join(' '))}${L.fam ? '<br>' : ''}${esc(L.mail)}${L.at ? `<br>${esc(fmtTime(L.at))}` : ''}${L.nocode ? `<br><b class="warnc">${T('The mail is not confirmed: the administrator will ask you himself.')}</b>` : ''}</p>
+  else if (st === 'wait') h = `<h2>${T('The request has gone')}</h2><p>${L.pwk ? T('The administrator will allow the access, and the program will open. You may close it: the request will not be lost. Then log in with your password.') : T('The administrator will allow the access, and a window for your password will open here. You may close the program: the request will not be lost.')}</p>${msg}
+    <p class="small muted">${esc([L.fam, L.name].filter(Boolean).join(' '))}${L.fam ? '<br>' : ''}${esc(L.mail)}${L.at ? `<br>${esc(fmtTime(L.at))}` : ''}${L.nocode && !L.pwk ? `<br><b class="warnc">${T('The mail is not confirmed: the administrator will ask you himself.')}</b>` : ''}</p>
     <button class="btn primary big" data-act="lgState">${T('Check now')}</button><button class="link" data-act="lg" data-s="${L.kind === 'pw' ? 'pw' : 'new'}">${T('Send another request')}</button>`;
   else if (st === 'no') h = `<h2>${T('The access is not given')}</h2><p>${T('The administrator has declined the request. Ask him in person.')}</p><button class="btn primary big" data-act="lg" data-s="new">${T('Request again')}</button>${back}`;
   else if (st === 'set') h = `<h2>${T('Make up a password')}</h2><p class="small muted">${T('The access is open. At least 6 characters. With this password you log in on the phone and on the computer.')}</p>${msg}
@@ -7091,9 +7163,9 @@ function viewLogin(g) {
     <label class="lshow"><input type="checkbox" id="lgShow"> ${T('Show the password')}</label><button class="btn primary big" data-act="lgSet">${T('Save and enter')}</button>`;
   else {
     const known = accs();
-    h = `<h2>${T('Login')}</h2>${b && b.why === 'key' && b.out && !lgMsg ? `<div class="warnbox">${T('Log in again: the password was changed or the access was closed. Your marks are in place.')}</div>` : ''}${msg}
+    h = `<h2>${T('Login')}</h2>${b && b.why === 'key' && b.out && !lgMsg ? `<div class="warnbox">${T('Log in again: the password was changed or the access was closed. Your marks are in place.')}</div>` : ''}${L.open && !lgMsg ? `<div class="info">${T('The access is open. Log in with your password.')}</div>` : ''}${msg}
     ${known.length ? `<div class="lacc">${known.map(a => `<button class="chip2 ${a.mail === L.mail ? 'on' : ''}" data-act="lgAcc" data-m="${esc(a.mail)}">${esc(a.who)}</button>`).join('')}</div>` : ''}
-    ${lgIn('lgM', T('Mail'), L.mail, MAIL_IN)}<label class="lf"><span>${T('Password')}</span><input class="inp" id="lgP" type="password" autocomplete="current-password"></label>
+    ${lgIn('lgM', T('Mail or surname and name'), L.mail, WHO_IN)}<label class="lf"><span>${T('Password')}</span><input class="inp" id="lgP" type="password" autocomplete="current-password"></label>
     <button class="btn primary big" data-act="lgIn">${T('Enter')}</button><button class="btn" data-act="lg" data-s="new">${T('First time: request access')}</button><button class="link" data-act="lg" data-s="pw">${T('Forgot the password')}</button>`;
   }
   view.innerHTML = `<div class="login card">${h}${langRow()}</div>${gate() ? '' : `<button class="btn" data-act="openHome">${T('Later: go to my journals')}</button>`}`;
@@ -7107,10 +7179,10 @@ async function lgRun(el, f) {
   if (lgBusy) return; lgBusy = true; lgSay(''); const t = el && el.textContent; if (el) { el.disabled = true; el.textContent = T('One moment…'); }
   try { await f(); } catch (e) { console.warn('login', e); lgSay(lgErr(e)); } finally { lgBusy = false; if (el && el.isConnected) { el.disabled = false; el.textContent = t; } }
 }
-function lgKeep() { const L = LG(), v = (id, k, f) => { const x = $(id); if (x) L[k] = f ? f(x.value) : x.value.trim(); }; v('#lgF', 'fam'); v('#lgN', 'name'); v('#lgM', 'mail', cleanMail); return L; }
+function lgKeep() { const L = LG(), v = (id, k, f) => { const x = $(id); if (x) L[k] = f ? f(x.value) : x.value.trim(); }; v('#lgF', 'fam'); v('#lgN', 'name'); v('#lgM', 'mail', x => (x.includes('@') ? cleanMail(x) : x.trim().replace(/\s+/g, ' '))); return L; }
 async function lgAct(act, el) {
   const L = lgKeep();
-  if (act === 'lg') return lgTo(el.dataset.s, {kind: el.dataset.s === 'pw' ? 'pw' : 'new'});
+  if (act === 'lg') return lgTo(el.dataset.s, {kind: el.dataset.s === 'pw' ? 'pw' : 'new', open: 0});
   if (act === 'lgAcc') { L.mail = el.dataset.m; lgMsg = ''; await saveSettings(); render(); const p = $('#lgP'); if (p) p.focus(); return; }
   if (act === 'lgOther') { S.settings.base = {id: baseId(), must: S.settings.base.must || '', out: true}; return lgTo('in', {mail: ''}); }
   if (act === 'lgAgain') return lgRun(el, async () => { const b = S.settings.base; Object.assign(b, {off: false, why: ''}); await lgTo('in', {mail: b.mail || L.mail}); });
@@ -7121,26 +7193,52 @@ async function lgAct(act, el) {
   if (act === 'lgAsk' || act === 'lgNoCode') {
     const code = act === 'lgAsk' ? $('#lgC').value.replace(/\D/g, '') : ''; if (act === 'lgAsk' && code.length !== 6) return lgSay(T('The code has 6 digits.'));
     return lgRun(el, async () => {
-      let o; try { o = await baseCall({a: 'ask', mail: L.mail, code, fam: L.fam || '', name: L.name || '', dev: devName(), app: APP_VERSION}); }
+      const K = code && lgKeys && lgKeys.mail === L.mail ? lgKeys : null;      /* 3.7.0: the password made up with the request goes together with the code */
+      let o; try { o = await baseCall(Object.assign({a: 'ask', mail: L.mail, code, fam: L.fam || '', name: L.name || '', dev: devName(), app: APP_VERSION}, K ? Object.assign({pw: K.pw}, K.pwn ? {pwn: K.pwn, nk: K.nk} : {}) : {})); }
       catch (e) { if (e.base === 'name' && L.step === 'code') { await lgTo('new', {kind: 'new'}); lgSay(T('There is no access for this mail yet. Write the surname and the name.')); return; } throw e; }
-      await lgTo(o.st === 'ok' ? 'set' : 'wait', {req: o.req, at: nowIso(), nocode: !code, kind: o.kind});
+      if (o.st === 'done') { if (!(await lgAuto(L.mail))) await lgTo('in', {open: 1}); return; }
+      await lgTo(o.st === 'ok' ? 'set' : 'wait', {req: o.req, at: nowIso(), nocode: !code, kind: o.kind, pwk: !!o.pwk});
+    });
+  }
+  if (act === 'lgSend') {      /* 3.7.0: the request goes together with the password; the base keeps only its fingerprint */
+    const p = $('#lgP').value, p2 = $('#lgP2').value, isNew = L.step === 'new';
+    if (isNew && !(fioPart(L.fam) && fioPart(L.name))) return lgSay(T(LG_ERR.name)); if (!okMail(L.mail || '')) return lgSay(T(LG_ERR.mail));
+    if (p.length < 6) return lgSay(T('At least 6 characters.')); if (p !== p2) return lgSay(T('The passwords are different.'));
+    return lgRun(el, async () => {
+      const x = await pwKeys(L.mail, p), km = await pwMat(p), nk = isNew ? nameKey(fioPart(L.fam) + ' ' + fioPart(L.name)) : '', q = {a: 'ask', mail: L.mail, fam: isNew ? L.fam : '', name: isNew ? L.name : '', pw: x.pw, dev: devName(), app: APP_VERSION};
+      if (nk.indexOf(' ') > 0) { q.nk = nk; q.pwn = await pwKeyN(nk, p); }
+      let o; try { o = await baseCall(q); } catch (e) { if (e.base === 'name' && !isNew) { await lgTo('new', {kind: 'new'}); lgSay(T('There is no access for this mail yet. Write the surname and the name.')); return; } throw e; }
+      if (o.st === 'code') { lgKeys = {mail: L.mail, pw: x.pw, ak: x.ak, km, pwn: q.pwn || '', nk: q.nk || ''}; await lgTo('code', {kind: isNew ? 'new' : 'pw', open: 0}); if (o.ce) lgSay(lgErr({base: o.ce})); return; }      /* the mail of the administrator: nobody can allow it, so it is confirmed by the code from the letter */
+      lgKeys = o.pwk ? {mail: L.mail, pw: x.pw, ak: x.ak, km} : null;
+      if (o.st === 'done') { if (!(await lgAuto(L.mail))) await lgTo('in', {open: 1}); return; }
+      await lgTo(o.st === 'ok' ? 'set' : 'wait', {req: o.req, at: nowIso(), nocode: true, pwk: !!o.pwk, kind: o.kind, open: 0});
     });
   }
   if (act === 'lgState') return lgRun(el, async () => { if (!(await lgPoll())) toast(T('No answer yet')); });
   if (act === 'lgSet') {
     const p = $('#lgP').value, p2 = $('#lgP2').value; if (p.length < 6) return lgSay(T('At least 6 characters.')); if (p !== p2) return lgSay(T('The passwords are different.'));
-    return lgRun(el, async () => { const x = await pwKeys(L.mail, p); let o; try { o = await baseCall({a: 'setpw', req: L.req, pw: x.pw, dev: devName(), app: APP_VERSION}); } catch (e) { if (e.base === 'done') { await lgTo('in'); lgSay(lgErr(e)); return; } if (e.base === 'req') { await lgTo('new'); lgSay(lgErr(e)); return; } throw e; } await comeIn(o, x.ak); });
+    return lgRun(el, async () => { const x = await pwKeys(L.mail, p), nk = nameKey(LG().who || ''), more = nk.indexOf(' ') > 0 ? {nk, pwn: await pwKeyN(nk, p)} : {}; let o; try { o = await baseCall(Object.assign({a: 'setpw', req: L.req, pw: x.pw, dev: devName(), app: APP_VERSION}, more)); } catch (e) { if (e.base === 'done') { await lgTo('in'); lgSay(lgErr(e)); return; } if (e.base === 'req') { await lgTo('new'); lgSay(lgErr(e)); return; } throw e; } await comeIn(o, x.ak); });
   }
-  if (act === 'lgIn') {
-    const p = $('#lgP').value; if (!okMail(L.mail || '')) return lgSay(T(LG_ERR.mail)); if (!p) return lgSay(T('Enter the password.'));
+  if (act === 'lgIn') {      /* 3.7.0: the mail, or the surname and the name in any order */
+    const p = $('#lgP').value, w = (L.mail || '').trim(), byName = !w.includes('@');
+    if (!w) return lgSay(T('Enter the mail or the surname and the name.'));
+    if (byName ? nameKey(w).indexOf(' ') < 0 : !okMail(cleanMail(w))) return lgSay(byName ? T('Write the surname and the name, or the mail.') : T(LG_ERR.mail));
+    if (!p) return lgSay(T('Enter the password.'));
     return lgRun(el, async () => {
-      const x = await pwKeys(L.mail, p), a = await openAcc(L.mail, x.ak);
-      if (a) {      /* this person has already worked on this device */
-        try { const o = await baseCall({a: 'list', k: a.k, v: (S.cat && S.cat.ver) || '', app: APP_VERSION}); return await comeIn(Object.assign(a, {who: o.who || a.who, role: o.role || ''}), x.ak); }
-        catch (e) { if (!e.base || e.base === 'answer' || e.base === 'base') { await comeIn(a, x.ak, true); toast(T('No connection: you work with what is on this device.')); return; } }
+      let mail = byName ? '' : cleanMail(w); const nk = byName ? nameKey(w) : '', mark = (m, k) => { const a = accs().find(y => y.mail === m); if (a && a.nk !== k) { a.nk = k; saveSettings(); } };
+      if (byName) { const loc = accs().filter(a => nameKey(a.who) === nk); if (loc.length === 1) mail = loc[0].mail; }      /* the person has worked on this device: the mail is known here, so the login works without internet as well */
+      if (mail) {
+        const x = await pwKeys(mail, p), a = await openAcc(mail, x.ak);
+        if (a) {      /* this person has already worked on this device */
+          try { const o = await baseCall({a: 'list', k: a.k, v: (S.cat && S.cat.ver) || '', app: APP_VERSION}), who = o.who || a.who; await comeIn(Object.assign(a, {who, role: o.role || ''}), x.ak); if (a.nk !== nameKey(who)) lgName(who, mail, p, x.pw); return; }
+          catch (e) { if (!e.base || e.base === 'answer' || e.base === 'base') { await comeIn(a, x.ak, true); toast(T('No connection: you work with what is on this device.')); return; } }
+        }
+        let o; try { o = await baseCall({a: 'login', mail, pw: x.pw, dev: devName(), app: APP_VERSION}); } catch (e) { if (!e.base) { lgSay(accs().some(y => y.mail === mail) ? T('No connection, and the password does not fit this device.') : T('The first login on this device needs internet.')); return; } throw e; }
+        await comeIn(o, x.ak); if (o.nn) lgName(o.who, mail, p, x.pw); else mark(mail, nameKey(o.who));
+        return;
       }
-      let o; try { o = await baseCall({a: 'login', mail: L.mail, pw: x.pw, dev: devName(), app: APP_VERSION}); } catch (e) { if (!e.base) { lgSay(accs().some(y => y.mail === L.mail) ? T('No connection, and the password does not fit this device.') : T('The first login on this device needs internet.')); return; } throw e; }
-      await comeIn(o, x.ak);
+      let o; try { o = await baseCall({a: 'login', name: w, pwn: await pwKeyN(nk, p), dev: devName(), app: APP_VERSION}); } catch (e) { if (!e.base) { lgSay(T('The first login on this device needs internet.')); return; } throw e; }      /* the base finds the person by the name and tells the mail to the one who has come in */
+      const x = await pwKeys(o.mail, p); await comeIn(o, x.ak); mark(o.mail, nk);
     });
   }
 }
@@ -7149,10 +7247,149 @@ async function lgPoll() {
   const L = LG(); if (L.step !== 'wait' || !L.req) return false;
   let o; try { o = await baseCall({a: 'state', req: L.req}); } catch (e) { if (e.base !== 'req') throw e; await lgTo(L.kind === 'pw' ? 'pw' : 'new'); lgSay(lgErr(e)); return true; }
   if (LG().step !== 'wait' || o.st === 'wait') return false;
-  if (o.st === 'ok') await lgTo('set', {mail: o.mail || L.mail}); else if (o.st === 'done') await lgTo('in'); else if (o.st === 'old') { await lgTo(L.kind === 'pw' ? 'pw' : 'new'); lgSay(T('This request was replaced by a newer one.')); } else await lgTo('no');
+  if (o.st === 'ok') await lgTo('set', {mail: o.mail || L.mail, who: o.who || ''}); else if (o.st === 'done') { if (!(await lgAuto(o.mail || L.mail))) await lgTo('in', {mail: o.mail || L.mail, open: 1}); }      /* 3.7.0: the password came with the request */ else if (o.st === 'old') { await lgTo(L.kind === 'pw' ? 'pw' : 'new'); lgSay(T('This request was replaced by a newer one.')); } else await lgTo('no');
   return true;
 }
 setInterval(() => { if (document.visibilityState === 'visible' && !lgBusy && baseId() && !hasBase() && LG().step === 'wait') lgPoll().catch(() => {}); }, 12000);
+
+/* ================================================================ 3.7.0: the engineer; the request with a password; login by the surname and the name; the access link
+   An engineer (role «eng») sees everything and changes nothing: the marks are put by the electrical installation department, and the base
+   refuses his marks as well. Every button goes through onAct(): for an engineer only the actions of VIEW_ACTS pass — anything new is closed
+   until it is put into the list. The person makes up the password together with the request; after «Allow» he logs in at once, with the mail
+   or with the surname and the name. The base never tells the mail by a surname: the login by the name has its own fingerprint of the password. */
+const isViewer = () => hasBase() && S.settings.base.role === 'eng';
+const VIEW_ACTS = new Set(['openJ', 'openB', 'openR', 'openU', 'doU', 'later', 'openHome', 'gqClr', 'openP', 'dfShow', 'allLines', 'flt', 'unit', 'getJ', 'getAll', 'baseNow', 'login', 'logOut',
+  'lg', 'lgAcc', 'lgOther', 'lgAgain', 'lgCode', 'lgAsk', 'lgNoCode', 'lgState', 'lgSet', 'lgIn', 'lgSend', 'who', 'openK', 'ckF', 'adm', 'tabP', 'backList', 'xls', 'resX', 'resDel', 'resPart',
+  'xpAdd', 'xpDel', 'xpClr', 'xpGo', 'loadJ', 'help', 'install', 'tab', 'openC', 'openGC', 'openT', 'openGT', 'navC', 'delJ', 'photo', 'lang', 'openTasks', 'ttab', 'openTask', 'tkNow', 'cal',
+  'forms', 'fmPick', 'fmCab', 'fmGo', 'fmIkj', 'taskChk', 'stChk', 'calAsk', 'aseAsk', 'ase', 'taskXls', 'taskFile', 'delTask', 'sumX', 'backup', 'useLink', 'share', 'ic', 'icb', 'icF']);
+const viewerBar = () => (isViewer() ? `<div class="vwbar">${T('You are logged in as an engineer: you see everything, the marks are put by the electrical installation department.')}</div>` : '');
+/* the surname and the name in any order, in any letters, «ё» as «е» → one string to compare. The base has the same function. */
+const nameKey = v => String(v == null ? '' : v).normalize('NFC').toLowerCase().replace(/\u0451/g, '\u0435').replace(/[^a-z\u00c0-\u024f\u0400-\u04ff\u0980-\u09ff\u200c\u200d.'\u2019-]+/g, ' ').split(' ').filter(Boolean).sort().join(' ').slice(0, 90);
+const fioPart = s => String(s || '').replace(/[^A-Za-z\u00C0-\u024F\u0400-\u04FF\u0980-\u09FF\u200C\u200D\s.'\u2019-]/g, ' ').replace(/^[\s.'\u2019-]+/, '').replace(/\s+/g, ' ').trim().slice(0, 40);      /* as the base cleans a name */
+/* the fingerprint of the password for the login by the surname and the name: the salt is the name, not the mail */
+const pwMat = pw => crypto.subtle.importKey('raw', new TextEncoder().encode(String(pw).normalize('NFC')), 'PBKDF2', false, ['deriveBits']);      /* the password as a key that cannot be read back */
+async function pwKeyN(nk, pw) {
+  const te = new TextEncoder(), km = typeof pw === 'string' ? await pwMat(pw) : pw;
+  const b = new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('ikj-field|n|' + nk), iterations: 200000}, km, 256));
+  return [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+let lgKeys = null;      /* the keys of the password made up with the request: in memory only, while the window is open */
+/* the administrator has allowed while the window was open: come in without typing the password again */
+async function lgAuto(mail) {
+  const K = lgKeys; if (!K || K.mail !== mail) return false;
+  try { const o = await baseCall({a: 'login', mail, pw: K.pw, dev: devName(), app: APP_VERSION}); lgKeys = null; await comeIn(o, K.ak); if (o.nn && K.km) lgName(o.who, mail, K.km, K.pw); return true; } catch (e) { console.warn('auto login', e); return false; }
+}
+/* the login by the surname and the name is set up by the program itself while it holds the password: the base says when it has none (nn) */
+async function lgName(who, mail, p, pw) {
+  try {
+    const nk = nameKey(who); if (nk.indexOf(' ') < 0) return;
+    await baseCall({a: 'pwn', mail, pw, pwn: await pwKeyN(nk, p), nk});
+    const a = accs().find(x => x.mail === mail); if (a) { a.nk = nk; await saveSettings(); }
+  } catch (e) { console.warn('login by the name', e); }
+}
+/* ---- the access link: the administrator sends it, the person requests the access himself */
+const accessLink = () => `${location.origin}${location.pathname}#/in/${baseId()}`;
+function openShare() {
+  if (!baseId()) return; const u = accessLink(), can = typeof navigator.share === 'function';
+  openSheet(`<div class="sh-title"><div class="big">${T('Give access to the program')}</div><div class="small muted">${T('Send this link to the person. He opens it, writes the surname, the name and the mail and makes up a password. The request comes to you: «Allow» — and he works.')}</div></div>
+    <div class="card small mono shlink" id="shLink">${esc(u)}</div>
+    ${can ? `<button class="btn primary big" data-sact="share">${T('Send the link…')}</button>` : ''}<button class="btn ${can ? '' : 'primary big'}" data-sact="copy">${T('Copy the link')}</button><button class="btn ghost" data-sact="close">${T('Close')}</button>`, async act => {
+    if (act === 'share') { try { await navigator.share({title: 'IKJ Field', text: T('IKJ Field, the program of the cable journals. Open the link and request access.'), url: u}); } catch (e) { /* the person has closed the window of the phone */ } }
+    if (act === 'copy') { if (await copyText(u)) toast(T('The link is copied')); else { const r = document.createRange(); r.selectNodeContents($('#shLink')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(T('Copy the selected link')); } }
+  });
+}
+/* the program does not know the base (the file of the site has not come, or the page was opened without the link): the link is pasted by hand */
+async function useLink() {
+  const v = ($('#sLink') ? $('#sLink').value : '').trim(), m = v.match(/#\/in\/([\w-]{20,})/) || v.match(/\/macros\/s\/([\w-]{20,})\/exec/) || v.match(/^([\w-]{20,})$/);
+  if (!m) { toast(T('This is not an access link. Ask the administrator for the link.')); return; }
+  S.settings.base = {id: m[1]}; await saveSettings(); nav('#/in');
+}
+/* «Allow»: what the person will do in the program */
+function roleSheet(n) {
+  return new Promise(resolve => {
+    let done = false; const fin = v => { if (done) return; done = true; resolve(v); };
+    const handler = act => { if (act === 'emp' || act === 'eng') { fin(act); closeSheet(); } };
+    handler.onClose = () => fin('');
+    openSheet(`<div class="sh-title"><div class="big">${T('Allow the access: {n}', {n: esc(n)})}</div><div class="small muted">${T('What will the person do in the program?')}</div></div>
+      <button class="btn primary big" data-sact="emp">${T('Marks the laying (electrical installation)')}</button>
+      <button class="btn big" data-sact="eng">${T('Engineer: sees everything, cannot mark or issue tasks')}</button>
+      <button class="btn ghost" data-sact="close">${T('Cancel')}</button>`, handler);
+  });
+}
+/* ================================================================ 3.7.0: the incoming inspection (входной контроль) of cable and couplings by the journals
+   One file of the base (vk.json) for all journals: what the journal needs, what has passed the inspection by the F-K1 register for this set,
+   the acts, and at every line — the drum, the F-K1 and how they agree. The file is made in the office from the F-K1 register and the
+   «General cable journal»; the program only shows it. It comes by itself after login and is kept on the device, so it works without internet. */
+S.vk = null;
+let IC_BUSY = false;
+async function icGet() {
+  if (IC_BUSY || !hasBase()) return; IC_BUSY = true;
+  try { const o = await baseCall({a: 'vk', v: (S.vk && S.vk.ver) || ''}); if (o.vk && o.ver && o.vk.j) { S.vk = {ver: o.ver, d: o.vk}; await Store.set('vk', S.vk); calmRender(); } }
+  catch (e) { console.warn('vk', e); } finally { IC_BUSY = false; }
+}
+const icD = () => (S.vk && S.vk.d) || null, icOf = jid => { const d = icD(); return (d && d.j && d.j[jid]) || null; };
+const icVt = (i, k) => { const d = icD(), x = d && d[k || 'vt'] && d[k || 'vt'][i]; return x ? {t: (LANG === 'ru' ? x[0] : x[1]) || x[0], c: x[2] || ''} : null; };
+const icMt = l => { const m = l && l[6] >= 0 ? icVt(l[6], 'mt') : null; return m && m.t ? ` <span class="chip icv ic${m.c}">${esc(m.t)}</span>` : ''; };      /* the couplings of the line */
+const icM = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const icWhen = () => { const d = icD(), m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec((d && d.at) || ''); return m ? `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]}` : ''; };      /* the time as the office wrote it */
+const icSrc = () => `<div class="info small icsrc">${T('By the F-K1 register and the «General cable journal» as of {d}. The scans of the acts have not been read: a drum is checked only where the register itself names it.', {d: esc(icWhen())})} ${T('A cable counts when the act is for this set and names the same mark and size.')}</div>`;
+function icLine(v) {
+  const s = v.s || {};
+  return T('cable: inspected {a} of {b} m · F-K1 at {c} of {n} lines', {a: icM(s.vk), b: icM(s.need), c: s.fk || 0, n: s.n || 0}) + (s.ml ? ` · ${T('couplings: F-K1 at {a} of {b} lines', {a: s.mf || 0, b: s.ml})}` : '') + (s.bad ? ` · <span class="red">${T('to sort out: {n}', {n: s.bad})}</span>` : '');
+}
+function icBtn(jid) { if (!icD()) return ''; const v = icOf(jid); return `<button class="btn icb" data-act="ic" data-j="${esc(jid)}"><b>🧾 ${T('Incoming inspection (F-K1)')}</b><br><span class="small muted">${v ? icLine(v) : T('no data for this journal')}</span></button>`; }
+function icBBtn(b) { return icD() ? `<button class="btn icb" data-act="icb" data-b="${esc(b)}"><b>🧾 ${T('Incoming inspection by the building')}</b></button>` : ''; }
+/* the line in the card of the cable */
+function icRow(jid, c) {
+  const v = icOf(jid); if (!v) return ''; const l = (v.l || {})[c.mark];
+  if (!l) return `<div class="icline small muted">${T('Incoming inspection: the line is not in the «General cable journal».')}</div>`;
+  const vt = icVt(l[2]);
+  return `<div class="icline small"><span class="muted">${T('Incoming inspection')}:</span> ${l[0] ? `${T('drum')} <b class="mono">${esc(l[0])}</b>` : `<span class="muted">${T('the drum is not written')}</span>`} · ${l[1] ? `F-K1 <b class="mono">${esc(l[1])}</b>` : `<span class="muted">${T('F-K1 is not written')}</span>`}${vt && vt.t ? ` <span class="chip icv ic${vt.c}">${esc(vt.t)}</span>` : ''}${l[3] ? `<br><span class="muted">${T('Couplings')}:</span> ${esc(l[3])}${l[4] ? `, ${esc(String(l[4]))} ${T('pcs')}` : ''}${l[5] ? ` · F-K1 <b class="mono">${esc(l[5])}</b>` : ''}${icMt(l)}` : ''}</div>`;
+}
+const IC_F = [['all', 'All'], ['bad', 'To sort out_'], ['no', 'No F-K1_'], ['chk', 'Drum by the scan_'], ['ok', 'Agrees_']];
+function viewIc(jid) {
+  const d = icD(), v = icOf(jid), j = S.journals[jid];
+  setHeader({title: T('Incoming inspection'), sub: codeOf(jid), back: j ? rJ(jid) : rB(bldOf(jid))});
+  if (!d) { view.innerHTML = `<div class="card small muted">${T('The data of the incoming inspection have not come yet. They need internet once.')}</div>`; return; }
+  if (!v) { view.innerHTML = icSrc() + `<div class="card small muted">${T('There are no data of the incoming inspection for this journal.')}</div>`; return; }
+  const A = v.a || [], s = v.s || {}, act = i => { const a = A[i]; return a ? `<span class="chip ica1 ${a[5] === 1 ? 'icbad' : ''}">${esc(a[0])}</span>` : ''; };
+  const cab = (v.c || []).map(c => { const alt = Math.min(Math.max(0, c[2] - c[4]), c[7] || 0), short = Math.max(0, c[2] - c[4] - alt), st = !c[5].length ? ['no', T('no F-K1 for this set')] : short > 0.5 ? ['part', T('short by {n} m', {n: icM(short)})] : alt > 0.5 ? ['part', T('enough, a part under another mark')] : ['ok', T('enough')];
+    return `<div class="icr"><div class="ich"><b>${esc(c[0])} ${esc(c[1])}</b><span class="chip icv ic${st[0]}">${st[1]}</span></div>
+      <div class="small">${T('needed {a} m, lines: {n} · inspected {b} m', {a: icM(c[2]), n: c[3], b: icM(c[4])})}${c[7] ? ` · <span class="warnc">${T('under another mark: {x} m', {x: icM(c[7])})}</span>` : ''}</div>${c[5].length ? `<div class="icacts">${c[5].map(act).join('')}</div>` : ''}
+      ${c[6] === 1 ? `<div class="tiny muted">${T('In some acts the metres of this cable cannot be told from the register: they are not counted.')}</div>` : c[6] === 2 ? `<div class="tiny muted">${T('The acts name this cable in another way: matched by the size only.')}</div>` : ''}</div>`; }).join('');
+  const extra = (v.x || []).map(x => `<div class="icr"><div class="ich"><b>${esc(x[0])}</b><span class="small muted">${icM(x[1])} ${T('m')}</span></div><div class="icacts">${x[2].map(act).join('')}</div></div>`).join('');
+  const muf = (v.m || []).map(m => `<div class="icr"><div class="ich"><b>${esc(m[0])}</b><span class="chip icv ic${m[3] >= m[2] ? 'ok' : m[3] ? 'part' : 'no'}">${T('F-K1 at {a} of {b} lines', {a: m[3], b: m[2]})}</span></div><div class="small">${T('needed: {n} pcs', {n: esc(String(m[1]))})}${m[4] ? ` · <span class="muted">${esc(m[4])}</span>` : ''}</div></div>`).join('');
+  const acts = A.map(a => `<div class="icr ${a[5] ? 'ann' : ''}"><div class="ich"><b class="mono">${esc(a[0])}</b><span class="small muted">${esc(a[1] || '')}</span>${a[5] === 1 ? `<span class="chip icv icbad">${T('annulled')}</span>` : a[5] === 2 ? `<span class="chip icv icpart">${T('also in the list of annulled')}</span>` : a[6] === 1 ? `<span class="chip icv icok">${T('signed')}</span>` : ''}</div>
+    <div class="small">${a[2] === 'm' ? `<b>${T('Couplings')}:</b> ` : ''}${esc(a[3])}</div>${a[4] ? `<div class="small muted">${esc(a[4])}</div>` : ''}</div>`).join('');
+  const L = j ? j.cables.map(c => [c.mark, (v.l || {})[c.mark] || null, c]) : Object.keys(v.l || {}).map(m => [m, v.l[m], null]);
+  const cls = l => (l ? ((icVt(l[2]) || {}).c || '') : 'out'), n = {all: L.length, bad: 0, no: 0, chk: 0, ok: 0}; for (const x of L) { const k = cls(x[1]); if (n[k] !== undefined) n[k]++; }
+  let f = S.ui.icF || 'all'; if (f !== 'all' && !n[f]) f = 'all';
+  const rows = L.filter(x => f === 'all' || cls(x[1]) === f).map(([m, l, c]) => { const vt = l ? icVt(l[2]) : null, t = c ? `${tx(c, 'type')} ${c.size || ''}` : '';
+    const body = `<span class="icm"><b class="mono">${esc(m)}</b>${t ? `<span class="small muted">${esc(t)}</span>` : ''}</span><span class="small">${l ? `${l[0] ? `${T('drum')} <b class="mono">${esc(l[0])}</b>` : `<span class="muted">${T('the drum is not written')}</span>`} · ${l[1] ? `F-K1 <b class="mono">${esc(l[1])}</b>` : `<span class="muted">${T('F-K1 is not written')}</span>`}${l[3] ? `<br><span class="muted">${T('Couplings')}:</span> ${esc(l[3])}${l[5] ? ` · F-K1 <b class="mono">${esc(l[5])}</b>` : ''}${icMt(l)}` : ''}` : `<span class="muted">${T('the line is not in the «General cable journal»')}</span>`}</span>${vt && vt.t ? `<span class="chip icv ic${vt.c}">${esc(vt.t)}</span>` : ''}`;
+    return j ? `<button class="icl" data-act="openC" data-j="${esc(jid)}" data-m="${esc(m)}">${body}</button>` : `<div class="icl">${body}</div>`; }).join('');
+  view.innerHTML = `${icSrc()}
+    <div class="card small"><div class="tiny muted mono jline">${esc(jid)}</div><b class="jt">${T('Cable: inspected {a} of {b} m', {a: icM(s.vk), b: icM(s.need)})}</b>${s.alt ? `<div class="small warnc">${T('and {x} m more under another mark', {x: icM(s.alt)})}</div>` : ''}
+      ${bar(Math.round(s.vk || 0), Math.round(s.need || 0))}
+      <div class="small muted">${T('Lines: {n} · in the «General cable journal»: {k} · with a drum: {d} · with F-K1: {f}', {n: s.n || 0, k: s.ok || 0, d: s.dr || 0, f: s.fk || 0})}${s.bad ? ` · <span class="red">${T('to sort out: {n}', {n: s.bad})}</span>` : ''}</div>
+      ${s.ml ? `<div class="small muted">${T('Couplings: needed at {b} lines ({q} pcs) · F-K1 written at {a} · acts for the set: {k}', {b: s.ml, q: esc(String(s.mq || 0)), a: s.mf || 0, k: s.ma || 0})}</div>` : `<div class="small muted">${T('Couplings: the «General cable journal» names none for this set.')}${s.ma ? ' ' + T('Acts for the set: {k}', {k: s.ma}) : ''}</div>`}</div>
+    <h4>${T('Cable by the journal and by the acts')}</h4><div class="card iccard">${cab || `<div class="small muted">${T('No lines.')}</div>`}</div>
+    ${extra ? `<h4>${T('Inspected for this set, but there is no such cable in the journal')}</h4><div class="card iccard">${extra}</div>` : ''}
+    ${muf ? `<h4>${T('Couplings by the «General cable journal»')}</h4><div class="card iccard">${muf}</div>` : ''}
+    <h4>${T('F-K1 acts for this set: {n}', {n: A.length})}</h4><div class="card iccard">${acts || `<div class="small muted">${T('The register has no F-K1 act of cable or couplings for this set.')}</div>`}</div>
+    <h4>${T('Lines')}</h4><div class="flt">${IC_F.filter(([k]) => k === 'all' || n[k]).map(([k, t]) => `<button data-act="icF" data-f="${k}" class="${f === k ? 'on' : ''}">${T_(t)} ${n[k]}</button>`).join('')}</div>
+    <div class="card iccard icls">${rows}</div>`;
+}
+/* the building: its journals in one table */
+function viewIcB(b) {
+  const ids = buildingsAll().get(b) || [], d = icD();
+  setHeader({title: T('Incoming inspection'), sub: [b || T('Other'), bldName(b)].filter(Boolean).join(', '), back: rB(b)});
+  if (!d) { view.innerHTML = `<div class="card small muted">${T('The data of the incoming inspection have not come yet. They need internet once.')}</div>`; return; }
+  const t = {need: 0, vk: 0, n: 0, fk: 0, ml: 0, mf: 0, bad: 0};
+  const rows = ids.map(id => { const v = icOf(id), s = v ? v.s || {} : null; if (s) for (const k in t) t[k] += Number(s[k]) || 0;
+    return `<button class="card icj" data-act="ic" data-j="${esc(id)}"><span class="ich"><b class="mono">${esc(codeOf(id))}</b><span class="small muted">${esc(secNameOf(id) || '')}</span></span>${s ? `${bar(Math.round(s.vk || 0), Math.round(s.need || 0))}<span class="small">${icLine(v)}</span>` : `<span class="small muted">${T('no data for this journal')}</span>`}</button>`; }).join('');
+  view.innerHTML = `${icSrc()}<div class="card small"><b class="jt">${T('Cable: inspected {a} of {b} m', {a: icM(t.vk), b: icM(t.need)})}</b>${bar(Math.round(t.vk), Math.round(t.need))}
+    <div class="small muted">${T('Lines: {n} · with F-K1: {f}', {n: t.n, f: t.fk})}${t.ml ? ` · ${T('couplings: F-K1 at {a} of {b} lines', {a: t.mf, b: t.ml})}` : ''}${t.bad ? ` · <span class="red">${T('to sort out: {n}', {n: t.bad})}</span>` : ''}</div></div>${rows}`;
+}
 
 /* ---- the administrator: requests and people */
 const verNum = v => String(v || '').split('.').reduce((a, x) => a * 1000 + (Number(x) || 0), 0);
@@ -7161,10 +7398,10 @@ function viewAdm() {
   setHeader({title: T('Administrator'), sub: T('requests and people'), back: '#/'});
   const paint = () => {
     const x = S.net.adm; if (!x) { view.innerHTML = `<div class="card small muted">${T('Asking the base…')}</div>`; return; }
-    view.innerHTML = `<h3 class="hh">${T('Requests')}</h3>${x.asks.length ? `<div class="agrid">${x.asks.map(a => `<div class="card ask"><b class="an">${esc(a.n)}</b><div>${a.pw ? T('asks for a new password') : T('asks for access')}</div><div class="small">${esc(a.m)}</div>
-        <div class="small ${a.c ? 'okc' : 'red'}">${a.c ? T('the mail is confirmed by the code') : T('the mail is NOT confirmed: ask the person himself')}</div><div class="small muted">${esc(a.d)}, ${esc(fmtTime(a.at))}</div>
+    view.innerHTML = `<button class="btn" data-act="share">🔗 ${T('Give access…')}</button><h3 class="hh">${T('Requests')}</h3>${x.asks.length ? `<div class="agrid">${x.asks.map(a => `<div class="card ask"><b class="an">${esc(a.n)}</b><div>${a.pw ? T('asks for a new password') : T('asks for access')}</div><div class="small">${esc(a.m)}</div>
+        <div class="small ${a.c ? 'okc' : a.p ? 'muted' : 'red'}">${a.c ? T('the mail is confirmed by the code') : a.p ? T('the password is already made up: after «Allow» the person logs in at once') : T('the mail is NOT confirmed: ask the person himself')}</div><div class="small muted">${esc(a.d)}, ${esc(fmtTime(a.at))}</div>
         <div class="grid2"><button class="btn primary" data-act="admYes" data-i="${esc(a.id)}">${T('Allow')}</button><button class="btn danger-outline" data-act="admNo" data-i="${esc(a.id)}">${T('Decline')}</button></div></div>`).join('')}</div>` : `<div class="card small muted">${T('No requests are waiting.')}</div>`}
-      ${/^https:\/\/docs\.google\.com\//.test(x.tab || '') ? `<a class="btn alink" href="${esc(x.tab)}" target="_blank" rel="noopener"><b>${T('The table of marks (Google)')}</b><br><span class="small muted">${T('It opens under the mail where the base lives.')}</span></a>` : ''}<button class="btn" data-act="who">${T('Who has updated')}</button><h3 class="hh">${T('People: {n}', {n: x.people.length})}</h3><div class="card plist">${x.people.map(p => `<button class="prow ${p.on ? '' : 'off'}" data-act="admP" data-m="${esc(p.m)}"><span><b>${esc(p.n)}</b>${p.adm ? ` <span class="chip blue">${T('administrator')}</span>` : ''}${p.lead ? ` <span class="chip prog">${T('issues tasks')}</span>` : ''}${p.on ? '' : ` <span class="chip">${T('closed')}</span>`}<br><span class="small muted">${esc(p.m)}</span></span><span class="small muted">${admDev(p)}</span></button>`).join('')}</div>`;
+      ${/^https:\/\/docs\.google\.com\//.test(x.tab || '') ? `<a class="btn alink" href="${esc(x.tab)}" target="_blank" rel="noopener"><b>${T('The table of marks (Google)')}</b><br><span class="small muted">${T('It opens under the mail where the base lives.')}</span></a>` : ''}<button class="btn" data-act="who">${T('Who has updated')}</button><h3 class="hh">${T('People: {n}', {n: x.people.length})}</h3><div class="card plist">${x.people.map(p => `<button class="prow ${p.on ? '' : 'off'}" data-act="admP" data-m="${esc(p.m)}"><span><b>${esc(p.n)}</b>${p.adm ? ` <span class="chip blue">${T('administrator')}</span>` : ''}${p.lead ? ` <span class="chip prog">${T('issues tasks')}</span>` : ''}${p.eng ? ` <span class="chip">${T('engineer')}</span>` : ''}${p.on ? '' : ` <span class="chip">${T('closed')}</span>`}<br><span class="small muted">${esc(p.m)}</span></span><span class="small muted">${admDev(p)}</span></button>`).join('')}</div>`;
   };
   paint(); admLoad(paint);
 }
@@ -7175,16 +7412,18 @@ async function admLoad(paint) {
 async function admAct(act, el) {
   if (act === 'admP') return openPerson(el.dataset.m);
   const yes = act === 'admYes', a = (S.net.adm.asks || []).find(x => x.id === el.dataset.i); if (!a) return;
-  if (yes && !a.c && !(await confirmSheet(T('The mail of <b>{n}</b> is not confirmed. Have you asked the person himself?', {n: esc(a.n)}), T('Yes, allow'), T('Cancel')))) return;
-  el.disabled = true; try { const o = await baseCall({a: 'dec', id: a.id, yes}); S.net.adm = o; S.net.asks = o.asks.length; toast(o.was ? T('This request was already decided.') : (yes ? T('Allowed: {n}', {n: a.n}) : T('Declined: {n}', {n: a.n}))); } catch (e) { toast(baseErrText(e)); }
+  let role = '';      /* 3.7.0: «Allow» asks what the person will do; a new password is confirmed apart */
+  if (yes && a.pw) { if (!a.c && !(await confirmSheet(T('<b>{n}</b> asks for a new password. Make sure it is this person: with the new password one logs in under his name.', {n: esc(a.n)}), T('Yes, allow'), T('Cancel')))) return; }
+  else if (yes) { if (!a.c && !a.p && !(await confirmSheet(T('The mail of <b>{n}</b> is not confirmed. Have you asked the person himself?', {n: esc(a.n)}), T('Yes, allow'), T('Cancel')))) return; role = await roleSheet(a.n); if (!role) return; }
+  el.disabled = true; try { const o = await baseCall(Object.assign({a: 'dec', id: a.id, yes}, role ? {role} : {})); S.net.adm = o; S.net.asks = o.asks.length; toast(o.was ? T('This request was already decided.') : (yes ? T(role === 'eng' ? 'Allowed as an engineer: {n}' : 'Allowed: {n}', {n: a.n}) : T('Declined: {n}', {n: a.n}))); } catch (e) { toast(baseErrText(e)); }
   if (parseRoute().v === 'adm') render();
 }
 function openPerson(m) {
   const p = S.net.adm.people.find(x => x.m === m); if (!p) return;
   openSheet(`<div class="sh-title"><div class="big">${esc(p.n)}</div><div class="small muted">${esc(p.m)}${p.since ? '<br>' + T('access since {d}', {d: esc(fmtDate(p.since))}) : ''}</div></div><div class="card small">${admDev(p)}</div>
-    ${p.main ? `<p class="small muted">${T('The main administrator stands in the settings of the base and cannot be closed here.')}</p>` : `<button class="btn ${p.on ? 'danger-outline' : 'primary'}" data-sact="on">${p.on ? T('Close the access') : T('Open the access')}</button><button class="btn" data-sact="adm">${p.adm ? T('Not an administrator any more') : T('Make an administrator')}</button>${p.lead === undefined || p.adm ? '' : `<button class="btn" data-sact="lead">${p.lead ? T('Does not issue tasks any more') : T('Allow to issue tasks')}</button>`}`}
+    ${p.main ? `<p class="small muted">${T('The main administrator stands in the settings of the base and cannot be closed here.')}</p>` : `<button class="btn ${p.on ? 'danger-outline' : 'primary'}" data-sact="on">${p.on ? T('Close the access') : T('Open the access')}</button><button class="btn" data-sact="adm">${p.adm ? T('Not an administrator any more') : T('Make an administrator')}</button>${p.lead === undefined || p.adm ? '' : `<button class="btn" data-sact="lead">${p.lead ? T('Does not issue tasks any more') : T('Allow to issue tasks')}</button>`}${p.eng === undefined || p.adm ? '' : `<button class="btn" data-sact="eng">${p.eng ? T('Not an engineer any more: marks the laying') : T('Make an engineer: only looks')}</button>`}`}
     <button class="btn ghost" data-sact="close">${T('Cancel')}</button>`, async act => {
-    if (act !== 'on' && act !== 'adm' && act !== 'lead') return; const q = act === 'on' ? {on: !p.on} : act === 'lead' ? {lead: !p.lead} : {adm: !p.adm};
+    if (act !== 'on' && act !== 'adm' && act !== 'lead' && act !== 'eng') return; const q = act === 'on' ? {on: !p.on} : act === 'lead' ? {lead: !p.lead} : act === 'eng' ? {eng: !p.eng} : {adm: !p.adm};
     closeSheet(); try { const o = await baseCall(Object.assign({a: 'set', m: p.m}, q)); S.net.adm = o; toast(T('Saved')); } catch (e) { toast(baseErrText(e)); } if (parseRoute().v === 'adm') render();
   });
 }
@@ -7237,7 +7476,7 @@ async function openPhoto(jid, mark, pid, back) {
   };
   handler.onClose = () => { URL.revokeObjectURL(u); if (back) setTimeout(back, 0); };
   openSheet(`<img src="${u}" alt="photo" style="width:100%;border-radius:12px;margin-bottom:10px"><div class="tiny muted" style="margin:0 2px 10px">${esc(p.name)} · ${fmtTime(p.takenAt)}</div>
-    ${isClosed(jid, mark) ? '' : `<button class="btn danger-outline" data-sact="delp">${T('Delete photo')}</button>`}<button class="btn ghost" data-sact="close">${T('Close')}</button>`, handler);
+    ${isClosed(jid, mark) || isViewer() ? '' : `<button class="btn danger-outline" data-sact="delp">${T('Delete photo')}</button>`}<button class="btn ghost" data-sact="close">${T('Close')}</button>`, handler);
 }
 
 /* ---------------------------------------------------------------- events */
@@ -7270,6 +7509,7 @@ const EDIT_ACTS = new Set(['rowNo', 'restOk', 'entryB', 'tick', 'entry', 'addSta
 const onAct = async ev => {
   const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
   const a = el.dataset.act, r = parseRoute(), jid = el.dataset.j || r.jid;
+  if (isViewer() && !VIEW_ACTS.has(a)) { lockedToast(); return; }      /* 3.7.0 */
   if (EDIT_ACTS.has(a)) { const m = el.dataset.m || r.mark; if (m && isClosed(jid, m)) { lockedToast(); return; } }
   switch (a) {
     case 'openJ': nav(rJ(el.dataset.j)); break;
@@ -7291,7 +7531,13 @@ const onAct = async ev => {
     case 'baseNow': if (await baseCheck(true)) toast(nextIds().length ? T(upHead(nextIds())) : T('No new revisions')); break;
     case 'login': nav('#/in'); break;
     case 'logOut': openLogOut(); break;
-    case 'lg': case 'lgAcc': case 'lgOther': case 'lgAgain': case 'lgCode': case 'lgAsk': case 'lgNoCode': case 'lgState': case 'lgSet': case 'lgIn': await lgAct(a, el); break;
+    case 'lg': case 'lgAcc': case 'lgOther': case 'lgAgain': case 'lgCode': case 'lgAsk': case 'lgNoCode': case 'lgState': case 'lgSet': case 'lgIn': case 'lgSend': await lgAct(a, el); break;
+    /* 3.7.0 */
+    case 'share': openShare(); break;
+    case 'useLink': await useLink(); break;
+    case 'ic': nav('#/ic/' + enc(el.dataset.j)); break;
+    case 'icb': nav('#/icb/' + enc(el.dataset.b || '-')); break;
+    case 'icF': S.ui.icF = el.dataset.f; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
     case 'who': nav('#/who'); break;
     case 'why': openWhy(jid, [r.mark]); break;
     case 'entryB': openEntrySheet(jid, r.mark, el.dataset.k); break;
@@ -7477,6 +7723,7 @@ function registerSW() {
       else if (k.startsWith('task:') && v && v.id && v.journal) S.tasks[v.id] = v;
       else if (k.startsWith('next:') && v && v.id && v.j) S.next[v.id] = v;
       else if (k === 'catalog' && v && v.j) S.cat = v;
+      else if (k === 'vk' && v && v.ver && v.d) S.vk = v;      /* 3.7.0 */
     }
   } catch (e) { console.error(e); }
   for (const id in S.journals) await formForChat(id);                 /* 2.0.4: journals from a chat loaded by 2.0.3 */
