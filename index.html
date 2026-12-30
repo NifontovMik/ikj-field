@@ -405,6 +405,7 @@ textarea.inp{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px
 .kswrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 @media (max-width:700px){.kswrap{overflow-x:visible}.kst,.kst tbody,.kst tr,.kst td{display:block;width:auto}.kst thead{display:none}.kst tr{padding:8px 10px;border-bottom:1px solid var(--line)}.kst tr:last-child{border-bottom:0}.kst td{padding:2px 0;border:0;text-align:left;white-space:normal}.kst td.r::before{content:attr(data-l) ': ';color:var(--muted)}}
 @media (max-width:700px){.ntrow.n3{grid-template-columns:28px minmax(0,1fr)}.ntrow.n3>:nth-child(3){grid-column:2}}
+.kq{display:inline-block;font-size:11px;font-weight:700;line-height:1.4;border-radius:6px;padding:0 5px;margin-left:2px;border:1px solid #b9c3cd;white-space:nowrap;vertical-align:baseline}.kq-none{font-weight:400;border-style:dashed}.kq-gd{color:#2b5d8a;border-color:#a9c3dc;background:#eef5fb}.kq-many,.kq-slash{color:#8a5a00;border-color:#e0b34d;background:#fff8e6}.dupl{margin-top:3px}.kqrow .tiny{overflow-wrap:anywhere}.srow .sm>.chip{justify-self:start;align-self:flex-start}details.icsrc summary{cursor:pointer}details.icsrc[open] summary{margin-bottom:6px}.mt .dupl,.ty .dupl{display:none}.mk3 .dupl{font-weight:400}
 </style>
 </head>
 <body>
@@ -425,7 +426,7 @@ textarea.inp{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px
 <input type="file" id="filePhoto" accept="image/*" class="hidden">
 <script>
 'use strict';
-const APP_VERSION = '3.8.0';
+const APP_VERSION = '3.10.0';
 const EMBEDDED_JOURNAL = null; /*EMBED*/
 const ST = {U:'unchecked', OK:'ok', CHG:'changed', NO:'absent', ADD:'added'};
 /* tray code: building (12.12URF10.109/3), site trestle (00USY24.195.02/3) or 07UBG structure (07UBG080P024.01/46);
@@ -881,6 +882,62 @@ Object.assign(RU, {
   "In a task till {d}": "В задании до {d}", "{n} segments": "участков: {n}",
   "The task is saved as Excel to Downloads.": "Задание сохранено в «Загрузки» как Excel.", "Could not make the Excel: {e}": "Excel не получился: {e}",
   "Task as Excel (cable journal)": "Задание в Excel (мини-КЖ)", "Task file for a phone": "Файл задания для телефона"
+});
+/* 3.10.0: категория «у ребят/по РД», две марки, дубли, рабочка без штампа, паспорта барабанов, остаток в Excel */
+Object.assign(RU, {
+  "n/d": "НД", "Clarified": "Уточнено", "clarified": "уточнено", "to be clarified": "уточнить", "a dash": "прочерк", "nothing is written": "графа пустая", "the line is not there": "этой линии там нет",
+  "On the left — as in the «General cable journal», on the right — by the design documentation. To be clarified.": "Слева — как в «Общем КЖ», справа — по рабочей документации. Нужно уточнить.",
+  "On the left — as in the «General cable journal», on the right — by the design documentation. To be clarified before the forms are signed.": "Слева — как в «Общем КЖ», справа — по рабочей документации. Уточнить до подписи форм.",
+  "The same in the «General cable journal» and in the design documentation": "Так и в «Общем КЖ», и в рабочей документации", "Neither the «General cable journal» nor the design documentation gives a category": "Категории нет ни в «Общем КЖ», ни в рабочей документации",
+  "«General cable journal»": "«Общий КЖ»", "Design documentation": "Рабочая документация", "The «General cable journal» still has: {a}": "В «Общем КЖ» пока стоит: {a}",
+  "the same in the «General cable journal»": "так же в «Общем КЖ»", "the «General cable journal» has none either": "в «Общем КЖ» её тоже нет",
+  "by the safety class: the general data of the journal, sheet {s}, clause {p} — class {n}": "по классу безопасности: общие данные журнала, лист {s}, п. {p} — класс {n}",
+  "the item is found by the lengths of the lines": "позиция найдена по длинам линий", "Leave the field empty: the forms take the category of each line.": "Поле оставьте пустым: в формы пойдёт категория каждой линии.",
+  "The card holds the category {a}, by the lines: {b}. The forms take the one from the card — clear the field to take the category of each line.": "В карточке записана категория {a}, а по линиям: {b}. В формы идёт та, что в карточке. Чтобы шла категория каждой линии, очистите поле.",
+  "On the left — the cable as in the «General cable journal», on the right — by the design documentation. To be clarified.": "Слева — кабель как в «Общем КЖ», справа — по рабочей документации. Нужно уточнить.",
+  "Two different cables: on the left — as in the «General cable journal», on the right — by the design documentation. To be clarified. The drum and the F-K1 are for the cable on the left.": "Кабель разный: слева — как в «Общем КЖ», справа — по рабочей документации. Нужно уточнить. Барабан и F-K1 записаны на кабель слева.",
+  "duplicate of the line {n} of the journal {j}, {m} m": "дубль линии {n} по журналу {j}, {m} м", "the same mark is in the journal {j} at another cable: line {n}, {m} m": "такая же марка есть в журнале {j} у другого кабеля: линия {n}, {m} м",
+  "WD without the stamp": "РД без штампа", "No stamp «For execution» is found on this documentation.": "На этой рабочей документации штампа «В производство» нет.",
+  "Category to clarify_": "КОК уточнить", "Cable to clarify_": "Марку уточнить", "QA category through the slash: {n}. To be clarified before the forms are signed.": "Категория через дробь: {n}. Уточнить до подписи форм.",
+  "By its passport the drum {d} holds another cable: {m}.": "По паспорту на барабане {d} другой кабель: {m}.", "It looks like the right drum is {d}.": "Похоже, верный барабан — {d}.", "Another cable on the drum_": "На барабане другой кабель",
+  "no category in the passport": "категории в паспорте нет", "Cable left_": "Есть остаток", "No passport_": "Нет паспорта", "Another cable_": "Другой кабель", "Lengths differ_": "Длины расходятся",
+  "The length of a drum is by its passport: there are passports of {a} drums of {b}. Where there is no passport, the length kept in the «General cable journal» is taken (sheet «Drums»). What is left is this length less everything written on lines in the «General cable journal» on {d}; it is not a measurement in the store. A minus means that more is written on lines than the drum holds: check the drum of these lines. For the drums that the «General cable journal» does not have ({n}) nothing is said about what is left. The acts and the metres that passed the inspection — by the scans of the F-K1 acts (read {x} of {y}).": "Длина барабана — по паспорту: паспорта есть у {a} барабанов из {b}. Где паспорта нет, взята длина из «Общего КЖ» (лист «Барабаны»). Остаток — это длина минус всё, что записано на линии в «Общем КЖ» на {d}; это не замер на складе. Минус значит, что на линии записано больше, чем есть на барабане: проверьте барабан у этих линий. Для барабанов, которых в «Общем КЖ» нет ({n}), остаток не считаем. Акты и принятые метры — по сканам F-K1 (прочитано {x} из {y}).",
+  "left: not more than {m} m, lines are written on two drums": "остаток не больше {m} м: линии записаны сразу на два барабана", "Some lines are written on this drum and on another one at once: how much came from this one is not written.": "Часть линий записана сразу на два барабана: сколько взято с этого, не записано.", "not more than {m} m": "не больше {m} м",
+  "What is taken as the base: the length by the passport of the drum.": "Что взято за базу: длина по паспорту барабана.", "in this list: {n}, short by {m} m": "в этом списке: {n}, не хватает {m} м",
+  "Not in the «General cable journal»_": "Нет в «Общем КЖ»", "not in the «General cable journal»": "в «Общем КЖ» нет", "of it inspected {m} m": "из него прошло ВК {m} м", "in the F-K1 act this drum has another number: {n}": "в акте F-K1 этот барабан под другим номером: {n}",
+  "the «General cable journal» does not have this drum: what was cut off is not written anywhere": "в «Общем КЖ» этого барабана нет: сколько с него отрезано, нигде не записано",
+  "The acts have accepted {a} m, the passport gives {b} m. Check by the receiving documents how much has come.": "По актам принято {a} м, а по паспорту {b} м. Сколько кабеля пришло на самом деле, проверьте по приходным документам.",
+  "the act and the passport differ": "в акте и в паспорте разный кабель", "a line needs another cable": "линии нужен другой кабель", "two passports under one number": "два паспорта под одним номером", "the lengths differ": "длины расходятся", "no passport": "нет паспорта",
+  "left by the passport: {m} m": "остаток по паспорту: {m} м", "left by the «General cable journal»: {m} m": "остаток по «Общему КЖ»: {m} м", "by the passport: {m} m": "по паспорту: {m} м",
+  "What is left on the drums, to Excel": "Остаток на барабанах — в Excel", "in this list: {n}, left {m} m, of it inspected {v} m": "в этом списке: {n}, остаток {m} м, из него прошло ВК {v} м", "The drums are saved to Downloads: {n}.": "Барабаны сохранены в «Загрузки»: {n}.",
+  "Passport No. {n}": "паспорт № {n}", "class {n}": "класс {n}", "there is no passport: the base is the length kept in the «General cable journal»": "паспорта нет: за базу взята длина из «Общего КЖ»", "it differs from the passport by {m} m": "расходится с паспортом на {m} м",
+  "Left on the drum": "Остаток на барабане", "the length by the passport less what is written on lines": "длина по паспорту минус записанное на линии", "the length kept in the «General cable journal» less what is written on lines: there is no passport": "длина из «Общего КЖ» минус записанное на линии: паспорта нет", "there is neither a passport nor a length in the «General cable journal»": "нет ни паспорта, ни длины в «Общем КЖ»",
+  "Cable by the passport": "Кабель по паспорту", "The F-K1 act names another cable: {a}. The passport of the drum: {b}. Check the mark in the act.": "В акте F-K1 другой кабель: {a}. В паспорте барабана: {b}. Проверьте марку в акте.",
+  "One more passport has this number: {x}. Check which of the two drums is meant.": "Под этим номером есть ещё паспорт: {x}. Проверьте, о каком из двух барабанов речь.", "Lines that need another cable are written on this drum: {n}. See them below.": "За барабаном записаны линии, которым нужен другой кабель: {n}. Они отмечены ниже.",
+  "More metres are written on lines than the drum holds by its passport. Check the drum of these lines.": "На линии записано больше, чем есть на барабане по паспорту. Проверьте барабан у этих линий.", "needs another cable": "нужен другой кабель",
+  "The drum, its passport and the F-K1 of these lines are on a separate sheet of the Excel.": "Барабан, его паспорт и F-K1 по этим линиям — отдельным листом в том же Excel."
+});
+
+/* 3.9.1: QA4 обозначается QNC; дополнительно — категория по общим данным журнала */
+Object.assign(RU, {
+  "printed {x}": "напечатано {x}", "GD": "ОД", "By the general data of the journal": "По общим данным журнала",
+  "by the general data of the journal": "по общим данным журнала", "sheet {s}, clause {p}": "лист {s}, п. {p}",
+  "about the cables": "о кабеле", "about the set as a whole": "о комплекте в целом"
+});
+/* 3.9.0: категория обеспечения качества рядом с кабелем — как напечатана в спецификации */
+Object.assign(RU, {
+  "no QA category": "без КОК", "QA category": "Категория обеспечения качества", "specification": "спецификация",
+  "sheet {s}, item {p}": "лист {s}, поз. {p}", "by the general notes of the specification": "по общим указаниям спецификации",
+  "The quality assurance category as the specification prints it": "Категория обеспечения качества — как напечатана в спецификации",
+  "The specification prints no category for this cable": "В спецификации категория у этого кабеля не напечатана",
+  "the specification prints no category for this cable": "в спецификации категория у этого кабеля не напечатана",
+  "the specification of this set prints no category at any item": "в спецификации комплекта категория не напечатана ни у одной позиции",
+  "In the specification this cable stands at several items with different categories": "В спецификации этот кабель стоит в нескольких позициях с разной категорией",
+  "this cable is not found in the specification": "в спецификации этот кабель не найден",
+  "Write the category in the card of the cable.": "Категорию укажите в карточке кабеля.",
+  "not in the specification": "нет в спецификации", "the journal names no cable type at this line": "у линии в журнале не названа марка кабеля",
+  "The item is matched by hand": "Позиция сопоставлена вручную",
+  "The card holds the category {a}, the specification prints {b}. The forms take the one from the card — clear the field to take the one from the specification.": "В карточке записана категория {a}, спецификация печатает {b}. В формы идёт записанная в карточке — очистите поле, чтобы взять из спецификации."
 });
 /* 3.8.0: сканы актов F-K1, ID материала и барабаны */
 Object.assign(RU, {
@@ -1558,13 +1615,13 @@ const upNf = l => upIz(l) && l.some(id => diffOf(id).nf), upHead = l => (upNf(l)
 const upToast = (l, one) => T(upNf(l) ? 'Handed-over lines: {j}. Your marks stay.' : one ? (upIz(l) ? 'Signed IKJ: {j}. Your marks stay.' : 'New design: {j}. Your marks stay.') : upIz(l) ? 'Signed IKJ: {n}. Your marks stay.' : 'New design: {n}. Your marks stay.', one ? {j: placeOf(l[0])} : {n: plural(l.length, 'journal'), j: plural(l.length, 'journal')});
 /* the revision and where it is: РД at incoming inspection is not accepted yet */
 const vkOf = jid => { const j = S.journals[jid]; return (j && j.vk) || metaOf(jid).vk || null; };
-const vkChip = jid => (vkOf(jid) ? ` <span class="chip vk">${T('WD at inspection')}</span>` : '');
+const vkChip = jid => (vkOf(jid) ? ` <span class="chip vk">${T('WD at inspection')}</span>` : '') + nsChip(jid);
 /* «C06 (выпуск 08.2026…) + EMB0002.Sk1 …» → «C06 + эскизы»; the full text of the office is under the word */
 const revTxt = r => { const s = String(r || ''), m = /^[CС]\d+(?:\.\d+)?/.exec(s), p = s.slice(s.indexOf('+') + 1); return !m ? s : m[0].replace('С', 'C') + (/сигнальн/i.test(s) ? ` (${T('signal copy')})` : '') + (!s.includes('+') ? '' : /Sk\s?\d|эскиз/i.test(p) ? T(' + sketches') : /изм/i.test(p) ? T(' + changes') : ''); };
 function revLine(jid) {
-  const j = S.journals[jid], v = vkOf(jid); if (!j.rev && !v) return '';
+  const j = S.journals[jid], v = vkOf(jid), ns = nsOf(jid), nst = ns ? `${j.rev || v ? '<br>' : ''}${nsChip(jid).trim()} ${esc(LANG === 'ru' ? ns : T('No stamp «For execution» is found on this documentation.'))}` : ''; if (!j.rev && !v) return ns ? `<div class="small muted rvl">${nst}</div>` : '';
   const r = (v && v.rev) || j.rev, t = revTxt(r), full = LANG === 'ru' && t !== String(r) ? String(r) : '', h = `${T('Revision')}: <b>${esc(t)}</b>`;
-  return `<div class="small muted rvl">${full ? `<details><summary>${h}</summary>${esc(full)}</details>` : h}${v ? ` <span class="chip vk">${T('WD at inspection')}</span><br>${T('The set is not accepted yet: incoming inspection, delivery note {n}', {n: esc(v.n || '')})}${v.d ? T(' of {d}', {d: esc(v.d)}) : ''}` : ''}</div>`;
+  return `<div class="small muted rvl">${full ? `<details><summary>${h}</summary>${esc(full)}</details>` : h}${v ? ` <span class="chip vk">${T('WD at inspection')}</span><br>${T('The set is not accepted yet: incoming inspection, delivery note {n}', {n: esc(v.n || '')})}${v.d ? T(' of {d}', {d: esc(v.d)}) : ''}` : ''}${nst}</div>`;
 }
 /* nothing seen on site may be lost: compared line by line before the new revision is saved */
 function lostMarks(old, res) {
@@ -2956,7 +3013,7 @@ const IKJX = (() => {
       }
       x += '</row>';
     }
-    x += '</sheetData>';
+    x += '</sheetData>'; if (sh.af) x += `<autoFilter ref="${sh.af}"/>`;      /* 3.10.0 */
     if (sh.merges.length) x += `<mergeCells count="${sh.merges.length}">` + sh.merges.map(([r1, c1, r2, c2]) => `<mergeCell ref="${colLetter(c1)}${r1}:${colLetter(c2)}${r2}"/>`).join('') + '</mergeCells>';
     const po = sh.po || {};
     if (po.hc || po.vc) x += `<printOptions${po.hc ? ' horizontalCentered="1"' : ''}${po.vc ? ' verticalCentered="1"' : ''}/>`;
@@ -3163,12 +3220,13 @@ const IKJX = (() => {
     let rr = 0;      /* 3.6.0: plain — the head of the table stands in the first row, as a base wants it */
     if (!o.plain) { cell(1, 1, o.title, {font: F12B}); rr = 2; for (const [k, v] of o.meta || []) { cell(rr, 1, k, {font: F9B}); cell(rr, 4, v, {font: F9}); rr++; } }
     rr++; const hdr = rr;
-    o.cols.forEach((c, i) => cell(rr, i + 1, c[0], {font: F9B, al: C_AL, border: BORDER, fill: HF})); sh.rows.get(rr).h = o.plain ? 26 : 38;
+    o.cols.forEach((c, i) => cell(rr, i + 1, c[0], {font: F9B, al: C_AL, border: BORDER, fill: HF})); sh.rows.get(rr).h = o.hh || (o.plain ? 26 : 38);
     for (const row of o.rows) {
       rr++; let h = 1;
       o.cols.forEach(([, w, al], i) => { const raw = row[i], ob = !!raw && typeof raw === 'object' && 'v' in raw, v = ob ? raw.v : raw; cell(rr, i + 1, isNone(v) ? null : v, Object.assign({font: F9, border: BORDER, al: al === 'l' ? L_AL : C_AL}, ob && raw.nf ? {nf: raw.nf} : {})); if (!isNone(v) && v !== '') h = Math.max(h, nLinesNL(String(v), w)); });
       sh.rows.get(rr).h = Math.max(o.plain ? 15 : 26, h * 12 + 4);
     }
+    if (o.af && o.rows.length) sh.af = `A${hdr}:${colLetter(o.cols.length)}${rr}`;
     rr++; for (const t of o.foot || []) { rr += 2; cell(rr, 1, t, {font: F9}); }
     sh.freeze = {col: 1, row: hdr + 1}; sh.titles = `${hdr}:${hdr}`;
     return sh;
@@ -3513,7 +3571,7 @@ function taskRow(t, {it, c, done}) {
   const mats = (it.materials || []).map(m => `${esc(m.name || '')}${m.qty === undefined || m.qty === null || m.qty === '' ? '' : ' ' + esc(m.qty)}${m.unit ? ' ' + esc(m.unit) : ''}`).join(', ');
   return `<div class="card trow ${all ? 'closed' : ''}">
     <div class="item-top"><button class="cbtn" data-act="openC" data-j="${esc(jid)}" data-m="${esc(it.mark)}">${noTag(c)}<span class="mark">${esc(it.mark)}</span></button>${all ? `<span class="chip closed">${T('Done')}</span>` : (rc.closed ? hoChip(jid, c, 1) : '')}</div>
-    <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')}${it.drum ? ` · ${T('drum')} <b class="mono">${esc(it.drum)}</b>${it.drumLen ? ` (${esc(it.drumLen)} ${T('m')})` : ''}` : ''}</div>
+    <div class="small muted">${cabHtml(c)}${kqTagC(c)} · ${esc(c.len)} ${T('m')}${it.drum ? ` · ${T('drum')} <b class="mono">${esc(it.drum)}</b>${it.drumLen ? ` (${esc(it.drumLen)} ${T('m')})` : ''}` : ''}</div>
     <div class="small ft"><span class="muted">${T('From')}</span> ${esc(tx(c, 'from'))} <span class="muted">${T('To')}</span> ${esc(tx(c, 'to'))}</div>
     ${partsBrief(c) ? `<div class="small ptsh">${esc(partsBrief(c))}</div>` : ''}
     ${mats || mat ? `<div class="small" style="margin-top:4px"><span class="muted">${T('Materials')}:</span> ${mats || '—'} <button class="link" data-act="mat" data-j="${esc(jid)}" data-m="${esc(it.mark)}" data-task="${esc(t.id)}">${mat && mat.ok ? '☑ ' + T('available') : '☐ ' + T('available?')}</button></div>` : ''}
@@ -3714,7 +3772,7 @@ function viewTaskNew_320() {
     <input class="search mono" id="ntQ" value="${esc(st.q)}" placeholder="${T('Cable No. or mark, e.g. 4.0012')}" autocomplete="off">
     <div class="ntrow small muted"><span></span><span>${T('cable')}</span><span>${T('Drum No.')} · ${T('length on it, m')}</span><span>${T('Materials (comma-separated)')}</span></div>
     ${list.map(c => { const x = st.sel[c.mark]; return `<div class="ntrow ${x ? '' : 'off'}" data-m="${esc(c.mark)}"><input type="checkbox" data-nt="sel" data-m="${esc(c.mark)}" ${x ? 'checked' : ''}>
-      <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')}</span></span>
+      <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${cabHtml(c)}${kqTagC(c)} · ${esc(c.len)} ${T('m')}</span></span>
       <span style="display:flex;gap:4px"><input class="inp sm" data-nt="drum" data-m="${esc(c.mark)}" value="${esc(x ? x.drum : '')}" placeholder="№"><input class="inp sm" data-nt="drumLen" data-m="${esc(c.mark)}" value="${esc(x ? x.drumLen : '')}" placeholder="${T('m')}" style="max-width:80px"></span>
       <input class="inp sm" data-nt="mats" data-m="${esc(c.mark)}" value="${esc(x ? x.mats : '')}" placeholder="${T('tags 4 pcs, …')}"></div>`; }).join('')}
     </div>
@@ -3852,7 +3910,7 @@ function xpRows(j, st, closed) {
     if (many && c.section !== cur) { cur = c.section; const sc = secs.find(x => x.id === cur) || {}; head = `<div class="sec-h">${esc(cur || '')}${tx(sc, 'title') ? ' · ' + esc(tx(sc, 'title')) : ''}${sc.sheets ? ` <span class="muted">(${T('sheets')} ${esc(sc.sheets)})</span>` : ''}</div>`; }
     return head + `<label class="xprow ${on ? 'on' : ''}"><input type="checkbox" data-xp="1" data-m="${esc(c.mark)}" ${on ? 'checked' : ''}>
     <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${closed.get(c.mark) ? ' ' + hoChip(j.id, c) : ''}${c.act ? ` <span class="chip blue">${esc(c.act)}</span>` : ''}<br>
-    <span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span></span></label>`; }).join('');
+    <span class="tiny muted">${cabHtml(c)}${kqTagC(c)} · ${esc(c.len)} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span></span></label>`; }).join('');
 }
 function viewXPart(jid, src, ase) {      /* 3.7.1: ase — the same screen and the same ticks for a part of the journal in the form of the ASE base */
   const j = S.journals[jid], st = xpState(jid, src), closed = xpClosed(jid, src); st.ase = !!ase && src === null;
@@ -4569,7 +4627,7 @@ function partCard(jid, p) {
 /* the list of lines: a filter, a search, «by cable / by tray» */
 const lineState = rc => (rc.closed ? 'done' : (hasWork(rc) ? 'wip' : 'new'));
 const fltState = (jid, c, rc) => lineState(rc);      /* 3.6.0: a line handed over by ИКЖ is handed over; «key closed» and «by IKJ» are counted on top of «handed over» */
-const FLT = [['all', 'All'], ['df', 'Discrepancies_'], ['new', 'Not started_'], ['lay', 'Laid_'], ['wip', 'In work'], ['done', 'Handed over_'], ['key', 'Key closed_'], ['ks0', 'By IKJ_'], ['rv', 'Changed_']];
+const FLT = [['all', 'All'], ['df', 'Discrepancies_'], ['new', 'Not started_'], ['lay', 'Laid_'], ['wip', 'In work'], ['done', 'Handed over_'], ['key', 'Key closed_'], ['ks0', 'By IKJ_'], ['rv', 'Changed_'], ['kq', 'Category to clarify_'], ['tw', 'Cable to clarify_']];
 function listHtml(jid, tab, part) {
   const q = S.ui.q[jid + ':' + tab] || '';
   return `${part && part !== '*' ? '' : `<div class="tabs" style="margin-top:10px"><button data-act="tab" data-tab="cable" class="${tab === 'cable' ? 'on' : ''}">${T('By cable')}</button><button data-act="tab" data-tab="tray" class="${tab === 'tray' ? 'on' : ''}">${T('By tray')}</button></div>`}
@@ -4583,12 +4641,12 @@ function listInit(jid, tab, part) {
 }
 const partLines = (jid, part) => { const cs = S.journals[jid].cables; return part && part !== '*' ? cs.filter(c => c.section === part) : cs; };
 const renderFilter = (jid, part) => filterRow($('#jflt'), jid, part);
-const fltOk = (jid, c, f) => { const rc = S.results[jid].cables[c.mark]; return f === 'all' || (f === 'rv' ? isRv(rc) : f === 'df' ? dfOn(jid, c) : f === 'lay' ? isLaid(rc) : f === 'ks0' ? izKs0(jid, c) : f === 'key' ? hoKind(jid, c, rc) === 'key' : fltState(jid, c, rc) === f); };
+const fltOk = (jid, c, f) => { const rc = S.results[jid].cables[c.mark]; return f === 'all' || (f === 'rv' ? isRv(rc) : f === 'kq' ? kqOf(jid, c).kind === 'slash' : f === 'tw' ? !!kqW(c) : f === 'df' ? dfOn(jid, c) : f === 'lay' ? isLaid(rc) : f === 'ks0' ? izKs0(jid, c) : f === 'key' ? hoKind(jid, c, rc) === 'key' : fltState(jid, c, rc) === f); };
 function filterRow(box, jid, part) {
-  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, ks0: 0, key: 0, rv: 0, df: 0, lay: 0};
-  for (const c of cs) { const rc = R[c.mark]; n[fltState(jid, c, rc)]++; { const hk = hoKind(jid, c, rc); if (hk === 'ikj' || hk === 'f2i') n.ks0++; else if (hk === 'key') n.key++; } if (isLaid(rc)) n.lay++; if (isRv(rc)) n.rv++; if (dfOn(jid, c)) n.df++; }
+  if (!box) return; const cs = partLines(jid, part), R = S.results[jid].cables, n = {all: cs.length, new: 0, wip: 0, done: 0, ks0: 0, key: 0, rv: 0, df: 0, lay: 0, kq: 0, tw: 0};
+  for (const c of cs) { const rc = R[c.mark]; n[fltState(jid, c, rc)]++; { const hk = hoKind(jid, c, rc); if (hk === 'ikj' || hk === 'f2i') n.ks0++; else if (hk === 'key') n.key++; } if (isLaid(rc)) n.lay++; if (isRv(rc)) n.rv++; if (dfOn(jid, c)) n.df++; if (kqOf(jid, c).kind === 'slash') n.kq++; if (kqW(c)) n.tw++; }
   const cur = S.ui.flt[jid] || 'all'; if (cur !== 'all' && !n[cur]) S.ui.flt[jid] = 'all';
-  box.innerHTML = FLT.filter(([k]) => (k !== 'key' || n.key < n.done) && (n[k] || !['rv', 'df', 'lay', 'ks0', 'key'].includes(k))).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
+  box.innerHTML = FLT.filter(([k]) => (k !== 'key' || n.key < n.done) && (n[k] || !['rv', 'df', 'lay', 'ks0', 'key', 'kq', 'tw'].includes(k))).map(([k, t]) => `<button data-act="flt" data-f="${k}" class="${(S.ui.flt[jid] || 'all') === k ? 'on' : ''}" ${n[k] ? '' : 'disabled'}>${T_(t)} ${n[k]}</button>`).join('');
 }
 function viewLines(jid, part) {
   if (isWide()) { viewSectionWide(jid, part); return; }
@@ -4610,10 +4668,10 @@ function cableCard(jid, c) {
   const w = twinOf(c);
   return `<button class="card ln ${rc.closed ? (izKs0(jid, c) ? 'closed ks0' : 'closed') : ''}" data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">
     <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${chip}</div>
-    <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${lenTag(c, rc)}${c.sheet ? T(' · sheet ') + esc(c.sheet) : ''}</div>
+    <div class="small muted">${cabHtml(c)}${kqTagC(c)} · ${lenTag(c, rc)}${c.sheet ? T(' · sheet ') + esc(c.sheet) : ''}</div>
     <div class="small ft">${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div>
     ${s.total && s.checked ? bar(s.checked, s.total) : ''}${info.length ? `<div class="small muted">${info.join(' · ')}</div>` : ''}
-    ${dfOn(jid, c) ? `<div class="small warnc"><b>${T('Discrepancy')}:</b> ${esc(dfWhy(jid, c))}</div>` : ''}${isRv(rc) ? `<div class="small warnc"><b>${T('The design changed')}</b></div>` : ''}${w ? `<div class="small warnc">${w.here ? T('Also printed in {j}', {j: esc(placeOf(w.j))}) : T('Hand over in {j}, not here', {j: esc(placeOf(w.j))})}</div>` : ''}
+    ${dfOn(jid, c) ? `<div class="small warnc"><b>${T('Discrepancy')}:</b> ${esc(dfWhy(jid, c))}</div>` : ''}${isRv(rc) ? `<div class="small warnc"><b>${T('The design changed')}</b></div>` : ''}${w ? `<div class="small warnc">${w.here ? T('Also printed in {j}', {j: esc(placeOf(w.j))}) : T('Hand over in {j}, not here', {j: esc(placeOf(w.j))})}</div>` : ''}${dupHtml(jid, c)}
   </button>`;
 }
 function renderJList(jid, tab, q, part) {
@@ -4666,7 +4724,7 @@ function renderGlobal(q) {
     if (multi) h += `<div class="sec-h">${esc(placeOf(id))}${sec ? ', ' + esc(partShort(id, sec)) : (secNameOf(id) ? ', ' + esc(secNameOf(id)) : '')}</div>`;
     h += cs.map(c => { const rc = R[c.mark]; return `<button class="card g ${rc && rc.closed ? 'closed' : ''}" data-act="openGC" data-j="${esc(id)}" data-m="${esc(c.mark)}">
       <div class="item-top"><span>${noTag(c)}<span class="mark">${esc(c.mark)}</span></span>${rc && rc.closed ? hoChip(id, c, 1) : dfOn(id, c) ? `<b class="small warnc" title="${dfTip(id, c)}">${T('Discrepancy')}</b>` : ''}</div>
-      <div class="small muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len ?? '?')} ${T('m')}</div><div class="tiny muted ft">${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div></button>`; }).join('');
+      <div class="small muted">${cabHtml(c)}${kqTagC(c)} · ${esc(c.len ?? '?')} ${T('m')}</div><div class="tiny muted ft">${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</div>${dupHtml(id, c)}</button>`; }).join('');
   }
   if (js.length) h = js.map(id => (S.journals[id] ? `<button class="card" data-act="openJ" data-j="${esc(id)}"><b class="mono">${esc(placeOf(id))}</b><div class="small muted">${esc([secNameOf(id), ksBase(id)].filter(Boolean).join(', '))}</div></button>`
     : `<button class="card" data-act="openB" data-b="${esc(bldOf(id))}"><b class="mono">${esc(placeOf(id))}</b> <span class="chip">${T('not loaded')}</span><div class="small muted">${esc([secNameOf(id), ksBase(id)].filter(Boolean).join(', '))}</div></button>`)).join('') + h;
@@ -4910,7 +4968,7 @@ function linesTable(jid, list, secs) {
     chips.push(st === 'done' ? hoChip(jid, c) : (st === 'wip' ? `<span class="chip prog">${T('in work')}</span>` : `<span class="muted">${T('not started')}</span>`));
     if (isLaid(rc)) { const x = layDate(jid, c.mark, rc); if (x.d || !rc.closed) chips.push(`<span class="chip ok">${x.d ? T('laid {d}', {d: esc(fmtDate(x.d))}) : T('laid')}</span>`); }
     if (isConn(rc)) chips.push(`<span class="chip ok">${T('connected')}</span>`); else if (opSt(rc, 'conn') === 'wip') chips.push(`<span class="chip prog">${T('connected at one end')}</span>`); if (dfOn(jid, c)) chips.push(`<b class="warnc" title="${dfTip(jid, c)}">${T('discrepancy')}</b>`); if (isRv(rc)) chips.push(`<b class="warnc">${T('the design changed')}</b>`); if (w && !w.here) chips.push(`<b class="warnc">${T('hand over in {j}', {j: esc(placeOf(w.j))})}</b>`);
-    return `<tr data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}" class="${st === 'done' && izKs0(jid, c) ? 'ks0' : st}">${nos ? `<td class="no">${hasNo(c) ? esc(c.no) : ''}</td>` : ''}<td class="mk3"><button data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">${esc(c.mark)}</button><span class="mt">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></span></td><td class="ty">${esc(tx(c, 'type'))} <span class="nw">${esc(c.size || '')}</span></td>${endCell(tx(c, 'from'))}${endCell(tx(c, 'to'))}
+    return `<tr data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}" class="${st === 'done' && izKs0(jid, c) ? 'ks0' : st}">${nos ? `<td class="no">${hasNo(c) ? esc(c.no) : ''}</td>` : ''}<td class="mk3"><button data-act="openC" data-j="${esc(jid)}" data-m="${esc(c.mark)}">${esc(c.mark)}</button><span class="mt">${cabHtml(c, 1)}${kqTagC(c)}</span>${dupHtml(jid, c)}</td><td class="ty">${cabHtml(c, 1)}${kqTagC(c)}</td>${endCell(tx(c, 'from'))}${endCell(tx(c, 'to'))}
       <td class="r">${esc(c.len ?? '?')}</td><td class="r">${f === null || f === undefined ? '<span class="muted">—</span>' : (Number(f) === lenNum(c.len) ? `<b class="okc">${esc(fmtLen(Number(f)))}</b>` : `<b class="blue">${esc(fmtLen(Number(f)))}</b>`)}</td>
       <td class="r nw">${s.total ? `<span class="${s.checked === s.total ? 'okc' : ''}">${s.checked}/${s.total}</span>` : '<span class="muted">—</span>'}${s.changes ? ` <b class="blue" title="${T('{n} changes', {n: s.changes})}">±${s.changes}</b>` : ''}</td><td class="stc">${chips.join(' ')}</td></tr>`; };
   return `<table class="wt lines"><thead><tr>${nos ? `<th>${T('No.')}</th>` : ''}<th>${T('Mark')}</th><th class="ty">${T('Type, size')}</th><th>${T('From')}</th><th>${T('To')}</th><th class="r">${T('Design, m')}</th><th class="r">${T('Actual, m')}</th><th class="r">${T('Trays_')}</th><th>${T('State')}</th></tr></thead><tbody>${list.map(c => {
@@ -5234,8 +5292,8 @@ function viewCable(jid, mark) {
     <div class="cgrid"><div class="cA"><div class="card small ${closed ? (izKs0(jid, c) ? 'closed ks0' : 'closed') : ''}">
       ${closed ? `<div class="closedbar ${izKs0(jid, c) ? 'ks0' : ''}">${izBar(jid, c, rc) || `✓ ${T('Handed over')} ${esc(fmtTime(rc.closedAt))} · ${T('changes are closed')}`}</div>` : ''}${izBox(jid, c, rc)}
       <div class="tiny muted mono jline">${esc(j.id)}${vkChip(jid)}</div>
-      <div>${noTag(c)}<b class="mono">${esc(c.mark)}</b></div>
-      <div style="margin-top:6px"><span class="muted">${T('Type')}</span> <b>${esc(tx(c, 'type'))} ${esc(c.size || '')}</b></div>${factRow(jid, c)}
+      <div>${noTag(c)}<b class="mono">${esc(c.mark)}</b></div>${dupHtml(jid, c, 1)}
+      <div style="margin-top:6px"><span class="muted">${T('Type')}</span> <b>${cabHtml(c)}</b></div>${cabRow2(c)}${kqRow(jid, c)}${factRow(jid, c)}
       <div style="margin-top:4px"><span class="muted">${T('From')}</span> ${esc(tx(c, 'from'))}${c.fromRoom ? ` <span class="muted">(${esc(c.fromRoom)})</span>` : ''}</div>
       <div style="margin-top:2px"><span class="muted">${T('To')}</span> ${esc(tx(c, 'to'))}${c.toRoom ? ` <span class="muted">(${esc(c.toRoom)})</span>` : ''}</div>
       ${c.protection && !pb ? `<div style="margin-top:2px"><span class="muted">${T('Protection')}</span> ${esc(trProt(c.protection))}</div>` : ''}
@@ -5433,7 +5491,10 @@ function viewHelp() {
   <p><b>6. Mistake?</b> Tap <b>Undo</b> in the message at the bottom, or tap the tray code → <b>Clear mark</b>.</p>
   <p><b>7. Marks go to the base by themselves.</b> Nothing has to be sent. At the top you see <b>in the base</b> or <b>waiting</b> and the number of lines: they are saved here and go as soon as there is internet. Marks of other people on the same journals come to you the same way. Two people have marked one line: the later mark stands, both are kept in the history of the base. Photos stay on your device.</p>
   <p><b>File instead of the base.</b> Without the login (or: tap <b>in the base</b> → <b>Save the marks to a file…</b>) the old way works: <b>Send</b> (top right) → Telegram/WhatsApp → your supervisor. Each journal is a separate file. No signal? Telegram sends it automatically when the signal is back. Each file contains <b>all</b> your work so far — always send the newest one.</p>
-  <p><b>Scans of the acts, ID and drums (3.8.0).</b> The scans of the F-K1 acts are read. In the card of a line and on the screen <b>Incoming inspection</b> each line now has its drum, F-K1, ID, packing list and a mark by the scan: whether the act itself names this drum. Where the line and the act disagree, the screen shows what the act has. The filter <b>To sort out</b> gathers such lines. The button <b>Drums…</b> on the first screen opens the list of drums: search by the number of a drum, by ID, by F-K1 or by cable; the card of a drum shows its acts with the metres that passed the inspection, the lines written on it and what is left. The length of a drum will be by its passport; until the passports are read the screen shows the length kept in the «General cable journal» and says so. Nothing is typed on these screens.</p>
+  <p><b>QA category (3.10.0).</b> Next to the cable every line has its quality assurance category: QNC, QA2 or QA3 (QA4 and QNC are the same, the program writes QNC). It is taken from two places: the «General cable journal» and the design documentation. The same in both — one category; different — both through the slash: <b>on the left as in the «General cable journal», on the right by the design documentation</b>. <b>N/D</b> — no data. The card of a line says where each one comes from. When a line is clarified, one category stays, with the document that confirms it. The filter <b>Category to clarify</b> gathers all the slashes of a journal.</p>
+  <p><b>Different cables, duplicates, documentation without the stamp (3.10.0).</b> Where the «General cable journal» and the design have different cables at a line, both stand through the slash in the same order (the filter <b>Cable to clarify</b>). A line written in two journals has a note in small letters: a duplicate of which line of which journal. The mark <b>WD without the stamp</b> at a journal means that the documentation it was made from has no stamp «For execution».</p>
+  <p><b>Drums by the passports and what is left (3.10.0).</b> The length of a drum is taken from its passport, and where there is no passport — from the «General cable journal»; the screen always says which. What is left is this length less everything written on lines. The filter <b>Cable left</b> shows the free cable, the longest first; <b>In the minus</b> — where more is written on lines than the drum holds. The button <b>What is left on the drums, to Excel</b> saves the drums that are in the list now and the lines on them. In the forms the F-31A takes the drum from the mark «laid», and where it has none — from the «General cable journal»; the length on the drum is by its passport.</p>
+  <p><b>Scans of the acts, ID and drums (3.8.0).</b> The scans of the F-K1 acts are read. In the card of a line and on the screen <b>Incoming inspection</b> each line now has its drum, F-K1, ID, packing list and a mark by the scan: whether the act itself names this drum. Where the line and the act disagree, the screen shows what the act has. The filter <b>To sort out</b> gathers such lines. The button <b>Drums…</b> on the first screen opens the list of drums: search by the number of a drum, by ID, by F-K1 or by cable; the card of a drum shows its acts with the metres that passed the inspection, the lines written on it and what is left. Nothing is typed on these screens.</p>
   <p><b>All journals with one press (3.7.2).</b> On the first screen, under the buildings: <b>Load all journals: Unit 1 — …</b> takes every journal of the unit that is open, <b>Load the whole base — …</b> takes all the journals. The program first shows how many journals and megabytes it is. While it loads, the screen shows «Loading the journals: … of …»; keep the program open. If the connection breaks, what has come stays — press the button again and the rest will come. By a building the button <b>Load all</b> is on the screen of the building, as before. Your marks are not touched.</p>
   <p><b>A part of a journal in the form of the ASE base (3.7.1).</b> At a journal the button <b>🗄 In the form of the ASE base</b> now asks: <b>Full table</b> — every line of the journal, or <b>Partial table</b> — you tick the lines on the next screen and only they go into the table. The ticks are the same as for the partial IKJ, so the same lines are not ticked twice. By a building, a unit and the whole base the table is full, as before.</p>
   <p><b>Access, the engineer, the incoming inspection (3.7.0).</b> The program knows its base by itself: no link is needed to log in. If it says «Not connected» — <b>⚙ → Paste the access link</b>. A new person opens the program, taps <b>First time: request access</b>, writes the surname, the name and the mail and makes up a password at once; the administrator taps <b>Allow</b> and chooses what the person does: <b>marks the laying</b> or <b>engineer</b>. After that the person logs in with the mail or with the surname and the name (in any order) and the password. The administrator sends the link with <b>🔗 Give access…</b>. An <b>engineer</b> sees all journals, lines, tasks and marks, saves IKJ, forms and tables to Excel, but cannot mark the laying or issue tasks. <b>🧾 Incoming inspection (F-K1)</b> — in a journal and in a building: how much cable the journal needs and how much has passed the inspection for this set by the F-K1 register, the acts, the couplings, and at every line — the drum, the F-K1 and how they agree. The data come from the office; the scans of the acts are not read yet.</p>
@@ -5489,7 +5550,11 @@ const HELP_RU = `<div class="card help">
   <p><b>6. Ошибка?</b> Нажмите <b>Отменить</b> в сообщении внизу или код полки → <b>Снять отметку</b>.</p>
   <p><b>7. Отметки уходят в базу сами.</b> Отправлять ничего не нужно. Вверху видно <b>в базе</b> или <b>ждут</b> и число линий: они сохранены здесь и уйдут, как только появится интернет. Отметки других людей в тех же журналах приходят к вам так же. Если одну линию отметили двое, остаётся более поздняя отметка, обе хранятся в истории базы. Фото остаются на вашем устройстве.</p>
   <p><b>Файлом, без базы.</b> Если входа нет (или так: нажмите <b>в базе</b> → <b>Сохранить отметки в файл…</b>), работает прежний способ: <b>Отправить</b> (вверху справа) → Telegram → руководителю. Каждый журнал — отдельный файл. Нет связи — Telegram отправит, когда связь появится. В каждом файле <b>вся</b> работа на момент отправки — отправляйте самый свежий.</p>
-  <p><b>Сканы актов, ID и барабаны (3.8.0).</b> Сканы актов F-K1 прочитаны. В карточке линии и на экране <b>Входной контроль</b> у каждой линии теперь барабан, F-K1, ID, упаковочный лист и пометка по скану: назван ли этот барабан в самом акте. Где линия и акт расходятся, на экране видно, что стоит в акте. Отбор <b>Спорные</b> собирает такие линии. Кнопка <b>Барабаны…</b> на первом экране открывает список барабанов: поиск по номеру барабана, по ID, по F-K1 или по кабелю; в карточке барабана — его акты с метрами, прошедшими входной контроль, линии, записанные на него, и остаток. Длина барабана будет по паспорту; пока паспорта читаются, на экране длина, которую ведут в «Общем КЖ», и это написано. На этих экранах ничего не вводится.</p>
+  <p><b>Категория обеспечения качества (3.10.0).</b> Рядом с кабелем у каждой линии стоит категория: QNC, QA2 или QA3. QA4 и QNC — одно и то же, программа пишет QNC. Категорию берём из двух мест: графа «КОК» «Общего КЖ» и рабочая документация. Совпало — стоит одна категория. Разошлось — стоят обе через дробь: <b>слева — как в «Общем КЖ», справа — по рабочей документации</b>. <b>НД</b> — нет данных. <b>без КОК</b> — категории нет ни там, ни там. В карточке линии сказано, откуда взята каждая: лист и позиция спецификации, фраза общих данных или класс безопасности. Когда линию уточнили, остаётся одна категория, а в карточке написано, чем она подтверждена. Все дроби журнала собирает отбор <b>КОК уточнить</b>.</p>
+  <p><b>Разный кабель, дубли, рабочка без штампа (3.10.0).</b> Если в «Общем КЖ» и в рабочей документации у линии разный кабель, он тоже стоит через дробь: слева — «Общий КЖ». Отбор — <b>Марку уточнить</b>. Если одна и та же линия записана в двух журналах, внизу мелко написано, дубль какой линии и по какому журналу. Метка <b>РД без штампа</b> у журнала значит, что на рабочей документации, из которой он сделан, нет штампа «В производство».</p>
+  <p><b>Барабаны по паспортам и остаток (3.10.0).</b> Длина барабана берётся из его паспорта, а где паспорта нет — из «Общего КЖ»; что взято, всегда написано. Остаток — длина минус всё, что записано на линии. Отбор <b>Есть остаток</b> показывает свободный кабель, сверху — где его больше; <b>В минусе</b> — где на линии записано больше, чем есть на барабане. Кнопка <b>Остаток на барабанах — в Excel</b> выгружает барабаны, которые сейчас в списке, и линии на них. Это остаток по записям, а не замер на складе. Если за линией записан барабан, на котором по паспорту другой кабель, об этом сказано в карточке линии и на экране <b>Входной контроль</b>.</p>
+  <p><b>Формы (3.10.0).</b> В F-2 идёт категория каждой линии: если у кабеля они разные, кабель стоит отдельными строками. В F-31A барабан берётся из отметки «Проложен», а если его там нет — из «Общего КЖ», длина на барабане — по паспорту. В том же Excel есть лист <b>Барабаны и F-K1</b>. Что уточнить до подписи — дроби, разный кабель, рабочка без штампа, — собрано на листе <b>Дозаполнить</b>.</p>
+  <p><b>Сканы актов, ID и барабаны (3.8.0).</b> Сканы актов F-K1 прочитаны. В карточке линии и на экране <b>Входной контроль</b> у каждой линии теперь барабан, F-K1, ID, упаковочный лист и пометка по скану: назван ли этот барабан в самом акте. Где линия и акт расходятся, на экране видно, что стоит в акте. Отбор <b>Спорные</b> собирает такие линии. Кнопка <b>Барабаны…</b> на первом экране открывает список барабанов: поиск по номеру барабана, по ID, по F-K1 или по кабелю; в карточке барабана — его акты с метрами, прошедшими входной контроль, линии, записанные на него, и остаток. На этих экранах ничего не вводится.</p>
   <p><b>Все журналы одним нажатием (3.7.2).</b> На первом экране под зданиями: <b>Загрузить все журналы: Блок 1 — …</b> берёт все журналы открытого блока, <b>Загрузить всю базу — …</b> — все журналы сразу. Сначала программа покажет, сколько это журналов и мегабайт. Пока идёт загрузка, на экране видно «Идёт загрузка журналов: … из …»; программу не закрывайте. Если связь пропадёт, загруженное останется — нажмите кнопку ещё раз, и догрузится остальное. По зданию кнопка <b>Загрузить все</b> стоит на экране здания, как и раньше. Ваши отметки не затрагиваются.</p>
   <p><b>Часть журнала в форме базы АСЭ (3.7.1).</b> В журнале кнопка <b>🗄 В форме базы АСЭ</b> теперь спрашивает: <b>Полная</b> — все линии журнала, или <b>Частичная</b> — на следующем экране отмечаете линии, и в таблицу идут только они. Галочки те же, что у частичного ИКЖ: одни и те же линии дважды отмечать не надо. По зданию, блоку и всей базе таблица полная, как раньше.</p>
   <p><b>Вход, инженер, входной контроль (3.7.0).</b> Программа сама знает свою базу: ссылка для входа не нужна. Если написано «Не подключено» — <b>⚙ → Вставить ссылку доступа</b>. Новый человек открывает программу, нажимает <b>Первый раз: запросить доступ</b>, пишет фамилию, имя, почту и сразу придумывает пароль; администратор нажимает <b>Разрешить</b> и выбирает, что человек делает: <b>отмечает прокладку</b> или <b>инженер</b>. После этого человек входит по почте или по фамилии и имени (в любом порядке) и паролю. Ссылку человеку администратор отправляет кнопкой <b>🔗 Предоставить доступ…</b>. <b>Инженер</b> видит все журналы, линии, задания и отметки, выгружает ИКЖ, формы и таблицы в Excel, но отметить прокладку и выдать задание не может. <b>🧾 Входной контроль (F-K1)</b> — в журнале и в здании: сколько кабеля нужно по журналу и сколько прошло ВК на этот комплект по журналу учёта F-K1, акты, муфты, а у каждой линии — барабан, F-K1 и итог сверки. Данные готовит офис; сканы актов пока не читались.</p>
@@ -6241,7 +6306,7 @@ function layRows(jid) {
   return L.map(c => { const rc = R[c.mark], on = st.sel.has(c.mark), laid = isLaid(rc), x = layDate(jid, c.mark, rc), dc = docOf(jid, c.mark); let h = '';
     if (many && c.section !== last) { last = c.section; const p = partsOf(jid).find(y => y.id === last); h = `<div class="sec-h">${esc(p ? partName(jid, p) : last || '')}</div>`; }
     return h + `<label class="xprow ${on ? 'on' : ''}"><input type="checkbox" data-lay="1" data-m="${esc(c.mark)}" ${on ? 'checked' : ''}><span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span>${laid ? ` <span class="chip ok">${T('laid')}${x.d ? ' ' + esc(fmtDate(x.d)) : ''}</span>${x.d ? '' : ` <span class="chip prog">${T('no date')}</span>`}` : ''}${rc.closed ? ' ' + hoChip(jid, c) : ''}<br>
-      <span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len ?? '?')} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span>${dc && (!laid || x.s) ? `<br><span class="tiny warnc">${T('by the document: {s}', {s: [dc.d ? esc(fmtDate(dc.d)) : T('no date'), esc(dc.s)].join(', ')})}</span>` : ''}</span></label>`; }).join('');
+      <span class="tiny muted">${cabHtml(c)}${kqTagC(c)} · ${esc(c.len ?? '?')} ${T('m')} · ${esc(tx(c, 'from'))} → ${esc(tx(c, 'to'))}</span>${dc && (!laid || x.s) ? `<br><span class="tiny warnc">${T('by the document: {s}', {s: [dc.d ? esc(fmtDate(dc.d)) : T('no date'), esc(dc.s)].join(', ')})}</span>` : ''}</span></label>`; }).join('');
 }
 function viewLay(jid) {
   const st = layState(jid), n = {no: 0, doc: 0, nd: 0, yes: 0, all: 0}; for (const c of partLines(jid, st.p)) { const k = layKind(jid, c); n[k]++; n.all++; if (k === 'doc') n.no++; }
@@ -6491,7 +6556,7 @@ function viewTaskNew() {
     <input class="search mono" id="ntQ" value="${esc(st.q)}" placeholder="${T('Cable No. or mark, e.g. 4.0012')}" autocomplete="off">
     <div class="ntrow n5 small muted"><span></span><span>${T('line, cable, way of laying')}</span><span>${T('status now')}</span><span>${T('Drum No.')} · ${T('length on it, m')}</span><span>${T('Materials (comma-separated)')}</span></div>
     ${list.map(({c, s}) => { const x = st.sel[c.mark], busy = ntBusy(s), br = partsBrief(c) || (c.segs && c.segs.length ? T('{n} segments', {n: c.segs.length}) : ''); return `<div class="ntrow n5 ${x ? '' : 'off'} ${busy ? 'busy' : ''}" data-m="${esc(c.mark)}"><input type="checkbox" data-nt="sel" data-m="${esc(c.mark)}" ${x ? 'checked' : ''} ${busy ? `disabled title="${esc(s.t)}"` : ''}>
-      <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')}</span>${br ? `<br><span class="tiny">${esc(br)}</span>` : ''}</span>
+      <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${cabHtml(c)}${kqTagC(c)} · ${esc(c.len)} ${T('m')}</span>${br ? `<br><span class="tiny">${esc(br)}</span>` : ''}</span>
       <span><span class="chip ${stChipOf(s)}">${esc(s.t)}</span>${s.k === 'doc' || s.k === 'task' ? `<br><span class="tiny warnc">${s.k === 'doc' ? T('check before issuing') : (s.by ? T('issued by another: {n}', {n: esc(s.by)}) : T('already issued'))}</span>` : ''}</span>
       <span style="display:flex;gap:4px"><input class="inp sm" data-nt="drum" data-m="${esc(c.mark)}" value="${esc(x ? x.drum : '')}" placeholder="№"><input class="inp sm" data-nt="drumLen" data-m="${esc(c.mark)}" value="${esc(x ? x.drumLen : '')}" placeholder="${T('m')}" style="max-width:80px"></span>
       <input class="inp sm" data-nt="mats" data-m="${esc(c.mark)}" value="${esc(x ? x.mats : '')}" placeholder="${T('tags 4 pcs, …')}"></div>`; }).join('')}
@@ -6795,11 +6860,11 @@ function aseRow(jid, c) {
   let kv = p.kv || ref.kv || ''; if (!kv && mv) kv = mv[1].replace(',', '.').replace(/\.0+$/, '') + ' kV'; if (!kv && un.kv) { kv = un.kv; once.push('напряжение'); } if (!kv) none.push('напряжение');
   kv = / V$/.test(kv) ? String(Number(kv.replace(/ V$/, '')) / 1000) : kv.replace(/ kV$/, '');
   let tu = pick('tu', 'ТУ'); if (tu && /^\d/.test(tu)) tu = 'ТУ ' + tu;
-  let cls = a.cl || ''; if (!cls) { const q = pick('qa', 'класс'); cls = q in ASE_CLASS ? ASE_CLASS[q] : q; } else if (/^\d$/.test(cls)) cls = Number(cls);
+  let cls = a.cl || ''; if (!cls) { const k9 = kqOfKey(jid, key); if (k9.kind === 'nodata') { const q = pick('qa', 'класс'); cls = q in ASE_CLASS ? ASE_CLASS[q] : q; } else { const kl = kqOf(jid, c), e9 = kl.by ? kl.l : null, q = p.qa || (!kl.by ? (k9.kind === 'one' ? k9.t : '') : kl.by === 'o' ? kl.t : e9 ? (e9[1] > 0 ? kqName(e9[1]) : '') : kl.kind === 'one' ? kl.t : ''), c9 = e9 && e9[5] ? Number(String(e9[5]).charAt(0)) || 0 : kqClass(k9); cls = c9 > 0 ? c9 : (!c9 && q in ASE_CLASS) ? ASE_CLASS[q] : ''; if (cls === '') none.push('класс'); } } else if (/^\d$/.test(cls)) cls = Number(cls);
   const dia = un.dia ? (once.push('диаметр'), aseNum(un.dia, 1)) : (none.push('диаметр'), '');
   const grp = c.group || a.g || ''; if (!grp) none.push('группа');
   const f = a.f || ['', '', ''], t = a.t || ['', '', '']; if (!a.f) none.push('координаты «откуда»'); if (!a.t) none.push('координаты «куда»'); if ((a.f || a.t) && a.v !== 2) once.push('координаты');
-  const [fk, fn, fe] = aseEnd(c.fromRu || c.from, c.from || c.fromRu), [tk, tn, te] = aseEnd(c.toRu || c.to, c.to || c.toRu), odd = /not in the app format/i.test(String(c.routeNote || '')) ? 'в рабочке часть кодов трассы напечатана не по форме — в графу ROUTE они не вошли, см. рабочку' : '';
+  const [fk, fn, fe] = aseEnd(c.fromRu || c.from, c.from || c.fromRu), [tk, tn, te] = aseEnd(c.toRu || c.to, c.to || c.toRu), w9 = kqW(c), odd = [/not in the app format/i.test(String(c.routeNote || '')) ? 'в рабочке часть кодов трассы напечатана не по форме — в графу ROUTE они не вошли, см. рабочку' : '', w9 ? `в «Общем КЖ» у линии другой кабель: ${w9[0]} ${w9[1]}` : '', ...dupOf(jid, c.mark).filter(x => x[3] === 1).map(x => `дубль линии ${x[1] ? '№ ' + x[1] : c.mark} по журналу ${x[0]}`)].filter(Boolean).join('; ');
   const z = v => (v === '' ? '' : aseNum(v, 2)), len = lenNum(c.len);
   return {cells: [jid, c.mark, type, c.size || '', kv === '' ? '' : kv, tu, cls, hasNo(c) ? aseNum(c.no) : '', /^\d+$/.test(grp) ? Number(grp) : grp, dia, fk, z(f[0]), z(f[1]), z(f[2]), a.f ? {v: 0, nf: '0.00'} : '', a.f ? {v: 0, nf: '0.0'} : '', a.f ? '0' : '', aseBld(c.fromRoom), c.fromRoom || '', fn, fe,
     tk, z(t[0]), z(t[1]), z(t[2]), a.t ? {v: 0, nf: '0.00'} : '', a.t ? {v: 0, nf: '0.0'} : '', a.t ? '0' : '', aseBld(c.toRoom), c.toRoom || '', tn, te, len ?? '', a.rd || '', aseRoute(c)], once, none, odd};
@@ -6829,7 +6894,7 @@ async function saveAse(s, el, marks) {      /* 3.7.1: marks — a part of one jo
     const rules = [['Форма', 'образец кабельной базы АСЭ от 22.12.2026: 35 граф, одна строка — один кабель'], ['CABLE LOG', 'шифр комплекта без номера журнала'], ['LENGTH, ROUTE', 'по проекту (рабочей документации), не по факту. Участок вне полок, в трубе или в металлорукаве — «по месту»'],
       ['FROM / TO X, Y, Z', 'координаты концов, как напечатаны на листе журнала рабочки. В рабочке клетка пустая — здесь пусто'], ['ZRel, LAdd, SYS', 'данные ЭСКМ; у нас 0'], ['GROUP', 'графа «Группа» журнала рабочки; графы нет — пусто'],
       ['VOLTAGE, TU, DIAMETER', 'по спецификации комплекта. В образце АСЭ напряжение записано «0.66/-»; что стоит после косой черты, нам не известно — здесь только число, кВ'],
-      ['CLASS', 'класс безопасности: графа журнала, если она есть; иначе по спецификации (категория QA2 — 2, QA3 — 3, QNC — 4)'], ['REDUNDANCY', 'графа «Индекс взаиморезервирования» или пометка «Рез. с п.» журнала рабочки, как напечатано'],
+      ['CLASS', 'класс безопасности: графа журнала, если она есть; иначе класс, напечатанный у позиции кабеля в спецификации; если его там нет — по категории из спецификации (QA2 — 2, QA3 — 3, QA4 и QNC — 4). Позиций с разным классом несколько — взята та, к которой линия относится по длинам. Категорию или класс называют только общие данные журнала — по ним'], ['REDUNDANCY', 'графа «Индекс взаиморезервирования» или пометка «Рез. с п.» журнала рабочки, как напечатано'],
       ['Пустая клетка', 'в рабочке этого нет или оно ещё не перенесено в базу; ничего не додумано'], ['Лист «Проверка»', 'по каждой линии: чего нет и что прочитано с листа один раз, без второй сверки'], ['Программа', `IKJ Field ${APP_VERSION}`]];
     const sheets = [{plain: 1, name: 'Cable base', title: '', fileTitle: 'КЖ в форме базы АСЭ ' + sc.title, cols: ASE_COLS, rows},
       {name: 'Проверка', title: 'ЧЕГО НЕТ И ЧТО ПРОЧИТАНО ОДИН РАЗ — ' + sc.title, meta, cols: [['Журнал', 24, 'l'], ['№ по КЖ', 9, 'c'], ['Монтажная марка', 24, 'l'], ['Нет данных', 40, 'l'], ['Прочитано один раз, не сверено', 34, 'l'], ['Замечание', 46, 'l']], rows: chk, foot: []},
@@ -6918,9 +6983,168 @@ const cabRecs = jid => Object.values(S.tasks).filter(t => t.kind === 'repl' && !
 const cabRec = (jid, key) => cabRecs(jid).find(t => t.repl.key === key) || null;
 const kvRu = s => String(s || '').replace(/(\d)\.(\d)/g, '$1,$2').replace(/\bkV\b/g, 'кВ').replace(/(\d)\s*V\b/g, '$1 В');
 const sizeRu = s => String(s || '').replace(/(\d)\.(\d)/g, '$1,$2');
+/* ---- 3.9.0: the quality assurance category of a cable — what the specification of the set prints, and nothing else.
+   The data come with the same file of the base (vk.json, the key kok): for a journal, by the key of a cable (cabKey), the items of
+   the specification where this cable stands — [code, class, sheet, item, 1 — named by the general notes of the specification];
+   code 0 — the specification prints no category at this item; J.n — the specification of the set prints no category anywhere;
+   J.m — for a key, why the item was matched by hand (the same cable is printed differently in the journal and in the specification).
+   The category is not derived from the safety class and is not taken from the general data of the journal (Mikhail, 29.12.2026).
+   An old file of the base has no kok: nothing is shown and the forms work as in 3.8.0. */
+const kqD = () => { const d = icD(); return d && d.kok && d.kok.j ? d.kok : null; };
+const KQ_SEEN = new WeakSet(), KQ_J = new WeakMap();
+function kqJid(c) {                                    /* the journal of a line object */
+  if (!c || typeof c !== 'object') return '';
+  for (const id in S.journals) { const j = S.journals[id]; if (j && !KQ_SEEN.has(j)) { KQ_SEEN.add(j); for (const x of j.cables || []) KQ_J.set(x, id); } }
+  return KQ_J.get(c) || '';
+}
+function kqOfKey(jid, key) {
+  const K = kqD(), J = K && jid ? K.j[jid] : null; if (!J) return {kind: 'nodata', list: []};
+  const list = (J.k || {})[key] || [], why = (J.m || {})[key] || '';
+  if (!list.length) return J.n ? {kind: 'none', all: true, list} : {kind: 'miss', noType: String(key).charAt(0) === '|', x: (J.x || {})[key] || '', list};
+  const cats = [...new Set(list.map(p => p[0]))].sort((a, b) => a - b);
+  if (cats.length === 1) return cats[0] ? {kind: 'one', t: K.c[cats[0]], list, why} : {kind: 'none', list, why};
+  return {kind: 'many', cats: cats.map(i => K.c[i] || ''), list, why};
+}
+/* ---- 3.10.0: the category of a line by two sources (Mikhail, 30.12.2026, 09:35): what the people have in the column «КОК» of the
+   «General cable journal» and what the design documentation gives for this very line. The same in both — one category; different — both
+   through the slash, the people's one on the left, the one of the design on the right; no data on a side — «n/d». The file of the base brings it:
+   K.l[journal][mark] = [left, right, how, sheet, item or clause, class]: codes of K.c, 0 — a dash or no category, −1 — no data;
+   how the right one is found: 1 — the item of the specification, 2 — the item found by the lengths of the lines, 3 — the general data of the journal,
+   5 — the cable is not in the specification, 6 — the specification prints no category, 7 — by the safety class named in the general data.
+   A line without an entry is the same in both. K.o[journal][mark] = [code, by what document, the same in English] — clarified: one category,
+   whatever K.l says. K.w[journal][mark] = [type, size as the people have them, type, size by the design, both types in English].
+   With an older file of the base (no K.l) everything works as in 3.9.1. */
+const kqLn = (jid, c) => { const K = kqD(); return K && K.l && jid && c ? {K, l: (K.l[jid] || {})[c.mark] || null, o: ((K.o || {})[jid] || {})[c.mark] || null} : null; };
+function kqOf(jid, c) {
+  if (!c) return {kind: 'nodata', list: []};
+  const k = kqOfKey(jid, cabKey(c)), x = k.kind === 'nodata' ? null : kqLn(jid, c); if (!x) return k;
+  const {K, l, o} = x, b = {list: k.list, all: k.all, noType: k.noType, x: k.x, why: k.why || '', l}, nd = i => (i > 0 ? K.c[i] : T('n/d'));
+  if (o) return Object.assign(b, {kind: 'one', by: 'o', t: K.c[o[0]], o});
+  if (!l) {      /* the same in both. A line the file does not know yet (a new revision of the journal): the «General cable journal» side is «no data» */
+    if (k.kind === 'one' && !((icOf(jid) || {}).l || {})[c.mark]) return Object.assign(b, {kind: 'slash', by: 'l', l: [-1, K.c.indexOf(k.t), 1], t: `${T('n/d')}/${k.t}`});
+    return k.kind === 'one' || k.kind === 'none' ? Object.assign(b, {kind: k.kind, by: 's', t: k.t}) : k;
+  }
+  if (Math.max(l[0], 0) !== Math.max(l[1], 0)) return Object.assign(b, {kind: 'slash', by: 'l', t: `${nd(l[0])}/${nd(l[1])}`});
+  return Object.assign(b, l[1] > 0 ? {kind: 'one', by: 'l', t: K.c[l[1]]} : {kind: 'none', by: 'l'});
+}
+const kqSl = s => String(s || '').includes('/');      /* a category through the slash: to be clarified */
+const kqNone = () => T('no QA category');
+const kqName = i => { const K = kqD(); return (K && K.c[i]) || kqNone(); };
+const kqMiss = k => (k.noType ? T('the journal names no cable type at this line') : T('this cable is not found in the specification'));
+const kqText = k => (k.kind === 'one' || k.kind === 'slash' ? k.t : k.kind === 'none' ? kqNone() : k.kind === 'many' ? k.cats.map(x => x || kqNone()).join(' / ') : k.kind === 'miss' ? T('not in the specification') : '');
+const kqTip = k => (k.by === 'o' ? T('Clarified') + ': ' + kqOkTxt(k.o) : k.kind === 'slash' ? T('On the left — as in the «General cable journal», on the right — by the design documentation. To be clarified.') : k.by ? (k.kind === 'one' ? T('The same in the «General cable journal» and in the design documentation') : T('Neither the «General cable journal» nor the design documentation gives a category')) : k.kind === 'one' ? T('The quality assurance category as the specification prints it') : k.kind === 'none' ? T('The specification prints no category for this cable') : k.kind === 'many' ? T('In the specification this cable stands at several items with different categories') : k.kind === 'miss' ? kqMiss(k) : '');
+/* ---- 3.9.1: what the general data of the journal say about the category — an additional output, only where the specification
+   prints no category for the cable (Mikhail, 30.12.2026). J.g = [[code, 1 — about the cables / 2 — about the set as a whole,
+   sheet, clause, source (revision or sketch), phrase], …]. The main label stays «no QA category». */
+const kqGd = jid => { const K = kqD(), J = K && jid ? K.j[jid] : null; return (J && J.g) || []; };
+const kqGdCats = g => [...new Set(g.map(e => kqName(e[0])))].join(' / ');
+const kqGdWhere = e => T('sheet {s}, clause {p}', {s: e[2], p: e[3]}) + (e[4] ? ', ' + e[4] : '');
+function kqGdTag(jid, k) {
+  if (k.kind !== 'none') return ''; const g = kqGd(jid); if (!g.length) return '';
+  return ` <span class="kq kq-gd" title="${esc(T('By the general data of the journal') + ': ' + g.map(e => kqName(e[0]) + ' — ' + kqGdWhere(e)).join('; '))}">${T('GD')} ${esc(kqGdCats(g))}</span>`;
+}
+function kqGdRow(jid, k) {
+  if (k.kind !== 'none') return ''; const g = kqGd(jid); if (!g.length) return '';
+  return `<div style="margin-top:2px" class="kqrow kqgdrow"><span class="muted">${T('By the general data of the journal')}</span> ${g.map(e => `<b>${esc(kqName(e[0]))}</b> <span class="tiny muted">— ${esc(kqGdWhere(e))}, ${e[1] === 1 ? T('about the cables') : T('about the set as a whole')}: «${esc(e[5])}»</span>`).join('<br>')}</div>`;
+}
+const kqGdHint = (jid, key) => { const k = kqOfKey(jid, key), g = k.kind === 'none' ? kqGd(jid) : []; return g.length ? ` (${T('by the general data of the journal')}: ${kqGdCats(g)})` : ''; };
+function kqTag(jid, c) { const k = kqOf(jid, c), t = kqText(k); return t ? ` <span class="kq kq-${k.kind}" title="${esc(kqTip(k))}">${esc(t)}</span>` + (k.by ? '' : kqGdTag(jid, k)) : ''; }
+const kqTagC = c => kqTag(kqJid(c), c);
+const kqPos = p => T('sheet {s}, item {p}', {s: p[2], p: p[3]}) + (p[5] ? ' (' + T('printed {x}', {x: p[5]}) + ')' : '') + (p[4] ? ' — ' + T('by the general notes of the specification') : '');
+const kqPosList = (k, n, names) => k.list.slice(0, n).map(p => esc((names ? kqName(p[0]) + ' — ' : '') + kqPos(p))).join('; ') + (k.list.length > n ? '…' : '');
+/* the row of the card of a line and of the card of a cable: the category and where it stands */
+function kqRowK(jid, key) {
+  const k = kqOfKey(jid, key); if (k.kind === 'nodata') return '';
+  let body;
+  if (k.kind === 'one') body = `<b>${esc(k.t)}</b> <span class="tiny muted">— ${T('specification')}, ${kqPosList(k, 3)}</span>`;
+  else if (k.kind === 'none') body = `<b>${esc(kqNone())}</b> <span class="tiny muted">— ${k.all ? T('the specification of this set prints no category at any item') : `${T('the specification prints no category for this cable')} (${kqPosList(k, 3)})`}</span>`;
+  else if (k.kind === 'many') body = `<b class="warnc">${esc(kqText(k))}</b><br><span class="tiny muted">${T('In the specification this cable stands at several items with different categories')}: ${kqPosList(k, 8, true)}</span>`;
+  else body = `<span class="warnc">${kqMiss(k)}</span>${k.x ? `<br><span class="tiny muted kqx">${esc(k.x)}</span>` : ''}`;
+  return `<div style="margin-top:2px" class="kqrow"><span class="muted">${T('QA category')}</span> ${body}${k.why ? `<br><span class="tiny warnc">${T('The item is matched by hand')}: ${esc(k.why)}</span>` : ''}</div>` + kqGdRow(jid, k);
+}
+/* ---- 3.10.0: the row of a line: both sides and where each one comes from */
+const kqOkTxt = o => (LANG === 'ru' ? o[1] : o[2] || o[1]) || '';
+const kqLeft = (jid, c, a) => (a > 0 ? kqName(a) : a === 0 ? T('a dash') : ((icOf(jid) || {}).l || {})[c.mark] ? T('nothing is written') : T('the line is not there'));
+function kqSrc(jid, k) {
+  const l = k.l || [], how = l[2] || 0;
+  if (how === 7) return T('by the safety class: the general data of the journal, sheet {s}, clause {p} — class {n}', {s: esc(l[3]), p: esc(l[4]), n: esc(l[5])});
+  if (how === 3) return `${T('by the general data of the journal')}: ${kqGd(jid).map(e => `${esc(kqGdWhere(e))}, ${e[1] === 1 ? T('about the cables') : T('about the set as a whole')}: «${esc(e[5])}»`).join('; ')}`;
+  if (how === 2) { const p = (k.list || []).find(x => x[0] === l[1] && String(x[2]) === String(l[3]) && String(x[3]) === String(l[4])); return `${T('specification')}, ${esc(p ? kqPos(p) : T('sheet {s}, item {p}', {s: l[3], p: l[4]}))} — ${T('the item is found by the lengths of the lines')}`; }
+  const none = l.length ? !(l[1] > 0) : k.kind === 'none';
+  if (k.list && k.list.length) return none ? `${T('the specification prints no category for this cable')} (${kqPosList(k, 3)})` : `${T('specification')}, ${kqPosList(k, 3)}`;
+  return k.all ? T('the specification of this set prints no category at any item') : kqMiss(k);
+}
+const kqWhy = k => (k.why ? `<br><span class="tiny warnc">${T('The item is matched by hand')}: ${esc(k.why)}</span>` : '');
+function kqRow(jid, c) {
+  const k = kqOf(jid, c); if (k.kind === 'nodata') return ''; if (!k.by) return kqRowK(jid, cabKey(c));
+  const l = k.l, t = esc(kqText(k)), gcj = `<br><span class="tiny muted">${T('«General cable journal»')}: `; let body;
+  if (k.by === 'o') body = `<b>${t}</b> <span class="tiny muted">— ${T('clarified')}: ${esc(kqOkTxt(k.o))}</span>${l && (l[0] > 0 ? kqName(l[0]) : '') !== k.t ? `<br><span class="tiny warnc">${T('The «General cable journal» still has: {a}', {a: esc(kqLeft(jid, c, l[0]))})}</span>` : ''}`;
+  else if (k.kind === 'slash') body = `<b class="warnc">${t}</b> <span class="tiny warnc">— ${T('to be clarified')}</span>${gcj}${esc(kqLeft(jid, c, l[0]))}</span><br><span class="tiny muted">${T('Design documentation')}: ${l[1] > 0 ? esc(kqName(l[1])) + ', ' : ''}${kqSrc(jid, k)}</span>`;
+  else body = `<b>${t}</b> <span class="tiny muted">— ${k.kind === 'one' ? T('the same in the «General cable journal»') : T('the «General cable journal» has none either')}; ${kqSrc(jid, k)}</span>`;
+  return `<div style="margin-top:2px" class="kqrow"><span class="muted">${T('QA category')}</span> ${body}${l && (l[2] === 3 || l[2] === 7) ? '' : kqWhy(k)}</div>`;
+}
+/* the lines of one cable of the journal by their categories: [[text, lines, kind], …]; null — an older file of the base */
+function kqSum(jid, key) {
+  const K = kqD(), j = S.journals[jid]; if (!K || !K.l || !j || kqOfKey(jid, key).kind === 'nodata') return null;
+  const m = new Map(); for (const c of j.cables) if (cabKey(c) === key) { const k = kqOf(jid, c), t = kqText(k); if (!m.has(t)) m.set(t, [t, 0, k.kind]); m.get(t)[1]++; }
+  return [...m.values()].sort((a, b) => b[1] - a[1]);
+}
+const kqSumTxt = s => s.map(x => `${x[0]} — ${lines(x[1])}`).join('; ');
+/* the card of a cable: its lines by categories and the items of the specification */
+function kqRowC(jid, key) {
+  const s = kqSum(jid, key); if (!s || !s.length) return kqRowK(jid, key);
+  const k = kqOfKey(jid, key), src = k.list.length ? `${T('specification')}: ${kqPosList(k, 8, true)}` : k.all ? T('the specification of this set prints no category at any item') : kqMiss(k);
+  return `<div style="margin-top:2px" class="kqrow"><span class="muted">${T('QA category')}</span> ${s.map(x => `<b class="${x[2] === 'slash' ? 'warnc' : ''}">${esc(x[0])}</b>${s.length > 1 || x[2] === 'slash' ? ` — ${lines(x[1])}` : ''}`).join('; ')}<br><span class="tiny muted">${src}</span>${
+    s.some(x => x[2] === 'slash') ? `<br><span class="tiny warnc">${T('On the left — as in the «General cable journal», on the right — by the design documentation. To be clarified before the forms are signed.')}</span>` : ''}${
+    s.length > 1 ? `<br><span class="tiny muted">${T('Leave the field empty: the forms take the category of each line.')}</span>` : ''}${kqWhy(k)}</div>` + kqGdRow(jid, k);
+}
+/* ---- the cable of a line in words. Where the people and the design have different cables — both through the slash, the people's one on the left */
+const kqW = c => { const K = kqD(); if (!K || !K.w || !c) return null; const j = kqJid(c); return (j && K.w[j] && K.w[j][c.mark]) || null; };
+function cabTwo(w) {
+  const a = (LANG === 'ru' ? w[0] : w[4] || w[0]) || T('n/d'), b = (LANG === 'ru' ? w[2] : w[5] || w[2]) || T('n/d'), x = w[1] || '', y = w[3] || '';
+  return (a === b ? `${a} ${x || T('n/d')}/${y || T('n/d')}` : x === y ? `${a}/${b} ${x}` : `${a} ${x} / ${b} ${y}`).trim();
+}
+function cabHtml(c, nw) {
+  const w = kqW(c); if (w) return `<span class="two" title="${esc(T('On the left — the cable as in the «General cable journal», on the right — by the design documentation. To be clarified.'))}">${esc(cabTwo(w))}</span>`;
+  return `${esc(tx(c, 'type'))} ${nw ? `<span class="nw">${esc(c.size || '')}</span>` : esc(c.size || '')}`;
+}
+const cabRow2 = c => (kqW(c) ? `<div class="tiny warnc cabtwo">${T('Two different cables: on the left — as in the «General cable journal», on the right — by the design documentation. To be clarified. The drum and the F-K1 are for the cable on the left.')}</div>` : '');
+/* ---- the same mark in two journals: [[journal, No. there, length there, 1 — a duplicate / 2 — the same mark at another cable], …] */
+const dupOf = (jid, mark) => { const d = icD(), a = d && d.dup && d.dup[jid]; return (a && a[mark]) || []; };
+function dupHtml(jid, c, all) {
+  return dupOf(jid, c.mark).filter(x => all || x[3] === 1).map(x => { const p = {n: x[1] ? '№ ' + esc(x[1]) : `<span class="mono">${esc(c.mark)}</span>`, j: esc(placeOf(x[0])), m: esc(fmtLen(x[2]))};
+    return `<div class="tiny muted dupl">${x[3] === 1 ? T('duplicate of the line {n} of the journal {j}, {m} m', p) : T('the same mark is in the journal {j} at another cable: line {n}, {m} m', p)}</div>`; }).join('');
+}
+/* ---- the journal is made from documentation without the stamp «For execution»: the file of the base says what was found */
+const nsOf = jid => { const d = icD(); return (d && d.ns && d.ns[jid]) || ''; };
+const nsChip = jid => (nsOf(jid) ? ` <span class="chip vk nst" title="${esc(LANG === 'ru' ? nsOf(jid) : T('No stamp «For execution» is found on this documentation.'))}">${T('WD without the stamp')}</span>` : '');
+/* ---- a drum is written at the line, but by the passport this drum holds another cable: [drum, cable by the passport, its category, the drum that looks right] */
+const dxOf = (jid, mark) => { const d = icD(), a = d && d.dx && d.dx[jid]; return (a && a[mark]) || null; };
+const dxHtml = x => `${T('By its passport the drum {d} holds another cable: {m}.', {d: `<b class="mono">${esc(x[0])}</b>`, m: esc(x[1])})}${x[3] ? ' ' + T('It looks like the right drum is {d}.', {d: `<b class="mono">${esc(x[3])}</b>`}) : ''}`;
+/* ---- the forms. The category of a replacement record goes first; then the one the specification prints; a dash where it prints none;
+   empty where the cable stands at several items with different categories or is not found — the person fills it in the card of
+   the cable. With an old file of the base — the cable reference of the journal, as before. */
+const KQ_DASH = '—';
+/* 3.10.0: the category of this very line; with an older file of the base — of its cable */
+function kqFormC(jid, c, refQa) { const k = kqOf(jid, c); return !k.by ? kqForm(jid, cabKey(c), refQa) : k.kind === 'none' ? KQ_DASH : k.t; }
+function kqForm(jid, key, refQa) { const k = kqOfKey(jid, key); return k.kind === 'nodata' ? (refQa || '') : k.kind === 'one' ? k.t : k.kind === 'none' ? KQ_DASH : ''; }
+/* the safety class the specification prints at the items of this cable, when it is one and the same */
+const kqClass = k => { const s = new Set((k.list || []).map(p => (/^\d/.exec(String(p[1] || '')) || [''])[0]).filter(Boolean)); return s.size === 1 ? Number([...s][0]) : s.size ? -1 : 0; };      /* the digit; -1 — the items print different classes; 0 — none prints a class */
+const kqFormHint = (jid, key) => { const k = kqOfKey(jid, key); return k.kind === 'many' ? `${T('In the specification this cable stands at several items with different categories')}: ${kqPosList(k, 6, true)}. ${T('Write the category in the card of the cable.')}` : k.kind === 'miss' ? esc(kqMiss(k)) : ''; };
+const kqPre = (jid, key) => { const s = kqSum(jid, key); if (s) return s.length === 1 && s[0][2] === 'one' ? s[0][0] : ''; const k = kqOfKey(jid, key); return k.kind === 'one' ? k.t : ''; };
+
+/* the card of a cable: a category saved in the card earlier goes to the forms first — say so when the specification prints another one */
+function kqCardWarn(jid, key, saved) {
+  const s = saved ? kqSum(jid, key) : null;
+  if (s) return s.every(x => x[0] === saved) ? '' : `<div class="small warnc kqwarn" style="margin:4px 2px 0">${T('The card holds the category {a}, by the lines: {b}. The forms take the one from the card — clear the field to take the category of each line.', {a: esc(saved), b: esc(kqSumTxt(s))})}</div>`;
+  const k = kqOfKey(jid, key); if (!saved || k.kind === 'nodata' || (k.kind === 'one' && k.t === saved)) return '';
+  const spec = k.kind === 'one' ? k.t : k.kind === 'none' ? kqNone() : '';
+  return spec ? `<div class="small warnc kqwarn" style="margin:4px 2px 0">${T('The card holds the category {a}, the specification prints {b}. The forms take the one from the card — clear the field to take the one from the specification.', {a: esc(saved), b: esc(spec)})}</div>` : '';
+}
+
 /* what stands in the forms for a line: {en, ru, size, kv, tu, qa, item, to — the replacement record, des — the design cable} */
 function factOf(jid, c) {
-  const key = cabKey(c), rec = cabRec(jid, key), ref = (S.journals[jid].cabref || {})[key] || {}, p = rec ? rec.repl : {}, des = {en: c.type || c.typeRu || '', ru: c.typeRu || c.type || '', size: c.size || '', kv: p.kv || ref.kv || '', tu: p.tu || ref.tu || '', qa: p.qa || ref.qa || '', item: p.item || ref.item || ''};
+  const key = cabKey(c), rec = cabRec(jid, key), ref = (S.journals[jid].cabref || {})[key] || {}, p = rec ? rec.repl : {}, des = {en: c.type || c.typeRu || '', ru: c.typeRu || c.type || '', size: c.size || '', kv: p.kv || ref.kv || '', tu: p.tu || ref.tu || '', qa: p.qa || kqFormC(jid, c, ref.qa), item: p.item || ref.item || ''};
   const to = rec && p.to && (!(p.marks || []).length || p.marks.includes(c.mark)) ? p.to : null;
   if (!to) return Object.assign({key, rec, des, to: null}, des);
   return {key, rec, des, to, en: to.type || des.en, ru: to.typeRu || to.type || des.ru, size: to.size || des.size, kv: to.kv || '', tu: to.tu || '', qa: to.qa || '', item: des.item};
@@ -6942,10 +7166,10 @@ function cabInfoRow(t) {
   return {to: '', due: '', by: t.issuedBy || '', at: t.issuedAt || '', n: ls.length, m: Math.round(m * 100) / 100, marks: ls.slice(0, 120).map(c => (hasNo(c) ? c.no + ' ' : '') + c.mark).join(', '), ops: r.to ? 'замена кабеля' : 'сведения о кабеле', note};
 }
 function openCab(jid, key) {
-  const j = S.journals[jid], c0 = j.cables.find(c => cabKey(c) === key); if (!c0) return; const rec = cabRec(jid, key), r = rec ? rec.repl : {}, to = r.to || null, can = canIssue(), ro = can ? '' : 'disabled', ref = (j.cabref || {})[key] || {}, un = ref.un || {}, pre = k => r[k] || ref[k] || un[k] || '', sug = [['kv', 'Voltage'], ['tu', 'TU'], ['qa', 'Category (QA)'], ['item', 'Item of the specification']].filter(([k]) => !r[k] && !ref[k] && un[k]);
+  const j = S.journals[jid], c0 = j.cables.find(c => cabKey(c) === key); if (!c0) return; const rec = cabRec(jid, key), r = rec ? rec.repl : {}, to = r.to || null, can = canIssue(), ro = can ? '' : 'disabled', ref = (j.cabref || {})[key] || {}, un = ref.un || {}, pre = k => r[k] || ref[k] || un[k] || '', sug = [['kv', 'Voltage'], ['tu', 'TU'], ['qa', 'Category (QA)'], ['item', 'Item of the specification']].filter(([k]) => !(k === 'qa' && kqD()) && !r[k] && !ref[k] && un[k]);
   const inp = (id, label, v, ph, w2) => `<div class="${w2 ? 'w2' : ''}"><label for="${id}">${label}</label><input class="inp sm" id="${id}" value="${esc(v || '')}" placeholder="${esc(ph || '')}" autocomplete="off" ${ro}></div>`;
   openSheet(`<div class="sh-title"><div class="small muted">${T('Cable by the design')}</div><div class="big">${esc(tx(c0, 'type'))} ${esc(c0.size || '')}</div></div>
-    <div class="fgrid">${inp('cbKv', T('Voltage'), pre('kv'), '0.66 kV')}${inp('cbQa', T('Category (QA)'), pre('qa'), 'QA3')}${inp('cbTu', T('TU'), pre('tu'), '16.К71-310-2001', true)}${inp('cbItem', T('Item of the specification'), pre('item'), T('e.g. 1 — or the whole text'), true)}</div>
+    <div class="fgrid">${inp('cbKv', T('Voltage'), pre('kv'), '0.66 kV')}${inp('cbQa', T('Category (QA)'), kqD() ? (r.qa || kqPre(jid, key)) : pre('qa'), 'QA3')}${inp('cbTu', T('TU'), pre('tu'), '16.К71-310-2001', true)}${inp('cbItem', T('Item of the specification'), pre('item'), T('e.g. 1 — or the whole text'), true)}</div>${kqRowC(jid, key)}${kqCardWarn(jid, key, r.qa)}
     ${ref.src || sug.length ? `<div class="small ${sug.length ? 'warnc' : 'muted'}" id="cbRef" style="margin:6px 2px 0">${ref.src ? T('According to: {s}.', {s: esc(ref.src)}) : ''}${sug.length ? ' ' + T('Read once, not checked: {f}. Compare with the sheet of the specification and save.', {f: sug.map(x => T(x[1])).join(', ')}) : ''}</div>` : ''}
     <label class="chk" style="margin:10px 0 6px"><input type="checkbox" id="cbOn" ${to ? 'checked' : ''} ${ro}> <b>${T('A replacement is agreed: another cable is laid')}</b></label>
     <div id="cbTo" class="${to ? '' : 'hidden'}"><div class="fgrid">${inp('cbTy', T('Laid cable: type (Russian)'), to ? to.typeRu || to.type : c0.typeRu || c0.type)}${inp('cbTe', T('Laid cable: type (English)'), to ? to.type : c0.type || c0.typeRu)}${inp('cbSz', T('Size'), to ? to.size : c0.size)}${inp('cbKv2', T('Voltage'), to && to.kv, '250 V')}
@@ -6970,7 +7194,7 @@ function factRow(jid, c) {
 }
 
 /* ---- the screen «Forms» */
-const fmHint = (jid, f) => { const u = ((S.journals[jid].cabref || {})[f.key] || {}).un || {}; return !f.to && ['kv', 'tu', 'qa'].some(k => !f[k] && u[k]); };      /* 3.5.2 */
+const fmHint = (jid, f) => { const u = ((S.journals[jid].cabref || {})[f.key] || {}).un || {}; return !f.to && (kqD() ? ['kv', 'tu'] : ['kv', 'tu', 'qa']).some(k => !f[k] && u[k]); };      /* 3.5.2; 3.9.0: the category comes from the specification itself */
 const fmAuto = (jid, c, rc, set) => { if (!rc || rc.closed) return false; const dc = docOf(jid, c.mark); return !(set === 'pnr' && dc && (dc.p || dc.f)) && (isLaid(rc) || !!dc); };
 function fmState(jid) {
   if (!S.ui.fm || S.ui.fm.jid !== jid) {
@@ -6982,7 +7206,7 @@ function fmState(jid) {
 }
 const fmLen = (c, rc) => { const l = opRec(rc, 'lay'); return (l && isSet(l.laidM) ? lenNum(l.laidM) : null) ?? (rc && isSet(rc.factLength) ? Number(rc.factLength) : null) ?? lenNum(c.len) ?? 0; };
 function fmLinesOf(st) { const j = S.journals[st.jid], R = S.results[st.jid].cables; return j.cables.filter(c => st.sel[c.mark]).map(c => { const rc = R[c.mark]; return {c, rc, f: factOf(st.jid, c), len: fmLen(c, rc), date: layDate(st.jid, c.mark, rc).d || (docOf(st.jid, c.mark) || {}).d || ''}; }); }
-function fmCables(L) { const G = new Map(); for (const x of L) { const k = x.f.key + (x.f.to ? '>' : ''); if (!G.has(k)) G.set(k, {f: x.f, c: x.c, n: 0, len: 0}); const g = G.get(k); g.n++; g.len += x.len; } return [...G.values()]; }
+function fmCables(L) { const G = new Map(); for (const x of L) { const k = x.f.key + (x.f.to ? '>' : '') + (kqD() && kqD().l ? '\u0001' + x.f.qa + '\u0001' + x.f.des.qa : ''); if (!G.has(k)) G.set(k, {f: x.f, c: x.c, n: 0, len: 0}); const g = G.get(k); g.n++; g.len += x.len; } return [...G.values()]; }
 function viewForms(jid) {
   const j = S.journals[jid], st = fmState(jid), R = S.results[jid].cables, qs = squash(st.q), can = canIssue();
   setHeader({title: T('Forms'), sub: placeOf(jid), back: rJ(jid)});
@@ -6997,11 +7221,11 @@ function viewForms(jid) {
         <label class="chk inl" style="margin:0 0 0 6px"><input type="checkbox" id="fmAll" ${st.all ? 'checked' : ''}> ${T('show all the lines')}</label></div>${(k => k ? `<div class="small muted" id="fmPnr" style="margin:0 2px 8px">${T('Not ticked by themselves: {n} — by the documents they are already handed over for commissioning or by F-2.', {n: lines(k)})}</div>` : '')(st.set === 'pnr' ? j.cables.filter(c => { const dc = docOf(jid, c.mark); return dc && (dc.p || dc.f) && !R[c.mark].closed && !st.sel[c.mark]; }).length : 0)}
       <input class="search mono" id="fmQ" value="${esc(st.q)}" placeholder="${T('Cable No. or mark, e.g. 4.0012')}" autocomplete="off">
       ${list.map(({c, s}) => { const f = factOf(jid, c); return `<div class="ntrow n3 ${st.sel[c.mark] ? '' : 'off'}"><input type="checkbox" data-fm="sel" data-m="${esc(c.mark)}" ${st.sel[c.mark] ? 'checked' : ''}>
-        <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${esc(tx(c, 'type'))} ${esc(c.size || '')} · ${esc(c.len)} ${T('m')}</span>${f.to ? `<br><span class="tiny blue">${T('As laid')}: ${esc(f.ru)} ${esc(f.size)}${f.kv ? ', ' + esc(kvRu(f.kv)) : ''}</span>` : ''}</span>
+        <span>${noTag(c)}<span class="mono"><b>${esc(c.mark)}</b></span><br><span class="tiny muted">${cabHtml(c)}${kqTagC(c)} · ${esc(c.len)} ${T('m')}</span>${f.to ? `<br><span class="tiny blue">${T('As laid')}: ${esc(f.ru)} ${esc(f.size)}${f.kv ? ', ' + esc(kvRu(f.kv)) : ''}</span>` : ''}</span>
         <span><span class="chip ${stChipOf(s)}">${esc(s.t)}</span></span></div>`; }).join('')}${list.length ? '' : `<div class="small muted" style="padding:10px 0">${T('No lines to show.')}</div>`}</div>
-    <div class="card"><div class="lbl">${T('Cables of these lines')}</div><div class="small muted" style="margin:0 2px 8px">${T('Voltage, TU and category go into F-2 and F-31A; an agreed replacement — into F-3. Filled in once for a cable of the journal.')}</div>
-      ${G.map(g => `<button class="prow" data-act="fmCab" data-k="${esc(g.f.key)}"><span><b>${esc(tx(g.c, 'type'))} ${esc(g.c.size || '')}</b>${g.f.to ? ` <span class="chip blue">${T('replaced')}</span>` : ''}<br><span class="small muted">${lines(g.n)}, ${fmtLen(Math.round(g.len * 100) / 100)} ${T('m')}</span></span>
-        <span class="small ${g.f.kv && g.f.tu && g.f.qa ? 'muted' : 'warnc'}">${g.f.to ? `${T('As laid')}: ${esc(g.f.ru)} ${esc(g.f.size)}<br>` : ''}${[g.f.kv ? kvRu(g.f.kv) : '', g.f.tu ? 'ТУ ' + esc(g.f.tu) : '', esc(g.f.qa)].filter(Boolean).join(', ') || T('voltage, TU, category are not filled in')}${fmHint(jid, g.f) ? `<br>${T('there is a hint from the specification — open, check and save')}` : ''}</span></button>`).join('') || `<div class="small muted">${T('Choose the lines.')}</div>`}</div>
+    <div class="card"><div class="lbl">${T('Cables of these lines')}</div><div class="small muted" style="margin:0 2px 8px">${T('Voltage, TU and category go into F-2 and F-31A; an agreed replacement — into F-3. Filled in once for a cable of the journal.')}${drByP() && icOf(jid) ? ' ' + T('The drum, its passport and the F-K1 of these lines are on a separate sheet of the Excel.') : ''}</div>${(k => (k ? `<div class="small warnc" id="fmKq" style="margin:0 2px 8px">${T('QA category through the slash: {n}. To be clarified before the forms are signed.', {n: lines(k)})}</div>` : ''))(L.filter(x => kqSl(x.f.qa)).length)}
+      ${G.map(g => `<button class="prow" data-act="fmCab" data-k="${esc(g.f.key)}"><span><b>${g.f.to ? `${esc(tx(g.c, 'type'))} ${esc(g.c.size || '')}` : cabHtml(g.c)}</b>${g.f.to ? ` <span class="chip blue">${T('replaced')}</span>` : ''}<br><span class="small muted">${lines(g.n)}, ${fmtLen(Math.round(g.len * 100) / 100)} ${T('m')}</span></span>
+        <span class="small ${g.f.kv && g.f.tu && g.f.qa && !kqSl(g.f.qa) ? 'muted' : 'warnc'}">${g.f.to ? `${T('As laid')}: ${esc(g.f.ru)} ${esc(g.f.size)}<br>` : ''}${[g.f.kv ? kvRu(g.f.kv) : '', g.f.tu ? 'ТУ ' + esc(g.f.tu) : '', esc(g.f.qa === KQ_DASH ? kqNone() + kqGdHint(jid, g.f.key) : g.f.qa)].filter(Boolean).join(', ') || T('voltage, TU, category are not filled in')}${fmHint(jid, g.f) ? `<br>${T('there is a hint from the specification — open, check and save')}` : ''}${!g.f.qa && kqFormHint(jid, g.f.key) ? `<br>${kqFormHint(jid, g.f.key)}` : ''}</span></button>`).join('') || `<div class="small muted">${T('Choose the lines.')}</div>`}</div>
     <div class="card"><div class="lbl">${T('The head of the forms')}</div><div class="fgrid">${inp('fmStage', T('Stage'), st.stage, 'ST01')}${inp('fmDate', T('Date of the act'), st.date)}
       ${inp('fmWEn', T('The works, as in the key (English)'), st.wEn, '', true)}${inp('fmWRu', T('The works, as in the key (Russian)'), st.wRu, '', true)}${inp('fmPpr', T('Work execution plan (ППР), number'), st.ppr, 'RPR.0503.…', true)}
       ${inp('fmREn', T('Responsible for laying (English)'), st.rEn, 'Zyuskin A.N.')}${inp('fmRRu', T('Responsible for laying (Russian)'), st.rRu, 'Зюськин А.Н.')}</div>
@@ -7018,19 +7242,47 @@ function fmInput(el) { const st = S.ui.fm; if (!st) return; if (st.sync) st.sync
 function fmPick(p) { const st = S.ui.fm; if (!st) return; if (st.sync) st.sync(); const j = S.journals[st.jid], R = S.results[st.jid].cables; st.sel = {}; if (p === 'laid') for (const c of j.cables) if (fmAuto(st.jid, c, R[c.mark], st.set)) st.sel[c.mark] = 1; render(); }
 
 /* ---- the three forms */
+/* 3.10.0: the drum of a line for the F-31A. The mark «laid» goes first; where it names no drum — the one written at the line in the
+   «General cable journal»; the length on the drum — by its passport. A drum that by its passport holds another cable is not put into the form. */
+function fmDrum(jid, c, l, f) {
+  const d = icD(), P = !!(d && d.pas), len = x => (drPl(x) !== null ? `, ${drPl(x)} м/m` : ''), miss = '№ барабана и длина на нём';
+  if (l.drum) { const x = P && !isSet(l.drumLen) ? drOf(drKey(l.drum)) : null; return {t: `${l.drum}${isSet(l.drumLen) ? `, ${l.drumLen} м/m` : x ? len(x) : ''}`, miss: ''}; }
+  const ks = P ? drKeysOf(jid, c.mark) : [], y = dxOf(jid, c.mark); if (!ks.length) return {t: '', miss};
+  if (y && !f.to) return {t: '', miss: `№ барабана и длина на нём: в «Общем КЖ» записан ${y[0]}, а по паспорту на нём ${y[1]}${y[3] ? `; похоже, верный — ${y[3]}` : ''}`};
+  const D = ks.map(drOf); return {t: D.map(x => x[0] + len(x)).join('; '), miss: D.map(x => (drPl(x) === null ? `длина кабеля на барабане ${x[0]} (паспорта нет)` : drLess(x) ? `длина на барабане ${x[0]}: по паспорту ${icM(drPl(x))} м, а по актам принято ${icM(drS(x)[0])} м — проверить по приходным документам` : '')).filter(Boolean).join('; '), from: 1};
+}
+/* 3.10.0: one more sheet of the book of the forms: the drum, its passport, the F-K1 and the ID of every line */
+function fmDrums(st, L) {
+  const d = icD(), v = icOf(st.jid); if (!d || !d.pas || !v) return null;
+  const rows = L.map((x, i) => {
+    const m = x.c.mark, l = (v.l || {})[m] || null, lay = opRec(x.rc, 'lay') || {}, ks = drKeysOf(st.jid, m), own = lay.drum ? drKey(lay.drum) : '', D = own ? (drOf(own) ? [drOf(own)] : []) : ks.map(drOf), y = dxOf(st.jid, m), P = D.map(drPas).filter(Boolean), one = a => [...new Set(a.filter(isSet))].join('; ');
+    const note = [y && !(own && own !== drKey(y[0])) ? `по паспорту на барабане ${y[0]} другой кабель: ${y[1]}${y[3] ? `; похоже, верный — ${y[3]}` : ''}` : '', own && ks.length && !ks.includes(own) ? `в отметке барабан ${lay.drum}, в «Общем КЖ» — ${ks.map(k => drOf(k)[0]).join(', ')}` : '', !D.length && !lay.drum ? 'барабан не записан' : '', D.length > P.length ? 'паспорта барабана нет' : '',
+      !(l && l[1]) ? 'F-K1 не записан' : '', D.some(z => (drRest(z) || 0) < -0.5) ? 'на барабан записано больше линий, чем на нём кабеля' : '', kqSl(x.f.qa) ? 'категорию уточнить' : '', ...dupOf(st.jid, m).filter(z => z[3] === 1).map(z => `дубль линии ${z[1] ? '№ ' + z[1] : m} по журналу ${z[0]}`)].filter(Boolean).join('; ');
+    return [i + 1, m, hasNo(x.c) ? x.c.no : '', `${x.f.ru} ${x.f.size}`.trim(), x.len, lay.drum || one(D.map(z => z[0])), one(P.map(p => [p[3], p[4] ? 'от ' + p[4] : ''].filter(Boolean).join(' '))), P.length === 1 ? P[0][0] : one(P.map(p => p[0])), (l && l[1]) || '', l ? icId(l) : '', x.f.qa === KQ_DASH ? 'без КОК' : x.f.qa || '', note]; });
+  return {name: 'Барабаны и F-K1', hh: 52, title: 'БАРАБАНЫ, ПАСПОРТА И F-K1 ПО ЭТИМ ЛИНИЯМ / DRUMS, PASSPORTS AND F-K1 OF THESE LINES', meta: [['Журнал / Journal', fmNum(st)], ['Откуда данные / Source', `барабан — из отметки «Проложен», где его там нет — из «Общего КЖ» на ${icWhen()}; F-K1 и ID — оттуда же; длина — по паспорту барабана`], ['Категория / QA', 'через дробь: слева — как в «Общем КЖ», справа — по рабочей документации. НД — нет данных']],
+    cols: [['№', 5, 'c'], ['Монтажная марка\nMark', 26, 'l'], ['№ по КЖ\nNo.', 10, 'c'], ['Кабель\nCable', 30, 'l'], ['Длина, м\nLength', 9, 'c'], ['Барабан\nDrum', 18, 'c'], ['Паспорт\nPassport', 30, 'l'], ['На барабане по паспорту, м\nBy the passport', 13, 'c'], ['F-K1', 18, 'c'], ['ID', 21, 'c'], ['Категория\nQA', 12, 'c'], ['Замечание\nRemark', 52, 'l']], rows, foot: [`IKJ Field ${APP_VERSION}`]};
+}
+/* 3.10.0: what has to be settled before the forms are signed */
+function fmAsk(st, L, todo) {
+  const no = x => (hasNo(x.c) ? x.c.no : x.c.mark), G = new Map(); for (const x of L) if (kqSl(x.f.qa)) { if (!G.has(x.f.qa)) G.set(x.f.qa, []); G.get(x.f.qa).push(no(x)); }
+  for (const [q, a] of G) todo.push([st.set === 'full' ? 'F-2T' : 'Комплект', 'категория обеспечения качества', `${q}: слева — как в «Общем КЖ», справа — по рабочей документации. Уточнить до подписи. Линии (${a.length}): ${a.join(', ')}`]);
+  const W = L.filter(x => !x.f.to && kqW(x.c)); if (W.length) todo.push(['Комплект', 'марка кабеля', `в «Общем КЖ» и в рабочей документации разный кабель, в формы идёт кабель по рабочей документации. Уточнить или записать замену: ${W.map(x => `${no(x)} — ${kqW(x.c)[0]} ${kqW(x.c)[1]} / ${kqW(x.c)[2]} ${kqW(x.c)[3]}`).join('; ')}`]);
+  if (nsOf(st.jid)) todo.push(['Комплект', 'рабочая документация', `рабочка без штампа «В производство». ${nsOf(st.jid)} До подписи подтвердить ревизию`]);
+}
 const fmNum = st => st.jid + (st.stage ? '-' + st.stage : '');
 function fmF31A(st, L, todo) {
   const sh = fmSheet('F31A'), b = sh.band;
   fmSet(sh, sh.at.title, `LOG OF CABLE LAYING /\nЖУРНАЛ ПРОКЛАДКИ КАБЕЛЕЙ\nNo./ № ${fmNum(st)}/31A`); fmSet(sh, sh.at.bld, `Form No: F-31A\nBuilding\nЗдание ${bldOf(st.jid)}`);
-  fmBand(sh, b, L.length);
+  fmBand(sh, b, L.length); let nf = 0;
   L.forEach((x, i) => {
-    const l = opRec(x.rc, 'lay') || {}, r = b + i, heat = isSet(l.heat) ? (/^(no|нет)$/i.test(String(l.heat).trim()) ? 'no / нет' : String(l.heat)) : '';
-    const v = [x.date ? fmtDate(x.date) : '', `${x.c.mark}${hasNo(x.c) ? ` (${x.c.no})` : ''}`, [`${x.f.en}${x.f.ru && x.f.ru !== x.f.en ? ' / ' + x.f.ru : ''}`, x.f.kv, x.f.size].filter(Boolean).join(', '), fmtLen(x.len), l.drum ? `${l.drum}${isSet(l.drumLen) ? `, ${l.drumLen} м/m` : ''}` : '',
+    const l = opRec(x.rc, 'lay') || {}, D = fmDrum(st.jid, x.c, l, x.f), r = b + i, heat = isSet(l.heat) ? (/^(no|нет)$/i.test(String(l.heat).trim()) ? 'no / нет' : String(l.heat)) : '';
+    const v = [x.date ? fmtDate(x.date) : '', `${x.c.mark}${hasNo(x.c) ? ` (${x.c.no})` : ''}`, [`${x.f.en}${x.f.ru && x.f.ru !== x.f.en ? ' / ' + x.f.ru : ''}`, x.f.kv, x.f.size].filter(Boolean).join(', '), fmtLen(x.len), D.t,
                isSet(l.joints) ? String(l.joints) : '', isSet(l.temp) ? (Number(l.temp) > 0 ? '+' : '') + l.temp : '', heat, st.rEn];
     v.forEach((t, k) => { fmCell(sh, r, k + 1).v = t === '' ? null : t; }); [2, 3, 5, 8, 9].forEach(c => fmWrap(sh, r, c)); fmFit(sh, r, [[2, 2, 11], [3, 3, 11], [5, 5, 11], [8, 8, 11]], 30);
-    const miss = [x.date ? '' : 'дата прокладки', x.f.kv ? '' : 'напряжение кабеля', l.drum ? '' : '№ барабана и длина на нём', isSet(l.joints) ? '' : 'число соединительных муфт', isSet(l.temp) ? '' : 'температура воздуха', heat ? '' : 'подогрев и продолжительность прокладки'].filter(Boolean);
-    if (miss.length) todo.push(['F-31A', `строка ${i + 1}: ${x.c.mark}`, miss.join('; ')]);
+    const miss = [x.date ? '' : 'дата прокладки', x.f.kv ? '' : 'напряжение кабеля', D.miss, isSet(l.joints) ? '' : 'число соединительных муфт', isSet(l.temp) ? '' : 'температура воздуха', heat ? '' : 'подогрев и продолжительность прокладки'].filter(Boolean);
+    if (miss.length) todo.push(['F-31A', `строка ${i + 1}: ${x.c.mark}`, miss.join('; ')]); if (D.from) nf++;
   });
+  if (nf) todo.push(['F-31A', 'графа 5, барабан', `у ${nf} из ${L.length} линий барабан взят из «Общего КЖ» (${icWhen()}), длина на нём — из паспорта барабана. Сверить, что проложено именно с него`]);
   fmSet(sh, sh.at.resp, `responsible for laying / ответственный за прокладку: ${[st.rEn, st.rRu].filter(Boolean).join(' / ') || '____________________'}`);
   if (!st.rEn) todo.push(['F-31A', 'графа 9 и подпись', 'фамилия ответственного за прокладку']);
   sh.ff = `&L&"Times New Roman,Regular"&9${fmNum(st)}/31A&R&"Times New Roman,Regular"&9&P of &N`; return sh;
@@ -7058,7 +7310,7 @@ function fmF3(st, L, todo) {
   fmSet(sh, sh.at.num, `\n\n     ${fmNum(st)}/3`); fmSet(sh, sh.at.bld, `\n\n${bldOf(st.jid)}`); fmSet(sh, sh.at.date, `date: ${st.date}`);
   fmBand(sh, b, G.length || 1);
   G.forEach((g, i) => {
-    const f = g.f, d = f.des, r = b + i, item = /^\d+$/.test(d.item) ? `Item ${d.item} of specification S0001 / Поз. ${d.item} спецификации S0001` : d.item, len = fmtLen(Math.round(g.len * 100) / 100), one = (ru, size, kv, tu, qa) => [`${ru} ${size}`.trim(), kv ? `${kv} / ${kvRu(kv)}` : '', tu ? 'TU/ТУ ' + tu : '', qa].filter(Boolean).join(', ');
+    const f = g.f, d = f.des, r = b + i, item = /^\d+$/.test(d.item) ? `Item ${d.item} of specification S0001 / Поз. ${d.item} спецификации S0001` : d.item, len = fmtLen(Math.round(g.len * 100) / 100), one = (ru, size, kv, tu, qa) => [`${ru} ${size}`.trim(), kv ? `${kv} / ${kvRu(kv)}` : '', tu ? 'TU/ТУ ' + tu : '', qa === KQ_DASH ? '' : qa].filter(Boolean).join(', ');
     fmCell(sh, r, 1).v = String(i + 1);
     fmCell(sh, r, 2).v = `${item ? item + ':\n' : ''}Agreed to replace / Согласована замена: cable / кабель ${one(d.ru, d.size, d.kv, d.tu, d.qa)}\nto / на\ncable / кабель ${one(f.ru, f.size, f.kv, f.tu, f.qa)} (${len} m / м) without correction of WD / без корректировки РД`;
     fmCell(sh, r, 5).v = f.to.why || REPL_WHY; fmCell(sh, r, 7).v = f.to.doc || null; fmFit(sh, r, [[2, 4, 10], [5, 6, 10], [7, 10, 10]], 60);
@@ -7070,14 +7322,14 @@ function fmF3(st, L, todo) {
 }
 function fmTodo(st, L, todo) {
   return {name: 'Дозаполнить', title: 'ЧТО ДОЗАПОЛНИТЬ В ФОРМАХ РУКОЙ / TO BE FILLED IN BY HAND', meta: [['Журнал / Journal', fmNum(st)], ['Линий / Lines', `${L.length}, ${fmtLen(Math.round(L.reduce((s, x) => s + x.len, 0) * 100) / 100)} м`],
-    ['Откуда данные / Source', `отметки IKJ Field на ${fmtTime(nowIso())}: дата прокладки, длина, барабан, муфты, температура — из отметки «Проложен» и операции «Укладка»; кабель по факту и замены — из сведений о кабеле`], ['Важно / Note', 'Программа не знает и не выдумывает: чего нет в отметках, то в форме оставлено пустым и названо здесь.']],
+    ['Откуда данные / Source', `отметки IKJ Field на ${fmtTime(nowIso())}: дата прокладки, длина, барабан, муфты, температура — из отметки «Проложен» и операции «Укладка»${drByP() && icOf(st.jid) ? '; где барабана в отметке нет — он из «Общего КЖ», длина на нём — по паспорту' : ''}; кабель по факту и замены — из сведений о кабеле`], ['Важно / Note', 'Программа не знает и не выдумывает: чего нет в отметках, то в форме оставлено пустым и названо здесь.']],
     cols: [['Форма\nForm', 10, 'c'], ['Где\nWhere', 44, 'l'], ['Что вписать\nWhat to fill in', 90, 'l']], rows: todo, foot: [`IKJ Field ${APP_VERSION}`]};
 }
 async function saveForms() {
   const st = S.ui.fm; if (!st) return; if (st.sync) st.sync(); const L = fmLinesOf(st); if (!L.length) return;
   (S.settings.fm = S.settings.fm || {})[st.jid] = {set: st.set, stage: st.stage, date: st.date, wEn: st.wEn, wRu: st.wRu, ppr: st.ppr, rEn: st.rEn, rRu: st.rRu, mats: st.mats}; await saveSettings();
   try {
-    const todo = [], sheets = st.set === 'full' ? [fmF2T(st, L, todo), fmF3(st, L, todo), fmF31A(st, L, todo)] : [fmF31A(st, L, todo)]; sheets.push(IKJX.tableSheet(fmTodo(st, L, todo)));
+    const todo = [], sheets = st.set === 'full' ? [fmF2T(st, L, todo), fmF3(st, L, todo), fmF31A(st, L, todo)] : [fmF31A(st, L, todo)], dr = fmDrums(st, L); fmAsk(st, L, todo); if (dr) sheets.push(IKJX.tableSheet(dr)); sheets.push(IKJX.tableSheet(fmTodo(st, L, todo)));
     const {blob} = await IKJX.bookXlsx(sheets, FM.styles, `Формы ${fmNum(st)}`), name = `${xlsStem(st.jid)}${st.stage ? '-' + st.stage : ''}_формы_${st.set === 'full' ? 'F-2_F-3_F-31A' : 'F-31A'}_${stamp()}.xlsx`;
     downloadBlob(blob, name); toast(T('The forms are saved to Downloads. What to fill in by hand is on the last sheet.'));
   } catch (e) { console.error(e); toast(T('Could not make the Excel: {e}', {e: esc((e && e.message) || String(e))})); }
@@ -7394,7 +7646,7 @@ const isViewer = () => hasBase() && S.settings.base.role === 'eng';
 const VIEW_ACTS = new Set(['openJ', 'openB', 'openR', 'openU', 'doU', 'later', 'openHome', 'gqClr', 'openP', 'dfShow', 'allLines', 'flt', 'unit', 'getJ', 'getAll', 'getUnit', 'getBase', 'baseNow', 'login', 'logOut',
   'lg', 'lgAcc', 'lgOther', 'lgAgain', 'lgCode', 'lgAsk', 'lgNoCode', 'lgState', 'lgSet', 'lgIn', 'lgSend', 'who', 'openK', 'ckF', 'adm', 'tabP', 'backList', 'xls', 'resX', 'resDel', 'resPart',
   'xpAdd', 'xpDel', 'xpClr', 'xpGo', 'xpAse', 'loadJ', 'help', 'install', 'tab', 'openC', 'openGC', 'openT', 'openGT', 'navC', 'delJ', 'photo', 'lang', 'openTasks', 'ttab', 'openTask', 'tkNow', 'cal',
-  'forms', 'fmPick', 'fmCab', 'fmGo', 'fmIkj', 'taskChk', 'stChk', 'calAsk', 'aseAsk', 'ase', 'taskXls', 'taskFile', 'delTask', 'sumX', 'backup', 'useLink', 'share', 'ic', 'icb', 'icF', 'drums', 'drum', 'drF', 'icId', 'icQx', 'idFind']);
+  'forms', 'fmPick', 'fmCab', 'fmGo', 'fmIkj', 'taskChk', 'stChk', 'calAsk', 'aseAsk', 'ase', 'taskXls', 'taskFile', 'delTask', 'sumX', 'backup', 'useLink', 'share', 'ic', 'icb', 'icF', 'drums', 'drum', 'drF', 'drX', 'icId', 'icQx', 'idFind']);
 const viewerBar = () => (isViewer() ? `<div class="vwbar">${T('You are logged in as an engineer: you see everything, the marks are put by the electrical installation department.')}</div>` : '');
 /* the surname and the name in any order, in any letters, «ё» as «е» → one string to compare. The base has the same function. */
 const nameKey = v => String(v == null ? '' : v).normalize('NFC').toLowerCase().replace(/\u0451/g, '\u0435').replace(/[^a-z\u00c0-\u024f\u0400-\u04ff\u0980-\u09ff\u200c\u200d.'\u2019-]+/g, ' ').split(' ').filter(Boolean).sort().join(' ').slice(0, 90);
@@ -7510,9 +7762,9 @@ function icRow(jid, c) {
   if (!l) return `<div class="icline small muted">${T('Incoming inspection: the line is not in the «General cable journal».')}</div>`;
   const more = [icIdHtml(l, 1), icAt(l, 9) ? `${T('packing sheet')}: <b>${esc(l[9])}</b>` : '', icAt(l, 10) ? `${T('issue memo')}: <b>${esc(l[10])}</b>` : ''].filter(Boolean).join(' · ');
   const ad = icActDr(l), dk = drKeysOf(jid, c.mark);
-  return `<div class="icline small"><span class="muted">${T('Incoming inspection')}:</span> ${l[0] ? `${T('drum')} <b class="mono">${esc(l[0])}</b>` : `<span class="muted">${T('the drum is not written')}</span>`} · ${l[1] ? `F-K1 <b class="mono">${esc(l[1])}</b>` : `<span class="muted">${T('F-K1 is not written')}</span>`} ${icChips(l)}${more ? `<br>${more}` : ''}${ad ? `<br><span class="warnc">${ad}</span>` : ''}${l[3] ? `<br><span class="muted">${T('Couplings')}:</span> ${esc(l[3])}${l[4] ? `, ${esc(String(l[4]))} ${T('pcs')}` : ''}${l[5] ? ` · F-K1 <b class="mono">${esc(l[5])}</b>` : ''}${icMt(l)}` : ''}${dk.length ? `<div class="icdr">${dk.map(k => `<button class="btn sm" data-act="drum" data-k="${esc(k)}">🧵 ${T('Drum')} ${esc(drOf(k)[0])}</button>`).join('')}</div>` : ''}</div>`;
+  return `<div class="icline small"><span class="muted">${T('Incoming inspection')}:</span> ${l[0] ? `${T('drum')} <b class="mono">${esc(l[0])}</b>` : `<span class="muted">${T('the drum is not written')}</span>`} · ${l[1] ? `F-K1 <b class="mono">${esc(l[1])}</b>` : `<span class="muted">${T('F-K1 is not written')}</span>`} ${icChips(l)}${more ? `<br>${more}` : ''}${ad ? `<br><span class="warnc">${ad}</span>` : ''}${dxOf(jid, c.mark) ? `<br><span class="warnc icdx">${dxHtml(dxOf(jid, c.mark))}</span>` : ''}${l[3] ? `<br><span class="muted">${T('Couplings')}:</span> ${esc(l[3])}${l[4] ? `, ${esc(String(l[4]))} ${T('pcs')}` : ''}${l[5] ? ` · F-K1 <b class="mono">${esc(l[5])}</b>` : ''}${icMt(l)}` : ''}${dk.length ? `<div class="icdr">${dk.map(k => `<button class="btn sm" data-act="drum" data-k="${esc(k)}">🧵 ${T('Drum')} ${esc(drOf(k)[0])}</button>`).join('')}</div>` : ''}</div>`;
 }
-const IC_F = [['all', 'All'], ['bad', 'To sort out_'], ['no', 'No F-K1_'], ['nos', 'No scan_'], ['chk', 'Drum by the scan_'], ['ok', 'Agrees_']];
+const IC_F = [['all', 'All'], ['bad', 'To sort out_'], ['no', 'No F-K1_'], ['nos', 'No scan_'], ['chk', 'Drum by the scan_'], ['ok', 'Agrees_'], ['dx', 'Another cable on the drum_']];
 function viewIc(jid) {
   const d = icD(), v = icOf(jid), j = S.journals[jid];
   setHeader({title: T('Incoming inspection'), sub: codeOf(jid), back: j ? rJ(jid) : rB(bldOf(jid))});
@@ -7531,10 +7783,10 @@ function viewIc(jid) {
     <div class="small">${a[2] === 'm' ? `<b>${T('Couplings')}:</b> ` : ''}${esc(a[3])}</div>${a[4] ? `<div class="small muted">${esc(a[4])}</div>` : ''}${icAt(a, 8) ? `<div class="small"><span class="muted">${T('By the scan')}:</span> <span class="mono">${esc(a[8])}</span></div>` : ''}</div>`).join('');
   const iq = S.ui.icQ && S.ui.icQ.j === jid ? S.ui.icQ.id : '';      /* 3.8.0: came from the search by an ID — only the lines with this ID */
   const L = (j ? j.cables.map(c => [c.mark, (v.l || {})[c.mark] || null, c]) : Object.keys(v.l || {}).map(m => [m, v.l[m], null])).filter(x => !iq || icId(x[1]) === iq);
-  const n = {all: L.length, bad: 0, no: 0, nos: 0, chk: 0, ok: 0}; for (const x of L) { const k = icCls(x[1]); if (n[k] !== undefined) n[k]++; }
+  const n = {all: L.length, bad: 0, no: 0, nos: 0, chk: 0, ok: 0, dx: 0}; for (const x of L) { const k = icCls(x[1]); if (n[k] !== undefined) n[k]++; if (dxOf(jid, x[0])) n.dx++; }
   let f = S.ui.icF || 'all'; if (f !== 'all' && !n[f]) f = 'all';
-  const rows = L.filter(x => f === 'all' || icCls(x[1]) === f).map(([m, l, c]) => { const t = c ? `${tx(c, 'type')} ${c.size || ''}` : '', ad = l ? icActDr(l) : '';
-    const body = `<span class="icm"><b class="mono">${esc(m)}</b>${t ? `<span class="small muted">${esc(t)}</span>` : ''}</span><span class="small">${l ? `${l[0] ? `${T('drum')} <b class="mono">${esc(l[0])}</b>` : `<span class="muted">${T('the drum is not written')}</span>`} · ${l[1] ? `F-K1 <b class="mono">${esc(l[1])}</b>` : `<span class="muted">${T('F-K1 is not written')}</span>`}${icIdHtml(l) ? ` · ${icIdHtml(l)}` : ''}${ad ? `<br><span class="warnc">${ad}</span>` : ''}${l[3] ? `<br><span class="muted">${T('Couplings')}:</span> ${esc(l[3])}${l[5] ? ` · F-K1 <b class="mono">${esc(l[5])}</b>` : ''}${icMt(l)}` : ''}` : `<span class="muted">${T('the line is not in the «General cable journal»')}</span>`}</span>${l ? `<span class="icch">${icChips(l)}</span>` : ''}`;
+  const rows = L.filter(x => f === 'all' || (f === 'dx' ? !!dxOf(jid, x[0]) : icCls(x[1]) === f)).map(([m, l, c]) => { const t = c ? cabHtml(c) : '', ad = l ? icActDr(l) : '';
+    const body = `<span class="icm"><b class="mono">${esc(m)}</b>${t ? `<span class="small muted">${t}${kqTagC(c)}</span>` : ''}</span><span class="small">${l ? `${l[0] ? `${T('drum')} <b class="mono">${esc(l[0])}</b>` : `<span class="muted">${T('the drum is not written')}</span>`} · ${l[1] ? `F-K1 <b class="mono">${esc(l[1])}</b>` : `<span class="muted">${T('F-K1 is not written')}</span>`}${icIdHtml(l) ? ` · ${icIdHtml(l)}` : ''}${ad ? `<br><span class="warnc">${ad}</span>` : ''}${dxOf(jid, m) ? `<br><span class="warnc icdx">${dxHtml(dxOf(jid, m))}</span>` : ''}${l[3] ? `<br><span class="muted">${T('Couplings')}:</span> ${esc(l[3])}${l[5] ? ` · F-K1 <b class="mono">${esc(l[5])}</b>` : ''}${icMt(l)}` : ''}` : `<span class="muted">${T('the line is not in the «General cable journal»')}</span>`}</span>${l ? `<span class="icch">${icChips(l)}</span>` : ''}`;
     return j ? `<button class="icl" data-act="openC" data-j="${esc(jid)}" data-m="${esc(m)}">${body}</button>` : `<div class="icl">${body}</div>`; }).join('');
   view.innerHTML = `${icSrc()}
     <div class="card small"><div class="tiny muted mono jline">${esc(jid)}</div><b class="jt">${T('Cable: inspected {a} of {b} m', {a: icM(s.vk), b: icM(s.need)})}</b>${s.alt ? `<div class="small warnc">${T('and {x} m more under another mark', {x: icM(s.alt)})}</div>` : ''}
@@ -7586,7 +7838,7 @@ function drIx() {
   const by = new Map(), q = {}, jl = d.jl || [];
   for (const k in d.dr) { const x = d.dr[k];
     for (const l of x[4] || []) { const key = jl[l[0]] + '\u0001' + l[1]; if (!by.has(key)) by.set(key, []); by.get(key).push(k); }
-    q[k] = [drNorm(x[0]), drNorm(x[6]), (x[3] || []).map(a => drNorm(a[0])).join(' '), drNorm(x[1])];
+    q[k] = [drNorm(x[0]) + (x[10] ? ' ' + drNorm(x[10]) : ''), drNorm(x[6]), (x[3] || []).map(a => drNorm(a[0])).join(' '), drNorm(x[1])];
   }
   /* the lines by the ID of the material, as the «General cable journal» has it: how many, how many of them without a drum, in which journals */
   const ids = new Map();
@@ -7597,9 +7849,29 @@ const drKeysOf = (jid, mark) => { const ix = drIx(); return (ix && ix.by.get(jid
 const drS = x => x[9] || [0, 0, 0, 0, 0, 0];
 const drNL = x => (x[4] || []).length + ((x[5] || [])[0] || 0) + ((x[5] || [])[2] || 0);      /* lines written on the drum, with those outside the journals of the program */
 const drNA = x => new Set((x[3] || []).map(a => a[0])).size;                                    /* acts that name it */
-const drRest = x => (x[2] === null || x[2] === undefined ? null : x[2] - (drS(x)[2] || 0));     /* left by the record of the «General cable journal» */
-const DR_F = [['all', 'All'], ['minus', 'In the minus_'], ['over', 'More lines than inspected_'], ['nos', 'Not in the scans_'], ['free', 'No lines_'], ['two', 'Two cables under one number_']];
-const drIs = (x, f) => (f === 'minus' ? drRest(x) !== null && drRest(x) < -0.5 : f === 'over' ? !!(drS(x)[4] & 1) : f === 'two' ? !!(drS(x)[4] & 2) : f === 'nos' ? !(x[3] || []).length : f === 'free' ? !drNL(x) : true);
+/* 3.10.0: the passport of the drum came with the file of the base: x[8] = [metres, class, category ('' — not printed), No., date, cable,
+   [other passports with the same number]]. The base of the length — the passport; where there is none — the length kept in the «General cable journal».
+   The marks in x[9][4]: 1 — more on lines than inspected, 2 — two cables in the acts, 4 — the two lengths differ, 8 — more on lines than the passport
+   gives, 16 — the act and the passport name different cables, 32 — two passports under one number, 64 — written at a line that needs another cable. */
+const drByP = () => { const d = icD(); return !!(d && d.pas); };
+const drPas = x => (x && Array.isArray(x[8]) ? x[8] : null);
+const drPl = x => { const p = drPas(x); return p && isSet(p[0]) ? Number(p[0]) : null; };
+const drBase = x => (drPl(x) !== null ? drPl(x) : x[2] === null || x[2] === undefined ? null : x[2]);
+/* the drum is kept in the «General cable journal»: it has a length there or lines are written on it. For the others nobody has written down what was cut off: nothing is said about what is left */
+const drInG = x => (x[2] !== null && x[2] !== undefined) || drNL(x) > 0;
+/* some lines are written on this drum and on another one at once: how much of them came from this drum is not written, so only «not more than» can be said */
+const drUp = x => drByP() && drBase(x) !== null && (drS(x)[3] || 0) > 0.5 && drBase(x) - (drS(x)[2] || 0) > 0.5;
+const drRest = x => (drBase(x) === null || (drByP() && (!drInG(x) || drUp(x))) ? null : drBase(x) - (drS(x)[2] || 0));                 /* the base less what is written on lines */
+/* how much of what is left passed the inspection; null — cannot be told: no acts, or the act gives the metres for several drums together */
+const drRestVk = x => { const r = drRest(x), s = drS(x); return r === null || r <= 0.5 || s[1] || !(x[3] || []).length ? null : Math.max(0, Math.min(r, (s[0] || 0) - (s[2] || 0))); };
+/* the acts have accepted less than a half of the length by the passport: how much has really come is to be checked by the receiving documents */
+const drLess = x => { const p = drPl(x), s = drS(x); return p !== null && !!(x[3] || []).length && !s[1] && (s[0] || 0) < 0.5 * p; };
+const drCab = x => (drPas(x) && drPas(x)[5]) || x[1] || '';
+const DR_F0 = [['all', 'All'], ['minus', 'In the minus_'], ['over', 'More lines than inspected_'], ['nos', 'Not in the scans_'], ['free', 'No lines_'], ['two', 'Two cables under one number_']];
+const DR_F1 = [['all', 'All'], ['left', 'Cable left_'], ['minus', 'In the minus_'], ['nop', 'No passport_'], ['oth', 'Another cable_'], ['dif', 'Lengths differ_'], ['over', 'More lines than inspected_'], ['nos', 'Not in the scans_'], ['nog', 'Not in the «General cable journal»_'], ['two', 'Two cables under one number_']];
+const drFs = () => (drByP() ? DR_F1 : DR_F0);
+const drIs = (x, f) => { const b = drS(x)[4], r = f === 'minus' || f === 'left' ? drRest(x) : 0;
+  return f === 'minus' ? r !== null && r < -0.5 : f === 'left' ? (r !== null && r > 0.5) || drUp(x) : f === 'nop' ? !drPas(x) : f === 'oth' ? !!(b & 80) : f === 'dif' ? !!(b & 4) : f === 'over' ? !!(b & 1) : f === 'two' ? !!(b & (drByP() ? 34 : 2)) : f === 'nos' ? !(x[3] || []).length : f === 'free' ? !drNL(x) : f === 'nog' ? !drInG(x) : true; };
 /* the search: the number of the drum first (the same, begins with, has inside), then the ID, the F-K1 act, the cable */
 function drFind(q, max) {
   const ix = drIx(), qn = drNorm(q), qk = qn.replace(/О/g, '0').replace(/^0+/, '');
@@ -7611,16 +7883,20 @@ function drFind(q, max) {
   return r.sort((a, b) => a[0] - b[0]).map(x => x[1]);
 }
 const drSrc = () => { const d = icD(), sc = (d && d.scan) || {};
+  if (drByP()) return `<details class="info small icsrc"><summary><b>${T('What is taken as the base: the length by the passport of the drum.')}</b></summary>${T('The length of a drum is by its passport: there are passports of {a} drums of {b}. Where there is no passport, the length kept in the «General cable journal» is taken (sheet «Drums»). What is left is this length less everything written on lines in the «General cable journal» on {d}; it is not a measurement in the store. A minus means that more is written on lines than the drum holds: check the drum of these lines. For the drums that the «General cable journal» does not have ({n}) nothing is said about what is left. The acts and the metres that passed the inspection — by the scans of the F-K1 acts (read {x} of {y}).', {a: d.pas.n || 0, b: Object.keys(d.dr || {}).length, n: Object.values(d.dr || {}).filter(x => !drInG(x)).length, d: esc(icWhen()), x: sc.read || 0, y: sc.acts || 0})}</details>`;
   return `<div class="info small icsrc"><b>${T('What is taken as the base.')}</b> ${T('The acts and the metres that passed the inspection — by the scans of the F-K1 acts (read {a} of {b}). The lines on a drum and the mark «laid» — as the «General cable journal» has them on {d}. The length of a drum is to be by its passport: the passports are being read. Until then the screen shows the length kept in the «General cable journal» (sheet «Drums») and what is left by that record; a minus means that more is written on lines than the drum holds.', {a: sc.read || 0, b: sc.acts || 0, d: esc(icWhen())})}</div>`; };
 function drChips(x) {
-  const s = drS(x), r = drRest(x);
-  return (r !== null && r < -0.5 ? `<span class="chip icv icbad">${T('minus {n} m', {n: icM(-r)})}</span>` : '') + (s[4] & 1 ? `<span class="chip icv icbad">${T('more lines than inspected')}</span>` : '') + (s[4] & 2 ? `<span class="chip icv icbad">${T('two cables under one number')}</span>` : '') +
-    (!(x[3] || []).length ? `<span class="chip icv icpart">${T('not in the scans of the acts')}</span>` : '') + (!drNL(x) ? `<span class="chip icv icchk">${T('no lines written')}</span>` : '');
+  const s = drS(x), r = drRest(x), P = drByP();
+  return (r !== null && r < -0.5 ? `<span class="chip icv icbad">${T('minus {n} m', {n: icM(-r)})}</span>` : '') + (P && s[4] & 16 ? `<span class="chip icv icbad">${T('the act and the passport differ')}</span>` : '') + (P && s[4] & 64 ? `<span class="chip icv icbad">${T('a line needs another cable')}</span>` : '') +
+    (s[4] & 1 ? `<span class="chip icv icbad">${T('more lines than inspected')}</span>` : '') + (s[4] & 2 ? `<span class="chip icv icbad">${T('two cables under one number')}</span>` : P && s[4] & 32 ? `<span class="chip icv icpart">${T('two passports under one number')}</span>` : '') +
+    (P && s[4] & 4 ? `<span class="chip icv icpart">${T('the lengths differ')}</span>` : '') + (P && !drPas(x) ? `<span class="chip icv icpart">${T('no passport')}</span>` : '') +
+    (!(x[3] || []).length ? `<span class="chip icv icpart">${T('not in the scans of the acts')}</span>` : '') + (P && !drInG(x) ? `<span class="chip icv icchk">${T('not in the «General cable journal»')}</span>` : !drNL(x) ? `<span class="chip icv icchk">${T('no lines written')}</span>` : '');
 }
+const drLeftTxt = x => { const r = drRest(x), v = drByP() ? drRestVk(x) : null; if (drUp(x)) return T('left: not more than {m} m, lines are written on two drums', {m: icM(drBase(x) - (drS(x)[2] || 0))}); if (r === null) return ''; const m = (r < 0 ? '−' : '') + icM(Math.abs(r)); return (!drByP() ? T('left by the record: {m} m', {m}) : drPl(x) !== null ? T('left by the passport: {m} m', {m}) : T('left by the «General cable journal»: {m} m', {m})) + (v !== null ? ', ' + T('of it inspected {m} m', {m: icM(v)}) : ''); };
 function drRow(k, out) {
-  const x = drOf(k), s = drS(x), na = drNA(x), nl = drNL(x), r = drRest(x);
-  return `<button class="card icj drc" data-act="drum" data-k="${esc(k)}"${out ? '' : ' data-l="1"'}><span class="ich"><b class="mono">${esc(x[0])}</b>${drChips(x)}</span><span class="small muted">${esc(x[1] || '')}${x[6] ? ` · ID ${esc(x[6])}` : ''}</span>
-    <span class="small">${[na ? (s[0] || !s[1] ? T('inspected: {a} m', {a: icM(s[0])}) + (s[1] ? ' ' + T('and up to {x} m in shared positions', {x: icM(s[1])}) : '') : T('inspected: up to {x} m, shared positions', {x: icM(s[1])})) : '', nl ? T('lines: {n}, {m} m', {n: nl, m: icM((s[2] || 0) + (s[3] || 0))}) : '', r !== null ? T('left by the record: {m} m', {m: (r < 0 ? '−' : '') + icM(Math.abs(r))}) : ''].filter(Boolean).join(' · ')}</span></button>`;
+  const x = drOf(k), s = drS(x), na = drNA(x), nl = drNL(x), p = drPas(x), r = drRest(x);
+  return `<button class="card icj drc" data-act="drum" data-k="${esc(k)}"${out ? '' : ' data-l="1"'}><span class="ich"><b class="mono">${esc(x[0])}</b>${drChips(x)}</span><span class="small muted">${esc(x[1] || '')}${p && p[2] ? ` <span class="kq kq-one">${esc(p[2])}</span>` : ''}${x[6] ? ` · ID ${esc(x[6])}` : ''}</span>
+    <span class="small">${[p && drPl(x) !== null ? T('by the passport: {m} m', {m: icM(drPl(x))}) : '', na ? (s[0] || !s[1] ? T('inspected: {a} m', {a: icM(s[0])}) + (s[1] ? ' ' + T('and up to {x} m in shared positions', {x: icM(s[1])}) : '') : T('inspected: up to {x} m, shared positions', {x: icM(s[1])})) : '', nl ? T('lines: {n}, {m} m', {n: nl, m: icM((s[2] || 0) + (s[3] || 0))}) : '', drLeftTxt(x) ? (drByP() ? `<b class="${r !== null && r < -0.5 ? 'red' : ''}">${drLeftTxt(x)}</b>` : drLeftTxt(x)) : ''].filter(Boolean).join(' · ')}</span></button>`;
 }
 /* the search has met an ID: the lines with this ID by the journals — also those that have no drum written, the list of drums does not show them */
 function drIdCards(q) {
@@ -7628,22 +7904,56 @@ function drIdCards(q) {
   const hit = [...ix.ids.entries()].filter(([k]) => k.includes(qn)).slice(0, 3);
   return hit.map(([, e]) => `<div class="card small dri"><b>ID <span class="mono">${esc(e.id)}</span></b> — ${T('lines with this ID: {n}', {n: e.n})}${e.nd ? `, ${T('of them without a drum: {n}', {n: e.nd})}` : ''}<div class="icacts">${[...e.js.entries()].sort((a, b) => natCmp(a[0], b[0])).map(([jid, c]) => `<button class="chip ica1 dric" data-act="icId" data-j="${esc(jid)}" data-q="${esc(e.id)}">${esc(placeOf(jid))} · ${c}</button>`).join('')}</div></div>`).join('');
 }
+/* the drums on the screen now: by the search and by the filter. What is left — the longest first; the minuses — the biggest first */
+function drSel() {
+  const q = S.ui.dq || '', keys = drFind(q), F = drFs(), n = {}; for (const [f] of F) n[f] = 0;
+  for (const k of keys) { const x = drOf(k); for (const [f] of F) if (drIs(x, f)) n[f]++; }
+  let f = S.ui.drF || 'all'; if (!n[f]) f = 'all';
+  const list = f === 'all' ? keys : keys.filter(k => drIs(drOf(k), f));
+  const rv = k => (drRest(drOf(k)) === null ? -1 : drRest(drOf(k)));      /* those that can only be said «not more than» go last */
+  if (drByP() && f === 'left') list.sort((a, b) => rv(b) - rv(a) || natCmp(a, b)); else if (drByP() && f === 'minus') list.sort((a, b) => drRest(drOf(a)) - drRest(drOf(b)) || natCmp(a, b));
+  return {q, f, n, F, list, name: T_((F.find(x => x[0] === f) || F[0])[1])};
+}
 function drPaint() {
   const box = $('#dlist'), fb = $('#dflt'); if (!box || !fb) return;
-  const q = S.ui.dq || '', keys = drFind(q), n = {}, idc = drIdCards(q); for (const [f] of DR_F) n[f] = 0;
-  for (const k of keys) { const x = drOf(k); for (const [f] of DR_F) if (drIs(x, f)) n[f]++; }
-  let f = S.ui.drF || 'all'; if (!n[f]) f = 'all';
-  const list = f === 'all' ? keys : keys.filter(k => drIs(drOf(k), f)), MAX = 60;
-  fb.innerHTML = DR_F.filter(([k]) => k === 'all' || n[k]).map(([k, t]) => `<button data-act="drF" data-f="${k}" class="${f === k ? 'on' : ''}">${T_(t)} ${n[k]}</button>`).join('');
+  const {q, f, n, F, list} = drSel(), idc = drIdCards(q), MAX = 60, xb = $('#dxls');
+  fb.innerHTML = F.filter(([k]) => k === 'all' || n[k]).map(([k, t]) => `<button data-act="drF" data-f="${k}" class="${f === k ? 'on' : ''}">${T_(t)} ${n[k]}</button>`).join('');
+  if (xb) { const g = list.reduce((s, k) => s + Math.max(0, drRest(drOf(k)) || 0), 0), v = list.reduce((s, k) => s + (drRestVk(drOf(k)) || 0), 0); xb.classList.toggle('hidden', !list.length); xb.innerHTML = `<b>📊 ${T('What is left on the drums, to Excel')}</b><br><span class="small muted">${f === 'minus' ? T('in this list: {n}, short by {m} m', {n: plural(list.length, 'drum'), m: icM(list.reduce((s, k) => s - drRest(drOf(k)), 0))}) : T('in this list: {n}, left {m} m, of it inspected {v} m', {n: plural(list.length, 'drum'), m: icM(g), v: icM(v)})}</span>`; }
   box.innerHTML = idc + (list.slice(0, MAX).map(k => drRow(k)).join('') || (idc ? `<div class="card small muted">${T('No drum is written at the lines with this ID.')}</div>` : `<div class="card small muted">${T('Nothing found for “{q}”.', {q: esc(q)})}</div>`)) +
     (list.length > MAX ? `<div class="small muted" style="margin:0 2px 10px">${T('{n} more drums — type more of the number.', {n: list.length - MAX})}</div>` : '') + '<div style="height:6px"></div>';
+}
+/* 3.10.0: the drums of the list as Excel: what is left on every one, the lines written on them, what was taken as the base */
+const drNote = x => { const s = drS(x), p = drPas(x), r = drRest(x), o = x[5] || [0, 0, 0, 0], b = s[4];
+  return [r !== null && r < -0.5 ? 'на линии записано больше, чем есть на барабане' : '', !drInG(x) ? 'в «Общем КЖ» барабана нет: сколько отрезано, не записано — остаток не посчитан' : '', x[10] ? `в акте F-K1 этот барабан под № ${x[10]}` : '', !p ? 'паспорта нет' : '', drLess(x) ? `по актам принято ${icM(s[0])} м, а по паспорту ${icM(p[0])} м: сколько пришло, проверить по приходным документам` : '', b & 4 ? `длины расходятся: по паспорту ${p ? p[0] : '—'} м, в «Общем КЖ» ${x[2]} м` : '', b & 16 ? `в акте другой кабель: ${x[1]}` : '', b & 64 ? 'записан за линией, которой нужен другой кабель' : '',
+    b & 32 && p && p[6] ? `под этим номером есть ещё паспорт: ${p[6].map(y => `${y[5]}, ${y[0]} м, № ${y[3]} от ${y[4]}`).join('; ')}` : '', b & 2 ? 'в актах под этим номером два разных кабеля' : '', b & 1 ? 'на линии записано больше, чем принято по актам' : '', !(x[3] || []).length ? 'в прочитанных сканах актов барабана нет' : '',
+    s[3] ? `${icM(s[3])} м линий записано сразу на два барабана${drUp(x) ? `: остаток не посчитан, он не больше ${icM(drBase(x) - (s[2] || 0))} м` : ''}` : '', (o[0] || o[2]) ? `из линий ${(o[0] || 0) + (o[2] || 0)} — вне журналов программы` : ''].filter(Boolean).join('; '); };
+function drSheets(sel) {
+  const d = icD(), jl = d.jl || [], X = sel.list.map(k => [k, drOf(k)]), num = v => (isSet(v) ? Number(v) : ''), r2 = v => Math.round(v * 100) / 100;
+  const L = X.filter(([, x]) => (drRest(x) || 0) > 0.5), M = X.filter(([, x]) => (drRest(x) || 0) < -0.5), O = X.filter(([, x]) => !drInG(x)), U2 = X.filter(([, x]) => drUp(x)), V = L.map(([, x]) => drRestVk(x)), sum = l => r2(l.reduce((t, [, x]) => t + Math.abs(drRest(x)), 0));
+  const rows = X.map(([, x], i) => { const s = drS(x), p = drPas(x), r = drRest(x);
+    return [i + 1, x[0], drCab(x), p ? (p[1] || '') : '', p ? (p[2] || 'не напечатана') : '', x[6] || '', num(drPl(x)), num(x[2]), drBase(x) === null ? 'нет данных' : drPl(x) !== null ? 'паспорт' : '«Общий КЖ»', (x[3] || []).length ? (s[1] ? `до ${icM((s[0] || 0) + s[1])}` : num(s[0])) : '', drNL(x), num(s[2]), num(s[5]), r === null ? '' : r2(r), drRestVk(x) === null ? '' : r2(drRestVk(x)), p ? [p[3], p[4] ? 'от ' + p[4] : ''].filter(Boolean).join(' ') : '', x[7] || '', [...new Set((x[3] || []).filter(a => !a[5]).map(a => a[0]))].join(', '), drNote(x)]; });
+  const ln = []; for (const [, x] of X) for (const l of x[4] || []) { const jid = jl[l[0]], ix = S.journals[jid] && S.idx[jid] ? S.idx[jid].byMark : null, c = ix ? ix.get(l[1]) : null, y = dxOf(jid, l[1]);
+    ln.push([x[0], jid, c && hasNo(c) ? c.no : '', l[1], c ? `${c.typeRu || c.type || ''} ${c.size || ''}`.trim() : '', num(l[2]), l[3] ? 'да' : '', [l[5] === 1 ? 'записана на два барабана' : '', y && y[0] === x[0] ? `по паспорту на барабане другой кабель${y[3] ? `; похоже, верный — ${y[3]}` : ''}` : ''].filter(Boolean).join('; ')]); }
+  const what = [sel.f === 'all' ? 'все барабаны' : `отбор «${sel.name}»`, sel.q ? `поиск «${sel.q}»` : ''].filter(Boolean).join(', ');
+  return [{name: 'Остаток', hh: 64, af: 1, title: 'ОСТАТОК КАБЕЛЯ НА БАРАБАНАХ / CABLE LEFT ON THE DRUMS', fileTitle: 'Остаток кабеля на барабанах', meta: [['Что в списке', `${what}: ${X.length}`], ...(L.length ? [['Остаток', `${icM(sum(L))} м, барабанов ${L.length}. Из него прошло ВК ${icM(V.reduce((t, v) => t + (v || 0), 0))} м${V.some(v => v === null) ? `; ещё по ${V.filter(v => v === null).length} барабанам не сказать: акта нет или он на несколько барабанов сразу` : ''}`]] : []), ...(O.length ? [['Нет в «Общем КЖ»', `барабанов ${O.length}: сколько с них отрезано, нигде не записано — остаток не посчитан`]] : []), ...(U2.length ? [['Не посчитан', `барабанов ${U2.length}: линии записаны на них вместе с другим барабаном, см. замечания`]] : []), ['В минусе', M.length ? `${icM(sum(M))} м, барабанов ${M.length}: на линии записано больше, чем есть на барабане` : 'нет'], ['Линии', `по «Общему КЖ» на ${icWhen()}`]],
+      cols: [['№', 5, 'c'], ['Барабан\nDrum', 17, 'c'], ['Кабель\nCable', 36, 'l'], ['Класс\nClass', 7, 'c'], ['Категория\nQA', 11, 'c'], ['ID', 22, 'c'], ['Длина по паспорту, м\nBy the passport', 12, 'c'], ['Длина в «Общем КЖ», м\nGeneral journal', 12, 'c'], ['Что взято за базу\nBase', 12, 'c'], ['Принято по F-K1, м\nInspected', 12, 'c'], ['Линий\nLines', 7, 'c'], ['Записано на линии, м\nOn lines', 12, 'c'], ['Из них проложено, м\nLaid', 12, 'c'], ['Остаток, м\nLeft', 11, 'c'], ['Из остатка прошло ВК, м\nLeft, inspected', 12, 'c'], ['Паспорт\nPassport', 30, 'l'], ['Упак. лист\nPacking list', 14, 'c'], ['F-K1', 34, 'l'], ['Замечания\nRemarks', 60, 'l']], rows, foot: [`IKJ Field ${APP_VERSION}, ${fmtTime(nowIso())}`]},
+    {name: 'Линии на барабанах', af: 1, title: 'ЛИНИИ, ЗАПИСАННЫЕ НА ЭТИ БАРАБАНЫ / LINES ON THESE DRUMS', meta: [['Откуда', `«Общий КЖ» на ${icWhen()}`]], cols: [['Барабан\nDrum', 17, 'c'], ['Комплект\nSet', 30, 'l'], ['№ по КЖ\nNo.', 10, 'c'], ['Марка линии\nMark', 26, 'l'], ['Кабель по РД\nCable by the design', 32, 'l'], ['Длина, м\nLength', 10, 'c'], ['Проложена\nLaid', 11, 'c'], ['Замечание\nRemark', 50, 'l']], rows: ln, foot: []},
+    {name: 'Как считали', title: 'ЧТО ВЗЯТО ЗА БАЗУ', meta: [], cols: [['Графа', 26, 'l'], ['Откуда', 110, 'l']], rows: [['Длина по паспорту', `паспорт (сертификат) на барабан, приняты ${((d.pas || {}).at || '').trim() || 'нет данных'}`], ['Длина в «Общем КЖ»', 'лист «Барабаны» «Общего КЖ»; берётся за базу, только если паспорта нет'],
+      ['Записано на линии', 'сумма длин линий по РД, за которыми в «Общем КЖ» записан этот барабан. Линия, записанная сразу на два барабана, в сумму не входит — она названа в замечаниях'], ['Остаток', 'база минус «Записано на линии». Это остаток по записям, не замер на складе: обрезки и запас при прокладке не учтены. Барабана нет в «Общем КЖ» или линии записаны сразу на два барабана — остаток не считали'],
+      ['Принято по F-K1', 'метры из прочитанных сканов актов, без аннулированных. «До …» — в акте метры даны на несколько барабанов одной позиции'], ['Из остатка прошло ВК', 'принято по актам минус записано на линии, но не больше остатка. Пусто — акта нет или он на несколько барабанов сразу'],
+      ['Минус', 'на линии записано больше, чем есть на барабане: у каких-то линий барабан указан неверно или их режут с двух барабанов'], ['Класс, категория', 'из паспорта барабана'], ['F-K1, упаковочный лист', 'по прочитанным сканам актов входного контроля; аннулированные акты не показаны'], ['Пустая клетка', 'нет данных']], foot: []}];
+}
+async function saveDrums() {
+  if (!drAll()) return; const sel = drSel(); if (!sel.list.length) return;
+  try { const {blob} = await IKJX.tableXlsx(drSheets(sel)); downloadBlob(blob, `IKJ_Барабаны_остаток_${sel.f === 'all' ? 'все' : String(sel.name).replace(/[\\/:*?"<>|\s]+/g, '_')}_${todayStr()}.xlsx`); toast(T('The drums are saved to Downloads: {n}.', {n: plural(sel.list.length, 'drum')})); }
+  catch (e) { console.error(e); toast(T('Could not make the Excel: {e}', {e: esc((e && e.message) || String(e))})); }
 }
 function viewDrums() {
   const d = icD(), D = drAll();
   setHeader({title: T('Drums'), sub: D ? plural(Object.keys(D).length, 'drum') : '', back: '#/'});
   if (!d) { view.innerHTML = `<div class="card small muted">${T('The data of the incoming inspection have not come yet. They need internet once.')}</div>`; return; }
   if (!D) { view.innerHTML = `<div class="card small muted">${T('The base has not sent the drums yet. They come by themselves when there is internet.')}</div>`; return; }
-  view.innerHTML = `${drSrc()}<label class="sbox"><span class="si">${I.find}</span><input class="search mono" type="search" id="dq" value="${esc(S.ui.dq || '')}" placeholder="${T('Drum, ID, F-K1, cable')}" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="flt drflt" id="dflt"></div><div id="dlist"></div>`;
+  view.innerHTML = `${drSrc()}<label class="sbox"><span class="si">${I.find}</span><input class="search mono" type="search" id="dq" value="${esc(S.ui.dq || '')}" placeholder="${T('Drum, ID, F-K1, cable')}" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="flt drflt" id="dflt"></div>${drByP() ? '<button class="btn xls hidden" id="dxls" data-act="drX"></button>' : ''}<div id="dlist"></div>`;
   $('#dq').oninput = e => { S.ui.dq = e.target.value; drPaint(); };
   drPaint();
 }
@@ -7652,12 +7962,16 @@ function viewDrum(k) {
   setHeader({title: `${T('Drum')} ${x ? x[0] : k}`, sub: x ? x[1] || '' : '', back: S.ui.drBack || '#/dr'});
   if (!d) { view.innerHTML = `<div class="card small muted">${T('The data of the incoming inspection have not come yet. They need internet once.')}</div>`; return; }
   if (!x) { view.innerHTML = `<div class="card small muted">${T('There is no such drum in the data of the incoming inspection.')}</div>`; return; }
-  const s = drS(x), jl = d.jl || [], A = x[3] || [], L = x[4] || [], o = x[5] || [0, 0, 0, 0], na = drNA(x), nl = drNL(x), r = drRest(x), sc = d.scan || {};
+  const s = drS(x), jl = d.jl || [], A = x[3] || [], L = x[4] || [], o = x[5] || [0, 0, 0, 0], na = drNA(x), nl = drNL(x), r = drRest(x), sc = d.scan || {}, P = drByP(), p = drPas(x), pl = drPl(x), pt = y => `${y[5]}, ${y[0]} ${T('m')}, № ${y[3]}${y[4] ? T(' of {d}', {d: y[4]}) : ''}`, oth = P ? L.filter(l => (dxOf(jl[l[0]], l[1]) || [])[0] === x[0]) : [];
   const mm = v => `${icM(v)} ${T('m')}`, kv = (a, b, c, cls) => `<div class="drk"><span class="muted">${a}</span><span class="drv ${cls || ''}"><b>${b}</b>${c ? `<br><span class="tiny muted">${c}</span>` : ''}</span></div>`;
   const n2 = L.filter(l => l[5] === 1).length + (o[2] || 0);
-  const warn = [s[4] & 2 ? T('The acts name different cables under this number — these may be two different drums: check the number.') : '',
+  const warn = [P && s[4] & 16 && p ? T('The F-K1 act names another cable: {a}. The passport of the drum: {b}. Check the mark in the act.', {a: esc(x[1]), b: esc(p[5])}) : '',
+    P && s[4] & 32 && p && p[6] ? p[6].map(y => T('One more passport has this number: {x}. Check which of the two drums is meant.', {x: esc(pt(y))})).join(' ') : '',
+    oth.length ? T('Lines that need another cable are written on this drum: {n}. See them below.', {n: oth.length}) : '',
+    P && drLess(x) ? T('The acts have accepted {a} m, the passport gives {b} m. Check by the receiving documents how much has come.', {a: icM(s[0]), b: icM(pl)}) : '',
+    s[4] & 2 ? T('The acts name different cables under this number — these may be two different drums: check the number.') : '',
     s[4] & 1 ? T('More metres are written on lines than passed the inspection by the read scans. Check the drum of these lines or look for one more act.') : '',
-    r !== null && r < -0.5 ? T('More metres are written on lines than the drum holds by the record of the «General cable journal».') : '',
+    r !== null && r < -0.5 ? (P && pl !== null ? T('More metres are written on lines than the drum holds by its passport. Check the drum of these lines.') : T('More metres are written on lines than the drum holds by the record of the «General cable journal».')) : '',
     !A.length ? T('No read scan of an act names this drum.') + (sc.none ? ' ' + T('The scans of {n} acts were not found: the drum may stand in one of them.', {n: sc.none}) : '') : '',
     n2 ? T('Lines written on two drums at once: {n}, {m} m. Their length is not in the sum and not in what is left.', {n: n2, m: icM(s[3] || 0)}) : ''].filter(Boolean);
   const acts = A.map(a => { const jid = a[6] >= 0 ? jl[a[6]] : '';
@@ -7668,16 +7982,17 @@ function viewDrum(k) {
   for (const [jid, ls] of G) {
     const ix = S.journals[jid] && S.idx[jid] ? S.idx[jid].byMark : null;
     lines += `<button class="sec-h drj" data-act="ic" data-j="${esc(jid)}"><span class="mono">${esc(placeOf(jid))}</span> <span class="small">${plural(ls.length, 'line')}, ${mm(ls.reduce((t, l) => t + (l[2] || 0), 0))}</span></button><div class="card iccard icls">` + ls.map(l => { const st = icSt(typeof l[4] === 'number' ? l[4] : -1);
-      const body = `<span class="icm"><b class="mono">${esc(l[1])}</b><span class="small"><b>${l[2] !== null && l[2] !== undefined ? mm(l[2]) : '—'}</b></span></span><span class="icch">${l[3] ? `<span class="chip icv icok">${T('line laid')}</span>` : ''}${st ? `<span class="chip icv ic${st.c}">${esc(st.t)}</span>` : ''}${l[5] === 1 ? `<span class="chip icv icpart">${T('written on two drums')}</span>` : ''}</span>`;
+      const body = `<span class="icm"><b class="mono">${esc(l[1])}</b><span class="small"><b>${l[2] !== null && l[2] !== undefined ? mm(l[2]) : '—'}</b></span></span><span class="icch">${l[3] ? `<span class="chip icv icok">${T('line laid')}</span>` : ''}${st ? `<span class="chip icv ic${st.c}">${esc(st.t)}</span>` : ''}${l[5] === 1 ? `<span class="chip icv icpart">${T('written on two drums')}</span>` : ''}${oth.includes(l) ? `<span class="chip icv icbad">${T('needs another cable')}</span>` : ''}</span>`;
       return ix && ix.has(l[1]) ? `<button class="icl" data-act="openC" data-j="${esc(jid)}" data-m="${esc(l[1])}">${body}</button>` : `<div class="icl">${body}</div>`; }).join('') + '</div>';
   }
   const no = (o[0] || 0) + (o[2] || 0);
   view.innerHTML = `<div class="card small"><div class="ich"><b class="jt mono" style="margin:0">${esc(x[0])}</b>${drChips(x)}</div>
-      ${kv(T('Length by the passport'), `<span class="muted">${T('is being read')}</span>`)}
-      ${kv(T('Length by the «General cable journal»'), x[2] !== null && x[2] !== undefined ? mm(x[2]) : '—', T('the record of the people, sheet «Drums»'))}
+      ${!P ? kv(T('Length by the passport'), `<span class="muted">${T('is being read')}</span>`) : kv(T('Length by the passport'), pl !== null ? mm(pl) : '—', p ? [T('Passport No. {n}', {n: esc(p[3] || '—')}) + (p[4] ? T(' of {d}', {d: esc(p[4])}) : ''), p[1] ? T('class {n}', {n: esc(p[1])}) : '', p[2] ? `<b>${esc(p[2])}</b>` : T('no category in the passport')].filter(Boolean).join(', ') : T('there is no passport: the base is the length kept in the «General cable journal»'))}
+      ${p && p[5] ? kv(T('Cable by the passport'), esc(p[5]), x[10] ? T('in the F-K1 act this drum has another number: {n}', {n: `<b class="mono">${esc(x[10])}</b>`}) : '') : ''}
+      ${kv(T('Length by the «General cable journal»'), x[2] !== null && x[2] !== undefined ? mm(x[2]) : '—', T('the record of the people, sheet «Drums»') + (P && s[4] & 4 && pl !== null && isSet(x[2]) ? `. <span class="warnc">${T('it differs from the passport by {m} m', {m: icM(Math.abs(x[2] - pl))})}</span>` : ''))}
       ${kv(T('Passed the incoming inspection by the scans'), !na ? '—' : s[0] || !s[1] ? mm(s[0] || 0) : `${T('up to')} ${mm(s[1])}`, (na ? T('acts: {n}', {n: na}) : '') + (s[1] ? ` · ${s[0] ? T('and up to {x} m more in positions shared with other drums', {x: icM(s[1])}) : T('the act gives the metres for several drums of a position together')}` : ''))}
       ${kv(T('Written on lines'), nl ? mm(s[2] || 0) : '—', nl ? T('lines: {n}', {n: nl - n2}) + (s[5] ? ` · ${T('of them laid: {m} m', {m: icM(s[5])})}` : '') : '')}
-      ${kv(T('Left by the record of the «General cable journal»'), r !== null ? `${r < 0 ? '−' : ''}${mm(Math.abs(r))}` : '—', r !== null ? T('the length less what is written on lines; by the passport — when the passports are read') : T('the «General cable journal» keeps no length of this drum'), r !== null && r < -0.5 ? 'red' : '')}
+      ${P ? kv(T('Left on the drum'), r !== null ? `${r < 0 ? '−' : ''}${mm(Math.abs(r))}` : drUp(x) ? T('not more than {m} m', {m: icM(drBase(x) - (s[2] || 0))}) : '—', drUp(x) ? T('Some lines are written on this drum and on another one at once: how much came from this one is not written.') : r === null ? (!drInG(x) ? T('the «General cable journal» does not have this drum: what was cut off is not written anywhere') : T('there is neither a passport nor a length in the «General cable journal»')) : (drRestVk(x) !== null ? T('of it inspected {m} m', {m: icM(drRestVk(x))}) + '; ' : '') + (pl !== null ? T('the length by the passport less what is written on lines') : T('the length kept in the «General cable journal» less what is written on lines: there is no passport')), r !== null && r < -0.5 ? 'red' : '') : kv(T('Left by the record of the «General cable journal»'), r !== null ? `${r < 0 ? '−' : ''}${mm(Math.abs(r))}` : '—', r !== null ? T('the length less what is written on lines; by the passport — when the passports are read') : T('the «General cable journal» keeps no length of this drum'), r !== null && r < -0.5 ? 'red' : '')}
       ${x[6] ? kv(T('ID at its lines'), `<span class="mono">${esc(x[6])}</span>`) : ''}${x[7] ? kv(T('Packing list by the scan of the act'), esc(x[7])) : ''}</div>
     ${warn.map(w => `<div class="info small drw">${w}</div>`).join('')}
     <h4>${T('F-K1 acts that name the drum: {n}', {n: na})}</h4><div class="card iccard icls">${acts || `<div class="small muted" style="padding:8px 0">${T('No read scan of an act names this drum.')}</div>`}</div>
@@ -7840,6 +8155,7 @@ const onAct = async ev => {
     case 'drums': nav('#/dr'); break;
     case 'drum': S.ui.drBack = el.dataset.l ? null : (location.hash || '#/'); nav('#/dr/' + enc(el.dataset.k)); break;
     case 'drF': S.ui.drF = el.dataset.f; drPaint(); break;
+    case 'drX': await saveDrums(); break;      /* 3.10.0 */
     case 'icId': S.ui.icQ = {j: el.dataset.j, id: el.dataset.q}; S.ui.icF = 'all'; nav('#/ic/' + enc(el.dataset.j)); break;      /* the lines of a journal with one ID */
     case 'icQx': S.ui.icQ = null; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
     case 'idFind': S.ui.dq = el.dataset.q; S.ui.drF = 'all'; S.ui.scroll['#/dr'] = 0; nav('#/dr'); break;      /* everything with this ID: drums and lines */
